@@ -4,7 +4,7 @@ import { basename, join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 const client = resolve(import.meta.dirname, '..');
-const consumerTemplate = join(client, 'consumer-proof');
+const consumerTemplate = join(client, 'tests', 'consumer');
 const temp = await mkdtemp(join(tmpdir(), 'oddwire-form-consumer-'));
 const consumer = join(temp, 'consumer');
 
@@ -15,7 +15,7 @@ try
 
     await cp(consumerTemplate, consumer,
         {recursive: true
-        // The source fixture may have local installation products; a proof must always start clean.
+        // The source fixture may have local installation products; the integration test must always start clean.
         ,filter: source => !['node_modules', 'dist', 'package-lock.json'].includes(basename(source))
         });
     runNpm(['install'], consumer);

@@ -37,7 +37,7 @@ npm run build
 npm run lint
 ```
 
-`npm run build` runs `tsc -b` and then `vite build`.
+`npm run build` runs `tsc -b` and then `vite build`. `npm run verify:package` packs the library and runs the integration tests and build in the isolated consumer fixture under `tests/consumer/`.
 
 ## Embedded runtime package
 

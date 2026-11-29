@@ -90,7 +90,7 @@ export default defineConfig(({ command, mode }) => ({
         globals: true,
         environment: 'jsdom',
         setupFiles: ['./src/test/setup.ts'],
-        exclude: ['**/node_modules/**', 'consumer-proof/**'],
+        exclude: ['**/node_modules/**', 'tests/consumer/**'],
         css: false,
         coverage: {
             provider: 'v8',
