@@ -1,11 +1,12 @@
-import { useCallback, useContext, useEffect, useReducer, useRef, useState } from 'react';
+import { useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import Form from 'react-bootstrap/Form';
 import Modal from 'react-bootstrap/Modal';
 import Toast from 'react-bootstrap/Toast';
 import ToastContainer from 'react-bootstrap/ToastContainer';
 
-import type { DisplayParam, FormDefinition, InstanceChange, ParamList } from '../_context';
+import type { DisplayParam, FormDefinition, FormInstance, InstanceChange, ParamList } from '../_context';
 
 import { FormContext, InstanceContext, LookupContext, InstanceEntity, FormActionsContext, FormImageContext, PdfTemplateContext } from '../_context';
 import { StripLayout } from '../_components/layout';
@@ -13,16 +14,35 @@ import { ControlList, ControlTab, ControlError, ControlButton, DbContext, buildR
 import { flattenInstance } from '../export';
 import { downloadBlob } from '../export/pdf/downloadBlob';
 
-export function FormPage()
+export type FormSurfaceProps = {
+    formId: string;
+    instanceId?: string;
+    // Intent: the runtime reports navigation; its host decides whether that is a router transition, a tab change, or nothing.
+    onNavigate?: (path: string) => void;
+    };
+
+export type HostedFormSurfaceProps = {
+    formId: string;
+    // Intent: identity is host-owned only; hosted mode never interprets this as a local store key.
+    instance: FormInstance;
+    prependRootTabs?: HostedRootTab[];
+    defaultRootTab?: string;
+    };
+
+export type HostedRootTab = {
+    param: string;
+    label: string;
+    content: ReactNode;
+    disabled?: boolean;
+    };
+
+export function FormSurface({ formId, instanceId, onNavigate }: FormSurfaceProps)
 {
     const { getForm, deleteForm } = useContext(FormContext);
     const { getInstance, save } = useContext(InstanceContext);
     const { get: getDb } = useContext(LookupContext);
     const images = useContext(FormImageContext);
     const { deleteTemplate } = useContext(PdfTemplateContext);
-    const navigate = useNavigate();
-
-    const { formId = '', instanceId } = useParams();
 
     const [loading, setLoading] = useState(true);
     const [form, setForm] = useState<FormDefinition | null>(null);
@@ -107,7 +127,7 @@ export function FormPage()
         setAutosaving(true);
 
         if (!instanceId)
-            navigate(`/form/${formId}/${id}`, { replace: true });
+            onNavigate?.(`/form/${formId}/${id}`);
 
         return id;
     };
@@ -145,7 +165,7 @@ export function FormPage()
             await Promise.all(ownedImages.map(record => images.deleteImage(record.id)));
             await deleteTemplate(formId);
             await deleteForm(formId);
-            navigate('/', { replace: true });
+            onNavigate?.('/');
         }
         catch (error)
         {
@@ -220,7 +240,7 @@ export function FormPage()
             const id = await save(instance.instance);
             setAutosaving(true);
             setActionsOpen(false);
-            navigate(`/export-pdf/${formId}/${id}`);
+            onNavigate?.(`/export-pdf/${formId}/${id}`);
         }
         catch (error)
         {
@@ -233,7 +253,7 @@ export function FormPage()
     };
 
     const errorPage = (message: string) =>
-        <StripLayout left="←" leftLink="/" title="OddWire Forms">
+        <StripLayout left="←" leftAction={() => onNavigate?.('/')} title="OddWire Forms">
             <Form>
                 <ControlError>{message}</ControlError>
             </Form>
@@ -274,17 +294,12 @@ export function FormPage()
             title={hasExport ? 'Export' : autosaving ? 'Autosaving' : 'Save'}
         >{hasExport ? '...' : '💾'}</button>;
 
-    const isRootTab = form.controls[0]?.type === 'tab';
-
     return (
-        <StripLayout left="←" leftLink={backLink} right={actionsIcon} title={form.label ?? 'OddWire Forms'}>
+        <StripLayout left="←" leftAction={() => onNavigate?.(backLink)} right={actionsIcon} title={form.label ?? 'OddWire Forms'}>
             <DbContext.Provider value={getDb(formId)}>
                 <FormActionsContext.Provider value={{ requestSave: onSave, isSaved: autosaving }}>
                 <Form>
-                    {isRootTab
-                    ?   <ControlTab pageLayout sections={buildRootTabSections(form.controls, instance)} instance={instance} onChange={onChange} />
-                    :   <ControlList controls={form.controls} instance={instance} onChange={onChange} />
-                    }
+                    <FormRenderer form={form} instance={instance} onChange={onChange} />
                 </Form>
                 {hasExport &&
                     <Modal show={actionsOpen} onHide={() => setActionsOpen(false)} centered dialogClassName="popup-dialog" contentClassName="popup-content">
@@ -317,6 +332,96 @@ export function FormPage()
             </DbContext.Provider>
         </StripLayout>
         );
+}
+
+// Host-owned snapshots deliberately bypass InstanceContext. The entity is a defensive clone used
+// only for the renderer's param overlay lookup; read-only controls cannot mutate or persist it.
+export function HostedFormSurface({ formId, instance, prependRootTabs = [], defaultRootTab }: HostedFormSurfaceProps)
+{
+    const { getForm } = useContext(FormContext);
+    const { get: getDb } = useContext(LookupContext);
+    const [loading, setLoading] = useState(true);
+    const [form, setForm] = useState<FormDefinition | null>(null);
+
+    const hosted = useMemo(() =>
+        InstanceEntity.from(
+            { ...instance
+            ,formId: instance.formId ?? formId
+            ,controls: instance.controls.map(control => ({ ...control }))
+            }),
+        [formId, instance]);
+
+    useEffect(() =>
+    {
+        let active = true;
+
+        void getForm(formId).then(loaded =>
+        {
+            if (active)
+            {
+                setForm(loaded ?? null);
+                setLoading(false);
+            }
+        });
+
+        return () => { active = false; };
+    }, [getForm, formId]);
+
+    if (loading)
+        return (
+            <StripLayout title="OddWire Forms">
+                <div className="center">Loading…</div>
+            </StripLayout>
+            );
+
+    if (!form)
+        return (
+            <StripLayout title="OddWire Forms">
+                <Form><ControlError>Form Not Found</ControlError></Form>
+            </StripLayout>
+            );
+
+    return (
+        <StripLayout title={form.label ?? 'OddWire Forms'}>
+            <DbContext.Provider value={getDb(formId)}>
+                <FormActionsContext.Provider value={hostedActions}>
+                    <Form>
+                        <FormRenderer form={form} instance={hosted} onChange={ignoreHostedChange} readonly prependRootTabs={prependRootTabs} defaultRootTab={defaultRootTab} />
+                    </Form>
+                </FormActionsContext.Provider>
+            </DbContext.Provider>
+        </StripLayout>
+        );
+}
+
+type FormRendererProps = {
+    form: FormDefinition;
+    instance: InstanceEntity;
+    onChange: InstanceChange;
+    readonly?: boolean;
+    prependRootTabs?: HostedRootTab[];
+    defaultRootTab?: string;
+    };
+
+function FormRenderer({ form, instance, onChange, readonly = false, prependRootTabs = [], defaultRootTab }: FormRendererProps)
+{
+    const isRootTab = form.controls[0]?.type === 'tab';
+
+    return isRootTab
+    ?   <ControlTab pageLayout sections={[...prependRootTabs, ...buildRootTabSections(form.controls, instance)]} defaultParam={defaultRootTab} instance={instance} onChange={onChange} readonly={readonly} />
+    :   <ControlList controls={form.controls} instance={instance} onChange={onChange} readonly={readonly} />;
+}
+
+const hostedActions = { requestSave: async () => undefined, isSaved: false };
+const ignoreHostedChange: InstanceChange = () => undefined;
+
+// Intent: standalone routing remains a thin adapter. The persisted runtime and renderer live in FormSurface.
+export function FormPage()
+{
+    const navigate = useNavigate();
+    const { formId = '', instanceId } = useParams();
+
+    return <FormSurface formId={formId} instanceId={instanceId} onNavigate={path => navigate(path)} />;
 }
 
 function exportApiUrl(form: FormDefinition): string | undefined
