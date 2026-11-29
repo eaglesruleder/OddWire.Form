@@ -25,3 +25,4 @@ dist-ssr
 tools/box-preview.html
 src/bestiary-mm.json
 src/bestiary-oota.json
+dist-package/
