@@ -4,6 +4,8 @@ import { evaluateTemplate, hasTemplate, templateRefs } from '../_components/cont
 import type { FormDefinition } from '../_context';
 
 import { InstanceEntity } from '../_context';
+import { nestedInstance, resolveModel } from '../_components/controllist/models/resolveModel';
+import type { ModelMap, ModelPath } from '../_components/controllist/models/resolveModel';
 
 export type FlattenedInstanceExport = {
     formId: string;
@@ -24,12 +26,14 @@ export type FlattenedPdfField = {
 // Intent: a control whose value carries {param} tokens; deferred to a second pass so its referenced params are already flattened
 type StagedField = { resolved: ControlDef; template: string };
 
-export function flattenInstance(form: FormDefinition, instance: InstanceEntity): FlattenedInstanceExport
+type ExportScope = { models: ModelMap; path: ModelPath; forPdf: boolean };
+
+export function flattenInstance(form: FormDefinition, instance: InstanceEntity, models: ModelMap = {}, forPdf = false): FlattenedInstanceExport
 {
     const values: Record<string, unknown> = {};
     const pdf: FlattenedPdfField[] = [];
 
-    resolveScope(form.controls, instance, values, pdf);
+    resolveScope(form.controls, instance, values, pdf, { models, path: [], forPdf });
 
     return {
         formId: form.formId,
@@ -40,13 +44,12 @@ export function flattenInstance(form: FormDefinition, instance: InstanceEntity):
         pdf,
         };
 }
-
 // Intent: flatten a scope in two phases — plain values first, then {param}-templated values once their referents exist
-function resolveScope(controls: ControlDef[], instance: InstanceEntity, values: Record<string, unknown>, pdf: FlattenedPdfField[]): void
+function resolveScope(controls: ControlDef[], instance: InstanceEntity, values: Record<string, unknown>, pdf: FlattenedPdfField[], scope: ExportScope): void
 {
     const staged: StagedField[] = [];
 
-    walkControls(controls, instance, values, pdf, staged);
+    walkControls(controls, instance, values, pdf, staged, scope);
     resolveStaged(staged, values, pdf);
 }
 
@@ -85,23 +88,33 @@ function resolveStaged(staged: StagedField[], values: Record<string, unknown>, p
     }
 }
 
-function walkControls(controls: ControlDef[], instance: InstanceEntity, values: Record<string, unknown>, pdf: FlattenedPdfField[], staged: StagedField[]): void
+function walkControls(controls: ControlDef[], instance: InstanceEntity, values: Record<string, unknown>, pdf: FlattenedPdfField[], staged: StagedField[], scope: ExportScope): void
 {
     for (const control of controls)
-        walkControl(control, instance, values, pdf, staged);
+        walkControl(control, instance, values, pdf, staged, scope);
 }
 
 // Intent: the walker owns the tree walk + pdf emission; flattenControl (the plugin switch) only shapes each node's value
-function walkControl(control: ControlDef, instance: InstanceEntity, values: Record<string, unknown>, pdf: FlattenedPdfField[], staged: StagedField[]): void
+function walkControl(control: ControlDef, instance: InstanceEntity, values: Record<string, unknown>, pdf: FlattenedPdfField[], staged: StagedField[], scope: ExportScope): void
 {
     const resolved = instance.resolve(control);
     const effective: ControlDef = control.type === 'calc' && resolved.type === 'calc'
         ? { ...resolved, value: control.value }
         : resolved;
 
+    if (effective.pdf && scope.forPdf && (scope.path.length || effective.type === 'model'))
+        throw new Error(`PDF export does not support model-scoped field "${effective.param}"`);
+
     const ctx: FlattenCtx =
-        { recurse: children => walkControls(children, instance, values, pdf, staged)
-        , scope:   rowScope
+        { recurse: children => walkControls(children, instance, values, pdf, staged, scope)
+        , scope: (children, row) => rowScope(children, row, scope)
+        , model: model =>
+            {
+                const result = resolveModel(model, scope.models, scope.path);
+                if (!result.controls)
+                    throw new Error(result.diagnostic);
+                return rowScope(result.controls, model.value, { ...scope, path: result.path });
+            }
         };
 
     const result = flattenControl(effective, ctx);
@@ -119,12 +132,12 @@ function walkControl(control: ControlDef, instance: InstanceEntity, values: Reco
 }
 
 // Intent: looper rows flatten in their own scope (with their own two-pass template resolve); pdf boxes inside rows are dropped
-function rowScope(controls: ControlDef[], row: unknown): Record<string, unknown>
+function rowScope(controls: ControlDef[], row: unknown, scope: ExportScope): Record<string, unknown>
 {
-    const rowInstance = new InstanceEntity(isRowInstance(row) ? row : { controls: [] });
+    const rowInstance = new InstanceEntity(nestedInstance(row));
     const rowValues: Record<string, unknown> = {};
 
-    resolveScope(controls, rowInstance, rowValues, []);
+    resolveScope(controls, rowInstance, rowValues, [], scope);
 
     return rowValues;
 }
@@ -147,12 +160,4 @@ function addPdfField(control: ControlDef, value: unknown, pdf: FlattenedPdfField
         pages: control.pdf,
         image: control.type === 'image' || control.type === 'signature',
         });
-}
-
-function isRowInstance(value: unknown): value is { controls: { param: string; [key: string]: unknown }[] }
-{
-    return typeof value === 'object'
-    &&  value !== null
-    &&  'controls' in value
-    &&  Array.isArray(value.controls);
 }

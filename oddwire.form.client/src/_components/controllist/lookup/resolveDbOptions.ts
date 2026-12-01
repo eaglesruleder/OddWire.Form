@@ -1,6 +1,7 @@
 import type { LookupTable } from '../../../_context';
 import type { InstanceEntity } from '../../../_context';
 import type { ControlOption, DbOptions } from '../controls/controlTypes';
+import { lookupKeyParam } from '../../../_context/lookupOverlay';
 
 export type ResolvedDbOptions = {
     controls: ControlOption[];
@@ -17,7 +18,7 @@ export function resolveDbOptions
     ): ResolvedDbOptions
 {
     const config = normalise(dbOptions, db);
-    const table = db[config.table];
+    const table = Object.hasOwn(db, config.table) ? db[config.table] : undefined;
 
     if (!table)
         return { controls: staticControls, disabled: true, placeholder: 'No Options' };
@@ -47,13 +48,13 @@ type NormalisedDbOptions = {
     joinOptions?: boolean;
     };
 
-// Intent: string shorthand is a bare table name — value/label default to the schema's first param
+// Intent: string shorthand follows the stable primary key, with the legacy column fallback.
 function normalise(dbOptions: DbOptions, db: Record<string, LookupTable>): NormalisedDbOptions
 {
     if (typeof dbOptions === 'string')
     {
-        const firstParam = db[dbOptions]?.schema[0]?.param ?? 'id';
-        return { table: dbOptions, valueParam: firstParam, labelParam: firstParam };
+        const key = lookupKeyParam(Object.hasOwn(db, dbOptions) ? db[dbOptions] : { schema: [] });
+        return { table: dbOptions, valueParam: key, labelParam: key };
     }
 
     return { ...dbOptions, filter: normaliseFilter(dbOptions.filter) };

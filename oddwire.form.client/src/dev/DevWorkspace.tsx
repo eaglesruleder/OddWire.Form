@@ -4,6 +4,8 @@ import Form from 'react-bootstrap/Form';
 import type { DisplayParam, FormDefinition, InstanceChange, LookupContextValue } from '../_context';
 import { FormContext, LookupContext, InstanceEntity } from '../_context';
 import { StripLayout } from '../_components/layout';
+import { ModelContext } from '../_context/ModelContext';
+import { ModelRenderContext } from '../_components/controllist/models/ModelRenderContext';
 import { ControlList, ControlTab, ControlError, DbContext, buildRootTabSections } from '../_components/controllist';
 import { downloadBlob } from '../export/pdf/downloadBlob';
 
@@ -146,20 +148,23 @@ type DevPreviewProps = {
 // Intent: same render decision as FormPage — root-tab forms lay out as page footer tabs, everything else as a control list
 function DevPreview({ form, instance, onChange, getDb }: DevPreviewProps)
 {
+    const { get: getModels } = useContext(ModelContext);
     if (!form)
         return <ControlError>No form loaded</ControlError>;
 
     const isRootTab = form.controls[0]?.type === 'tab';
 
     return (
-        <DbContext.Provider value={getDb(form.formId ?? '')}>
-            <Form>
-                {isRootTab
-                ?   <ControlTab pageLayout sections={buildRootTabSections(form.controls, instance)} instance={instance} onChange={onChange} />
-                :   <ControlList controls={form.controls} instance={instance} onChange={onChange} />
-                }
-            </Form>
-        </DbContext.Provider>
+        <ModelRenderContext.Provider value={{ models: getModels(form.formId), path: [], authoring: true }}>
+            <DbContext.Provider value={getDb(form.formId ?? '')}>
+                <Form>
+                    {isRootTab
+                    ?   <ControlTab pageLayout sections={buildRootTabSections(form.controls, instance)} instance={instance} onChange={onChange} />
+                    :   <ControlList controls={form.controls} instance={instance} onChange={onChange} />
+                    }
+                </Form>
+            </DbContext.Provider>
+        </ModelRenderContext.Provider>
         );
 }
 

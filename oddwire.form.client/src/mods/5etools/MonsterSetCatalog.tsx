@@ -59,7 +59,7 @@ export function MonsterSetCatalog()
 
             setLoadedSet(set);
             setLoadedMonsters(monsters);
-            setSelected(new Set(monsters.map(monster => monster.name)));
+            setSelected(new Set());
             setFilter('');
             setStatus(`Loaded ${monsters.length} monsters from ${label}`);
         }
@@ -82,7 +82,16 @@ export function MonsterSetCatalog()
         const incoming = mapMonsters(picked, { collection, session });
         const rows = mergeByKey(existing ?? [], incoming);
 
-        await store.saveTable(GLOBAL_SCOPE, { tableName: MONSTER_TABLE, schema: MONSTER_SCHEMA, rows });
+        const table = store.getTable(GLOBAL_SCOPE, MONSTER_TABLE);
+        try
+        {
+            await store.saveTable(GLOBAL_SCOPE, { ...table, tableName: MONSTER_TABLE, primaryKey: MONSTER_KEY, schema: MONSTER_SCHEMA, rows });
+        }
+        catch (error)
+        {
+            setStatus(error instanceof Error ? error.message : 'Import failed');
+            return;
+        }
         setStatus(`Imported ${incoming.length} from ${sourceLabel(loadedSet, sourceLabels)} - table now ${rows.length} (reopen DB Manager to see it)`);
     };
 

@@ -3,10 +3,9 @@ import type { ControlDef } from '../../_components/controllist';
 import APPEARANCE from './appearance.json';
 
 // Intent: the lookup table the monster-card form binds to (dropdown valueParam 'monster', labelParam 'name')
-export const MONSTER_TABLE = 'Monster';
+export { MONSTER_TABLE, MONSTER_KEY } from './monsterTable';
 
 // Intent: the row key — one row per creature name; merges use it, latest import overwrites a matching name
-export const MONSTER_KEY = 'monster';
 
 // Intent: loose view of a 5etools bestiary entry — only the fields this PoC mapper reads, all optional.
 // traits/actions/spellcasting are deliberately NOT read yet — they need the shared entries→text renderer (deferred).
@@ -697,7 +696,7 @@ const MONSTER_COLUMNS: { param: string; label: string }[] =
     ,{ param: 'speed', label: 'Speed' }
     ,{ param: 'speedExtra', label: 'Other Speeds' }
     ,{ param: 'initiative', label: 'Initiative' }
-    ,{ param: 'passive', label: 'Passive Perception' }
+    ,{ param: 'passive', label: 'PP' }
     ,{ param: 'strAttr', label: 'STR Score' }
     ,{ param: 'dexAttr', label: 'DEX Score' }
     ,{ param: 'conAttr', label: 'CON Score' }

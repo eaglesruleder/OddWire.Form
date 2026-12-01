@@ -1,4 +1,5 @@
 import type { ControlDef } from '../_components/controllist';
+import type { ModelRowMigration } from './migrateModelRows';
 
 export type ParamList = string | string[];
 export type DisplayParam = string | null;
@@ -21,9 +22,11 @@ export type FormDefinition = {
     orderParam?: ParamList;
     dateModified?: string;
     controls: ControlDef[];
+    modelRowMigration?: ModelRowMigration;
     };
 
 export type FormExportDefinition = {
+    json?: boolean;
     api?: string | boolean | {
         url?: string;
         };
@@ -76,6 +79,8 @@ export const GLOBAL_SCOPE = '_global';
 
 export type LookupTable = {
     tableName: string;
+    primaryKey?: string;
+    mergeMode?: 'replace' | 'overlay';
     lastUpdated?: string;
     schema: ControlDef[];
     rows: Record<string, unknown>[];

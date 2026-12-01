@@ -16,6 +16,8 @@ import
 import { ControlCollapsible, ControlLooper, ControlPopup, ControlTab } from './controls/layout';
 import { DbContext, resolveDbOptions } from './lookup';
 import { fillLookupSelection } from './lookup/fillLookupSelection';
+import { ControlModel } from './models/ControlModel';
+import { ModelRenderContext } from './models/ModelRenderContext';
 import { resolveLabel } from './resolveLabel';
 import { resolveIcon } from './resolveIcon';
 
@@ -30,6 +32,7 @@ type ControlItemProps = {
 export function ControlItem({ control, instance, onChange, depth = 0, readonly = false }: ControlItemProps)
 {
     const db = useContext(DbContext);
+    const inModel = useContext(ModelRenderContext).path.length > 0;
     const resolved = instance.resolve(control);
     resolved.readonly = resolved.readonly || readonly;
     resolved.label = resolveLabel(resolved.label, instance);
@@ -46,14 +49,15 @@ export function ControlItem({ control, instance, onChange, depth = 0, readonly =
         case 'text':     return <ControlTextField {...resolved} onChange={onChange} />;
         case 'textarea': return <ControlTextArea  {...resolved} onChange={onChange} />;
         case 'checkbox': return <ControlCheckbox  {...resolved} onChange={onChange} />;
-        case 'image':    return <ControlImage     {...resolved} onChange={onChange} formId={instance.instance.formId ?? ''} instanceId={instance.instanceId} />;
-        case 'signature':return <ControlImage     {...resolved} draw={signatureDraw(resolved.draw)} onChange={onChange} formId={instance.instance.formId ?? ''} instanceId={instance.instanceId} />;
-        case 'radio':    return <ControlRadio     {...resolved} {...optionSource(resolved.dbOptions, resolved.controls, db, instance)} onChange={fillOnChange(resolved.dbOptions, db, onChange, instance)} />;
-        case 'dropdown': return <ControlDropdown  {...resolved} {...optionSource(resolved.dbOptions, resolved.controls, db, instance)} onChange={fillOnChange(resolved.dbOptions, db, onChange, instance)} />;
+        case 'image':    return <ControlImage     {...resolved} {...instance.imageLocation()} onChange={onChange} />;
+        case 'signature':return <ControlImage     {...resolved} {...instance.imageLocation()} draw={signatureDraw(resolved.draw)} onChange={onChange} />;
+        case 'radio':    return <ControlRadio     {...resolved} {...optionSource(resolved.dbOptions, resolved.controls, db, instance, inModel)} onChange={fillOnChange(resolved.dbOptions, db, onChange, instance)} />;
+        case 'dropdown': return <ControlDropdown  {...resolved} {...optionSource(resolved.dbOptions, resolved.controls, db, instance, inModel)} onChange={fillOnChange(resolved.dbOptions, db, onChange, instance)} />;
         case 'collapsible': return <ControlCollapsible {...resolved} icon={resolveIcon(resolved.icon, instance)} instance={instance} onChange={onChange} depth={depth} readonly={readonly} />;
         case 'popup':       return <ControlPopup       {...resolved} instance={instance} onChange={onChange} readonly={readonly} />;
         case 'tab':         return <ControlTab sections={[{ param: resolved.param, label: resolved.label ?? resolved.param, controls: resolved.controls }]} instance={instance} onChange={onChange} depth={depth} readonly={readonly} />;
-        case 'looper':      return <ControlLooper      {...resolved} onChange={onChange} readonly={readonly} />;
+        case 'looper':      return <ControlLooper      {...resolved} instance={instance} onChange={onChange} readonly={readonly} />;
+        case 'model':       return <ControlModel control={resolved} instance={instance} onChange={onChange} depth={depth} />;
         default:
         {
             const def = resolved as ControlDef;
@@ -68,10 +72,15 @@ function optionSource
     ,staticControls: ControlOption[] | undefined
     ,db: Record<string, LookupTable>
     ,instance: InstanceEntity
+    ,inModel: boolean
     ): { controls?: ControlOption[]; disabled?: boolean; placeholder?: string }
 {
     if (!dbOptions)
         return {};
+
+    const table = typeof dbOptions === 'string' ? dbOptions : dbOptions.table;
+    if (inModel && !Object.hasOwn(db, table))
+        return { controls: staticControls ?? [], disabled: true, placeholder: `Lookup table "${table}" unavailable` };
 
     return resolveDbOptions(dbOptions, db, instance, staticControls ?? []);
 }

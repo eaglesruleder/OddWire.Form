@@ -5,6 +5,7 @@ import { ControlError } from '../../_components/controllist';
 import { StripLayout } from '../../_components/layout';
 import { FormContext, InstanceContext, InstanceEntity, PdfTemplateContext, FormImageContext } from '../../_context';
 import type { FormDefinition } from '../../_context';
+import { ModelContext } from '../../_context/ModelContext';
 import { FormPdfExporter } from '../FormPdfExporter';
 
 import { downloadBlob } from './downloadBlob';
@@ -17,6 +18,7 @@ export function ExportPDFPage()
     const { getInstance } = useContext(InstanceContext);
     const { getTemplate } = useContext(PdfTemplateContext);
     const images = useContext(FormImageContext);
+    const { get: getModels } = useContext(ModelContext);
 
     const [form, setForm] = useState<FormDefinition | null>(null);
     const [blob, setBlob] = useState<Blob | null>(null);
@@ -52,7 +54,7 @@ export function ExportPDFPage()
                     throw new Error('Instance Not Found');
 
                 const template = await getTemplate(loadedForm.formId);
-                const exported = await new FormPdfExporter(loadedForm, InstanceEntity.from(loadedInstance), template, images).export();
+                const exported = await new FormPdfExporter(loadedForm, InstanceEntity.from(loadedInstance), template, images, getModels(formId)).export();
 
                 if (active)
                 {
@@ -73,7 +75,7 @@ export function ExportPDFPage()
         })();
 
         return () => { active = false; };
-    }, [formId, instanceId, getForm, getInstance, getTemplate, images]);
+    }, [formId, instanceId, getForm, getInstance, getTemplate, images, getModels]);
 
     const url = useMemo(() =>
     {

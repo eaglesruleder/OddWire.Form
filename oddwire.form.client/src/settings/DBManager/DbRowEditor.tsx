@@ -9,20 +9,24 @@ import { ControlList } from '../../_components/controllist';
 import { ControlDropdown } from '../../_components/controllist/controls';
 import { DupResolvePopup } from './DupResolvePopup';
 import { keyOf, rowLabel, mergeRows } from './rowUtils';
+import { canonicalLookupKey, lookupKeyParam } from '../../_context/lookupOverlay';
 
 type Row = Record<string, unknown>;
 
 type DbRowEditorProps = {
     schema: ControlDef[];
+    primaryKey?: string;
     rows: Row[];
     onChange: (rows: Row[]) => void;
     };
 
 // Intent: a row is a controlform instance — schema is the model, the picked row is the instance. Existing-row edits are
 // live in-place (key hidden = no collision); add-new is a DRAFT committed on Save, resolving key collisions via a popup.
-export function DbRowEditor({ schema, rows, onChange }: DbRowEditorProps)
+export function DbRowEditor({ schema: columns, primaryKey, rows, onChange }: DbRowEditorProps)
 {
-    const keyParam = schema[0]?.param ?? 'id';
+    const keyParam = lookupKeyParam({ schema: columns, primaryKey });
+    const keyColumn = columns.find(column => column.param === keyParam);
+    const schema: ControlDef[] = primaryKey && !keyColumn ? [{ type: 'text', param: primaryKey }, ...columns] : columns;
 
     const [entity, setEntity] = useState<InstanceEntity | null>(null);
     const [isNew, setIsNew] = useState(false);
@@ -77,8 +81,8 @@ export function DbRowEditor({ schema, rows, onChange }: DbRowEditorProps)
 
         if (!isNew && selectedKey)
         {
-            const row = controlsToRow(schema, entity);
-            onChange(rows.map(r => keyOf(r, keyParam) === selectedKey ? row : r));
+            if (param !== keyParam)
+                onChange(rows.map(r => keyOf(r, keyParam) === selectedKey ? { ...r, [param]: entity.get(param)?.value } : r));
         }
 
         bumpRender();
@@ -92,9 +96,9 @@ export function DbRowEditor({ schema, rows, onChange }: DbRowEditorProps)
 
         const row = controlsToRow(schema, entity);
 
-        if (!keyOf(row, keyParam))
+        if (primaryKey ? canonicalLookupKey(row[keyParam]) === undefined : !keyOf(row, keyParam))
         {
-            window.alert(`Enter a ${schema[0]?.label ?? keyParam} first`);
+            window.alert(`Enter a ${keyColumn?.label ?? keyParam} first`);
             return;
         }
 
@@ -133,7 +137,7 @@ export function DbRowEditor({ schema, rows, onChange }: DbRowEditorProps)
 
             <ControlDropdown
                 param="__row"
-                label={schema[0]?.label ?? keyParam}
+                label={keyColumn?.label ?? keyParam}
                 placeholder="Select a row…"
                 value={selectedKey ?? ''}
                 controls={rowOptions}

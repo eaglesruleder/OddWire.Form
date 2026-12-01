@@ -6,6 +6,7 @@ import type { DisplayParam, FormDefinition, FormIndexEntry, ParamList } from './
 
 import { instanceStore } from './InstanceContext';
 import { lookupStore } from './LookupContext';
+import { modelStore } from './ModelContext';
 import { requireFormScope } from './lookupKeys';
 import { formImageStore } from './FormImageContext';
 import { pdfTemplateStore } from './PdfTemplateContext';
@@ -79,6 +80,8 @@ class FormStore implements FormContextValue
             return;
 
         await lookupStore.initialise();
+        await modelStore.initialise();
+        await formImageStore.initialise();
         this.index = await storage.getItem<FormIndexEntry[]>(INDEX_KEY) ?? [];
 
         if (this.index.length === 0)
@@ -141,6 +144,7 @@ class FormStore implements FormContextValue
     {
         requireFormScope(formId);
         await lookupStore.deleteScope(formId);
+        await modelStore.deleteLocal(formId);
         await storage.removeItem(formId);
         this.index = this.index.filter(entry => entry.formId !== formId);
         await storage.setItem(INDEX_KEY, this.index);
@@ -151,8 +155,12 @@ class FormStore implements FormContextValue
     {
         await installFormPackage(await loadFormPackage(url),
             {replaceScope: lookupStore.replaceScope
+            ,validateScope: lookupStore.validateScope
+            ,getTables: lookupStore.get
+            ,models: modelStore
             ,saveForm: this.saveForm
             ,saveInstance: instanceStore.save
+            ,getInstance: instanceStore.getInstance
             ,saveTemplate: pdfTemplateStore.saveTemplate
             ,images: formImageStore
             });
@@ -186,7 +194,7 @@ function controlLabels(controls: ControlDef[], labels: Record<string, string> = 
     {
         labels[control.param] = control.label ?? labels[control.param] ?? control.param;
 
-        if ('controls' in control && Array.isArray(control.controls) && isControlDefs(control.controls))
+        if (control.type !== 'model' && 'controls' in control && Array.isArray(control.controls) && isControlDefs(control.controls))
             controlLabels(control.controls, labels);
     }
 
@@ -202,7 +210,7 @@ function controlDefault(controls: ControlDef[], param: string): unknown
         if (control.param === param && control.value !== undefined)
             return control.value;
 
-        if ('controls' in control && Array.isArray(control.controls) && isControlDefs(control.controls))
+        if (control.type !== 'model' && 'controls' in control && Array.isArray(control.controls) && isControlDefs(control.controls))
         {
             const found = controlDefault(control.controls, param);
             if (found !== undefined)

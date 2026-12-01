@@ -1,7 +1,7 @@
 {
   "formId": "44444444-4444-4444-8444-444444444444",
   "label": "Monster Reference Card",
-  "version": "0.6.1",
+  "version": "0.6.4",
   "displayParam": [
     "name",
     "hp",
@@ -242,7 +242,7 @@
         {
           "type": "text",
           "param": "passive",
-          "label": "Passive Perception",
+          "label": "PP",
           "stacked": true,
           "cellClassName": "sm-col-6 lg-col-3",
           "pdf": {

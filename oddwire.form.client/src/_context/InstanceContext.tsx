@@ -5,6 +5,7 @@ import type { FormInstance, ControlInstance, InstanceIndexEntry, ProjectionRecor
 
 import { formStore, paramList } from './FormContext';
 import { upsert } from './storeUtils';
+import { migrateModelRows } from './migrateModelRows';
 import testInstance from './data/instances/testinstance.json';
 
 const INDEX_KEY = 'index';
@@ -14,6 +15,7 @@ const seedInstances =
     ] as unknown as FormInstance[];
 
 const storage = localforage.createInstance({ name: 'oddwire.form', storeName: 'instances' });
+const migrationBackups = localforage.createInstance({ name: 'oddwire.form', storeName: 'modelMigrationBackups' });
 
 function compressDuplicates(instance: FormInstance): FormInstance
 {
@@ -58,7 +60,22 @@ class InstanceStore implements InstanceContextValue
     getInstance = async (instanceId: string): Promise<FormInstance | undefined> =>
     {
         const body = await storage.getItem<FormInstance>(instanceId);
-        return body ? compressDuplicates(body) : undefined;
+        if (!body)
+            return undefined;
+        const form = body.formId ? await formStore.getForm(body.formId) : undefined;
+        const migration = form?.modelRowMigration;
+        if (!migration || migration.version !== form?.version)
+            return compressDuplicates(body);
+
+        const migrated = migrateModelRows(body, migration);
+        if (migrated !== body)
+        {
+            const key = JSON.stringify([body.formId, migration.version, instanceId]);
+            if (!(await migrationBackups.getItem(key)))
+                await migrationBackups.setItem(key, body);
+            await storage.setItem(instanceId, migrated);
+        }
+        return compressDuplicates(migrated);
     };
 
     list = (formId: string): InstanceIndexEntry[] =>

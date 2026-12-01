@@ -8,6 +8,7 @@ import 'react-swipeable-list/dist/styles.css';
 import type { DisplayParam, FormIndexEntry, InstanceIndexEntry, ParamList } from '../_context';
 
 import { FormContext, InstanceContext, FormImageContext, PdfTemplateContext } from '../_context';
+import { FORM_DEFAULT_INSTANCE } from '../_context/FormImageContext';
 import { StripLayout } from '../_components/layout';
 import { ControlDropdown } from '../_components/controllist/controls';
 import { isCapturedImage, imageValueText } from '../_components/controllist';
@@ -109,7 +110,7 @@ export function LandingPage()
     {
         const ownedImages = await images.imagesFor({ formId: form.formId });
 
-        await Promise.all(ownedImages.map(record => images.deleteImage(record.id)));
+        await Promise.all(ownedImages.filter(record => record.instanceId !== FORM_DEFAULT_INSTANCE).map(record => images.deleteImage(record.id)));
         await deleteTemplate(form.formId);
         await deleteForm(form.formId);
 

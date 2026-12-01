@@ -4,13 +4,14 @@ import type { ReactNode } from 'react';
 import { FormContext, formStore } from './FormContext';
 import { InstanceContext, instanceStore } from './InstanceContext';
 import { LookupContext, lookupStore } from './LookupContext';
+import { ModelContext, modelStore } from './ModelContext';
 import { PdfTemplateContext, pdfTemplateStore } from './PdfTemplateContext';
 import { FormImageContext, formImageStore } from './FormImageContext';
 import { StripLayout } from '../_components/layout';
 
 export function ContextsProvider({ children }: { children: ReactNode })
 {
-    const [initialised, setInitialised] = useState(formStore.initialised && instanceStore.initialised && lookupStore.initialised && pdfTemplateStore.initialised && formImageStore.initialised);
+    const [initialised, setInitialised] = useState(formStore.initialised && instanceStore.initialised && lookupStore.initialised && modelStore.initialised && pdfTemplateStore.initialised && formImageStore.initialised);
 
     useEffect(() =>
     {
@@ -20,10 +21,11 @@ export function ContextsProvider({ children }: { children: ReactNode })
         (async () =>
         {
             await lookupStore.initialise();
+            await modelStore.initialise();
+            await formImageStore.initialise();
             await formStore.initialise();
             await instanceStore.initialise();
             await pdfTemplateStore.initialise();
-            await formImageStore.initialise();
 
             if (active)
                 setInitialised(true);
@@ -43,11 +45,13 @@ export function ContextsProvider({ children }: { children: ReactNode })
         <FormContext.Provider value={formStore}>
             <InstanceContext.Provider value={instanceStore}>
                 <LookupContext.Provider value={lookupStore}>
-                    <PdfTemplateContext.Provider value={pdfTemplateStore}>
-                        <FormImageContext.Provider value={formImageStore}>
-                            {children}
-                        </FormImageContext.Provider>
-                    </PdfTemplateContext.Provider>
+                    <ModelContext.Provider value={modelStore}>
+                        <PdfTemplateContext.Provider value={pdfTemplateStore}>
+                            <FormImageContext.Provider value={formImageStore}>
+                                {children}
+                            </FormImageContext.Provider>
+                        </PdfTemplateContext.Provider>
+                    </ModelContext.Provider>
                 </LookupContext.Provider>
             </InstanceContext.Provider>
         </FormContext.Provider>

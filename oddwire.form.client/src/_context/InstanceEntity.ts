@@ -1,5 +1,6 @@
 import type { ControlDef } from '../_components/controllist';
 import type { FormInstance, ControlInstance } from './types';
+import { nestedInstance } from '../_components/controllist/models/resolveModel';
 
 export type InstanceChange = (value: unknown, key: string, subkey?: string) => void;
 
@@ -19,6 +20,8 @@ export function mergeInstances(base: FormInstance, ...overlays: FormInstance[]):
 }
 
 const PERSIST_DEBOUNCE_MS = 400;
+type ImagePathPart = { model: string } | { looper: string; row: string | number };
+type ImageOwner = { formId?: string; instanceId?: string; path: ImagePathPart[] };
 
 // Intent: the live-data root — holds the overlay, applies edits (key-lossy), and owns debounced persistence so callers
 // don't save the whole instance on every keystroke. React rendering stays with the caller (this class is store-agnostic).
@@ -28,10 +31,29 @@ export class InstanceEntity
 
     private onPersist?: (instance: FormInstance) => void;
     private timer?: ReturnType<typeof setTimeout>;
+    private readonly parentImageOwner?: ImageOwner;
 
-    constructor(instance: FormInstance)
+    constructor(instance: FormInstance, parentImageOwner?: ImageOwner)
     {
         this.instance = instance;
+        this.parentImageOwner = parentImageOwner;
+    }
+
+    child(instance: FormInstance, part: ImagePathPart): InstanceEntity
+    {
+        const owner = this.imageOwner();
+        return new InstanceEntity(instance, { ...owner, path: [...owner.path, part] });
+    }
+
+    imageLocation(): { formId: string; instanceId: string; occurrence?: string }
+    {
+        const { formId, instanceId, path } = this.imageOwner();
+        return { formId: formId ?? '', instanceId: instanceId ?? '', occurrence: path.length ? JSON.stringify(path) : undefined };
+    }
+
+    private imageOwner(): ImageOwner
+    {
+        return this.parentImageOwner ?? { formId: this.instance.formId, instanceId: this.instance.instanceId, path: [] };
     }
 
     static from(instance: FormInstance): InstanceEntity
@@ -63,7 +85,16 @@ export class InstanceEntity
 
     resolve(control: ControlDef): ControlDef
     {
-        return { ...control, ...this.get(control.param) } as unknown as ControlDef;
+        const overlay = this.get(control.param);
+        if (control.type === 'model')
+        {
+            const value = control.value && overlay?.value && typeof overlay.value === 'object' && 'controls' in overlay.value
+                ? mergeInstances({ ...control.value, ...nestedInstance(overlay.value), controls: control.value.controls }, nestedInstance(overlay.value))
+                : overlay && Object.hasOwn(overlay, 'value') ? overlay.value : control.value;
+            return { ...control, ...overlay, type: 'model', param: control.param, src: control.src, controls: control.controls, value } as ControlDef;
+        }
+        const resolved = { ...control, ...overlay } as ControlDef;
+        return resolved.type === 'model' ? control : resolved;
     }
 
     setValue(param: string, subkey: string, value: unknown): void

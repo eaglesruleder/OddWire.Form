@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 
-import type { FormContextValue, FormImageContextValue, InstanceContextValue, LookupContextValue, PdfTemplateContextValue } from '../_context';
+import type { FormContextValue, FormDefinition, FormImageContextValue, InstanceContextValue, LookupContextValue, PdfTemplateContextValue } from '../_context';
 import { FormContext, FormImageContext, InstanceContext, LookupContext, PdfTemplateContext } from '../_context';
 import { FormSurface, HostedFormSurface } from './FormPage';
 
@@ -105,6 +105,32 @@ it('renders from host-supplied identity without a Router', async () =>
         );
 
     expect(await screen.findByRole('heading', { name: 'Embedded Form' })).toBeInTheDocument();
+});
+
+it.each<{ config: FormDefinition['export']; actions: string[] }>([
+    { config: {}, actions: [] },
+    { config: { json: false }, actions: [] },
+    { config: { json: true }, actions: ['Export JSON'] },
+    { config: { api: '/api/test', pdf: true }, actions: ['Export API', 'Export PDF'] },
+])('shows only enabled export actions for $config', async ({ config, actions }) =>
+{
+    const forms: FormContextValue = {
+        ...formContext,
+        getForm: async formId => ({ formId, label: 'Exportable form', controls: [], export: config }),
+    };
+
+    render(<FormContext.Provider value={forms}><FormSurface formId="exportable" /></FormContext.Provider>);
+    await screen.findByRole('heading', { name: 'Exportable form' });
+    if (actions.length === 0)
+    {
+        expect(screen.getByTitle('Save')).toBeInTheDocument();
+        expect(screen.queryByTitle('Export')).not.toBeInTheDocument();
+        return;
+    }
+
+    fireEvent.click(screen.getByTitle('Export'));
+    expect((await screen.findAllByRole('button', { name: /^Export / })).map(button => button.textContent)).toEqual(actions);
+    expect(screen.getByRole('button', { name: 'Save' })).toBeInTheDocument();
 });
 
 it('renders a replacement hosted snapshot without store ownership or editable controls', async () =>

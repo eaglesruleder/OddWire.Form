@@ -170,6 +170,10 @@ export type LooperControlDef = ControlDefBase<'looper', LooperRowInstance[]> & {
     controls: ControlDef[];
     addRows?: boolean;
     };
+export type ModelControlDef = ControlDefBase<'model', LooperRowInstance> & {
+    src?: string;
+    controls?: ControlDef[];
+    };
 
 export type ControlDef =
     | LabelControlDef
@@ -184,13 +188,15 @@ export type ControlDef =
     | CollapsibleControlDef
     | TabControlDef
     | PopupControlDef
-    | LooperControlDef;
+    | LooperControlDef
+    | ModelControlDef;
 
 // Intent: export-flatten plugin contract. A control's flatten returns { value } to emit under its param, or undefined to
 // emit nothing (layout recurses via ctx). The walker owns the tree walk + pdf emission; plugins only shape their node.
 export type FlattenResult = { value: unknown } | undefined;
 
 export type FlattenCtx = {
+    model: (control: ModelControlDef) => Record<string, unknown>;
     recurse: (children: ControlDef[]) => void;                                 // flatten children into the same flat scope
     scope: (children: ControlDef[], row: unknown) => Record<string, unknown>;  // flatten children into a fresh row scope
     };

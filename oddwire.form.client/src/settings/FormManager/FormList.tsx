@@ -6,10 +6,12 @@ import ToastContainer from 'react-bootstrap/ToastContainer';
 
 import type { FormDefinition } from '../../_context';
 import { FormContext, InstanceContext, PdfTemplateContext, FormImageContext, LookupContext } from '../../_context';
+import { ModelContext } from '../../_context/ModelContext';
 import { installFormPackage } from '../../_context/installFormPackage';
 
 import { loadFormPackage } from './formPackages';
 import type { BundledFormPackage } from './formPackages';
+import { bundledPackageUrls } from './bundledPackageUrls';
 import './formManager.css';
 
 // Intent: the install catalogue is every loose JSON form + zip package, from both the shared data/forms folder and each
@@ -18,23 +20,18 @@ const bundledForms = Object.values(
     {...import.meta.glob('../../_context/data/forms/*.json', { eager: true })
     ,...import.meta.glob('../../mods/*/forms/*.json', { eager: true })
     })
-    .map(module => ({ form: (module as { default: FormDefinition }).default, images: [], instances: [], tables: [] }));
-
-const bundledPackageUrls = Object.values(
-    {...import.meta.glob('../../_context/data/forms/*.zip', { eager: true, query: '?url', import: 'default' })
-    ,...import.meta.glob('../../mods/*/forms/*.zip', { eager: true, query: '?url', import: 'default' })
-    })
-    .map(url => String(url));
+    .map(module => ({ form: (module as { default: FormDefinition }).default, images: [], instances: [], tables: [], models: [] }));
 
 type FormAction = { label: string; variant: ButtonProps['variant'] };
 
 export function FormList()
 {
     const { list, saveForm } = useContext(FormContext);
-    const { save: saveInstance } = useContext(InstanceContext);
+    const { save: saveInstance, getInstance } = useContext(InstanceContext);
     const { saveTemplate } = useContext(PdfTemplateContext);
     const images = useContext(FormImageContext);
-    const { replaceScope } = useContext(LookupContext);
+    const models = useContext(ModelContext);
+    const { replaceScope, validateScope, get: getTables } = useContext(LookupContext);
     const [packages, setPackages] = useState<BundledFormPackage[]>(bundledForms);
     const [toastMessage, setToastMessage] = useState<string>();
     const [, bumpRender] = useReducer(tick => tick + 1, 0);
@@ -70,7 +67,7 @@ export function FormList()
     {
         try
         {
-            await installFormPackage(pkg, { saveForm, saveInstance, saveTemplate, images, replaceScope });
+            await installFormPackage(pkg, { saveForm, saveInstance, getInstance, saveTemplate, images, replaceScope, validateScope, getTables, models });
 
             bumpRender();
         }

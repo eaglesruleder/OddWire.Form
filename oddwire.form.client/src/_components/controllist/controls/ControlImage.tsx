@@ -14,6 +14,7 @@ import { SignaturePad } from './SignaturePad';
 type ControlImageProps = CoreControlProps<string | CapturedImage> & {
     formId: string;
     instanceId: string;
+    occurrence?: string;
     draw?: DrawConfig;
     thumbfull?: boolean;
     };
@@ -41,6 +42,7 @@ export function ControlImage(props: ControlImageProps)
 
     const draw = normaliseDraw(props.draw);
     const showUpload = !draw || draw.allowUpload;
+    const canEdit = !props.disabled && !props.readonly && !!props.formId && !!props.instanceId;
 
     useEffect(() =>
     {
@@ -113,6 +115,7 @@ export function ControlImage(props: ControlImageProps)
                 ,formId: props.formId
                 ,instanceId: props.instanceId
                 ,param: props.param
+                ,occurrence: props.occurrence
                 ,mime: data.mime
                 ,w: data.w
                 ,h: data.h
@@ -154,7 +157,8 @@ export function ControlImage(props: ControlImageProps)
     {
         const record = await images.getImage(id);
 
-        if (record?.instanceId === props.instanceId)
+        if (record?.instanceId === props.instanceId && record.formId === props.formId
+            && record.param === props.param && record.occurrence === props.occurrence)
             await images.deleteImage(id);
     };
 
@@ -167,7 +171,7 @@ export function ControlImage(props: ControlImageProps)
         }
 
         if (captured)
-            setZoomUrl(await images.getObjectUrl(captured.id));
+            setZoomUrl(await images.getObjectUrl(captured.id) ?? captured.thumbnail);
     };
 
     return (
@@ -186,7 +190,7 @@ export function ControlImage(props: ControlImageProps)
             :   <span className="text-muted">{props.placeholder ?? 'No image'}</span>
             }
 
-            {!props.disabled && !props.readonly &&
+            {canEdit &&
             <div className="flex gap mt-2">
                 {showUpload &&
                 <button type="button" className="btn btn-outline-primary btn-sm" disabled={busy} onClick={onOpenClick}>{busy ? 'Working…' : 'Open'}</button>
@@ -201,7 +205,7 @@ export function ControlImage(props: ControlImageProps)
             </div>
             }
 
-            {draw && !props.readonly &&
+            {draw && canEdit &&
             <Modal show={drawing} onHide={() => setDrawing(false)} centered size="lg">
                 <Modal.Body className="center">
                     <SignaturePad

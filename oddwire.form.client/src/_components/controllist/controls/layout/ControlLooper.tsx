@@ -1,5 +1,4 @@
-import type { FormInstance, InstanceChange } from '../../../../_context';
-import { InstanceEntity } from '../../../../_context';
+import type { FormInstance, InstanceChange, InstanceEntity } from '../../../../_context';
 
 import { ControlButton } from '../ControlButton';
 import type { ControlDef, LooperRowInstance } from '../controlTypes';
@@ -16,6 +15,7 @@ type ControlLooperProps = {
     cellClassName?: string;
     readonly?: boolean;
     onChange?: InstanceChange;
+    instance: InstanceEntity;
     };
 
 export function ControlLooper(props: ControlLooperProps)
@@ -27,14 +27,14 @@ export function ControlLooper(props: ControlLooperProps)
     const addRows = props.addRows ?? false;
 
     const addRow = () =>
-        props.onChange?.([...rows, { controls: [] }], props.param);
+        props.onChange?.([...rows, { instanceId: crypto.randomUUID(), controls: [] }], props.param);
 
     return (
         <div>
             <div className="control-grid">
                 {rows.map((row, rowIndex) =>
                 {
-                    const rowEntity = new InstanceEntity(row as FormInstance);
+                    const rowEntity = props.instance.child(row, { looper: props.param, row: row.instanceId ?? rowIndex });
                     const onRowChange: InstanceChange = (value, key, subkey = 'value') =>
                     {
                         rowEntity.setValue(key, subkey, value);

@@ -1,4 +1,4 @@
-import { useContext, useReducer, useState } from 'react';
+import { useContext, useMemo, useReducer, useState } from 'react';
 import Button from 'react-bootstrap/Button';
 
 import type { ControlDef, TabSection } from '../../_components/controllist';
@@ -8,6 +8,8 @@ import { LookupContext, GLOBAL_SCOPE } from '../../_context';
 import { ControlTab } from '../../_components/controllist';
 import { ControlDropdown } from '../../_components/controllist/controls';
 import { MonsterImportPopup } from '../../mods/5etools';
+import { MONSTER_TABLE } from '../../mods/5etools/monsterMapper';
+import { lookupKeyParam } from '../../_context/lookupOverlay';
 import { SettingsPane } from '../SettingsPane';
 import { ImportFromFileButton } from './ImportFromFileButton';
 import { DbSchemaEditor } from './DbSchemaEditor';
@@ -33,11 +35,23 @@ export function DbManager()
 
     const tables = store.listTables(GLOBAL_SCOPE);
     const selectedTable = selected ? store.getTable(GLOBAL_SCOPE, selected) : undefined;
+    const schema = useMemo(() => selectedTable?.tableName === MONSTER_TABLE
+        ? selectedTable.schema.map(control => control.param === 'passive' && /^passive\s+perception$/i.test(control.label ?? '')
+            ? { ...control, label: 'PP' }
+            : control)
+        : selectedTable?.schema, [selectedTable]);
 
     const persist = async (mutate: Promise<unknown>) =>
     {
-        await mutate;
-        bumpRender();
+        try
+        {
+            await mutate;
+            bumpRender();
+        }
+        catch (error)
+        {
+            window.alert(error instanceof Error ? error.message : 'Lookup update failed');
+        }
     };
 
     const saveTable = (table: LookupTable) =>
@@ -75,7 +89,7 @@ export function DbManager()
             return;
         }
 
-        const keyParam = table.schema[0]?.param ?? 'id';
+        const keyParam = lookupKeyParam(table);
         const collisions = collisionsOf(table.rows, rows, keyParam);
 
         if (collisions.length === 0)
@@ -138,12 +152,12 @@ export function DbManager()
         [{param: 'model'
          ,label: 'Edit Model'
          ,disabled: !selectedTable
-         ,content: selectedTable && <DbSchemaEditor key={selectedTable.tableName} schema={selectedTable.schema} onChange={onSchemaChange} />
+         ,content: selectedTable && schema && <DbSchemaEditor key={selectedTable.tableName} schema={schema} primaryKey={selectedTable.primaryKey} onChange={onSchemaChange} />
          }
         ,{param: 'rows'
          ,label: 'Edit Rows'
          ,disabled: !selectedTable
-         ,content: selectedTable && <DbRowEditor key={selectedTable.tableName} schema={selectedTable.schema} rows={selectedTable.rows} onChange={onRowsChange} />
+         ,content: selectedTable && schema && <DbRowEditor key={selectedTable.tableName} schema={schema} primaryKey={selectedTable.primaryKey} rows={selectedTable.rows} onChange={onRowsChange} />
          }
         ];
 

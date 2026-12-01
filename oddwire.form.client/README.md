@@ -116,7 +116,19 @@ A form ZIP can include `db/Difficulty.json` alongside `form.json`:
   "rows": [{ "id": "easy", "name": "Easy" }] }
 ```
 
-A control can use `"dbOptions": { "table": "Difficulty", "valueParam": "id", "labelParam": "name" }`. The filename supplies the table name. Tables are private to the form and replace global tables of the same name; installing or refreshing the package replaces the form's entire local table scope.
+A control can use `"dbOptions": { "table": "Difficulty", "valueParam": "id", "labelParam": "name" }`. The filename supplies the table name. Installing or refreshing the package replaces the form's entire local table scope. A local table replaces a same-named global table by default.
+
+To inherit and override individual global rows, use `"mergeMode": "overlay"` and declare a `"primaryKey"` on the overlay or its global base. For example, `db/Example.json` can contain:
+
+```json
+{
+  "mergeMode": "overlay",
+  "primaryKey": "id",
+  "rows": [{ "id": "sample", "name": "Local label" }]
+}
+```
+
+Omit `schema` to inherit global columns. Missing row fields inherit, and explicit values such as `null` and `""` replace global values. The merged table is visible only in the consuming form.
 
 To convert an existing JSON table, create a map such as `difficulty-map.json`:
 
@@ -142,3 +154,14 @@ For object rows, use paths such as `/code` or `/details/name` instead of numeric
 The mapper generates text schema columns, preserves the original JSON values (including arrays and objects),
 and reports missing fields with the row number. It leaves source markup as supplied. Put the result under
 `db/` in the form ZIP.
+
+## Form package values and images
+
+Set `"packageFormat": 2` in `manifest.json`. A direct `values/<param>.txt`, `.json`, `.png`, or `.jpg`
+assigns a compatible control default by param. Saved instance values keep precedence. Put reusable pictures under
+`images/` and reference them in an authored image value with `{ "src": "portraits/token.png" }`.
+The source is relative to `images/`. Form defaults, packaged models, image fields in lookup rows, and bundled
+instances can share one stored image. Keep the source files with the package for portability.
+
+An unmarked package keeps the legacy `images/<param>` assignment. Update a legacy package by moving those
+implicit defaults to `values/` before setting format 2.

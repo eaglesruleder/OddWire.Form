@@ -3,8 +3,7 @@ import localforage from 'localforage';
 
 const storage = localforage.createInstance({ name: 'oddwire.form', storeName: 'formImages' });
 
-// Intent: instanceId sentinel for a form-default image (shipped by a package, shared by every instance) — never a real
-// instance id, so imagesFor({ formId, instanceId: FORM_DEFAULT_INSTANCE }) finds exactly the defaults to sweep on reinstall.
+// Intent: package blobs can outlive their original form because saved instances and published models can still refer to them.
 export const FORM_DEFAULT_INSTANCE = '_default';
 
 // Intent: the full-res captured image is owned here as a Blob; the instance value carries only { id, thumbnail }.
@@ -14,6 +13,9 @@ export type StoredImage = {
     formId: string;
     instanceId: string;
     param: string;
+    occurrence?: string;
+    packagePath?: string;
+    thumbnail?: string;
     mime: string;
     w: number;
     h: number;
@@ -44,6 +46,7 @@ class FormImageStore implements FormImageContextValue
     saveImage = async (record: StoredImage): Promise<void> =>
     {
         await storage.setItem(record.id, record);
+        this.revoke(record.id);
     };
 
     getImage = async (id: string): Promise<StoredImage | undefined> =>

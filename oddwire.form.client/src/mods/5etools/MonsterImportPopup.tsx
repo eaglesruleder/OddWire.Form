@@ -7,6 +7,6 @@ export const MonsterImportPopup = () =>
         param="importMonsters"
         label="5etools"
         triggerVariant="outline-primary"
-        triggerSize="sm"
+        triggerWrapperClassName="m-0"
         content={<MonsterSetCatalog />}
     />;

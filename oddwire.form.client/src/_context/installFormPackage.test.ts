@@ -2,10 +2,39 @@ import { expect, it, vi } from 'vitest';
 import { installFormPackage } from './installFormPackage';
 import type { FormDefinition, FormInstance } from './types';
 
+const models = {
+    install: async <T,>(_formId: string, _models: unknown[], work: () => Promise<T>, beforePersist?: () => Promise<void>) =>
+    {
+        await beforePersist?.();
+        return work();
+    },
+    get: () => ({}),
+};
+
+it('preserves installed seed edits when the publisher opts in and still installs missing seeds', async () =>
+{
+    const saveInstance = vi.fn();
+    const getInstance = vi.fn(async (id: string) => id === 'edited' ? { formId: 'publisher', controls: [] } : undefined);
+    await installFormPackage({
+        form: { formId: 'publisher', controls: [] },
+        tables: [],
+        models: [],
+        images: [],
+        preserveSeedInstances: true,
+        instances: [{ instanceId: 'edited', controls: [] }, { instanceId: 'new', controls: [] }],
+    }, {
+        models, getInstance, saveInstance, replaceScope: vi.fn(), saveTemplate: vi.fn(),
+        saveForm: vi.fn().mockResolvedValue('publisher'),
+        images: { imagesFor: vi.fn(), deleteImage: vi.fn(), saveImage: vi.fn() },
+    });
+    expect(saveInstance).toHaveBeenCalledTimes(1);
+    expect(saveInstance).toHaveBeenCalledWith({ formId: 'publisher', instanceId: 'new', controls: [] });
+});
+
 it('replaces the scope using the resolved form id and rejects reserved ids before writes', async () =>
 {
-    const installer = { saveForm: vi.fn().mockResolvedValue('generated'), replaceScope: vi.fn(), saveInstance: vi.fn(), saveTemplate: vi.fn(), images: { imagesFor: vi.fn(), deleteImage: vi.fn(), saveImage: vi.fn() } };
-    const pkg = { form: { controls: [] } as FormDefinition, images: [], instances: [], tables: [] };
+    const installer = { models, saveForm: vi.fn().mockResolvedValue('generated'), replaceScope: vi.fn(), saveInstance: vi.fn(), saveTemplate: vi.fn(), images: { imagesFor: vi.fn(), deleteImage: vi.fn(), saveImage: vi.fn() } };
+    const pkg = { form: { controls: [] } as FormDefinition, images: [], instances: [], tables: [], models: [] };
     await installFormPackage(pkg, installer);
     expect(installer.replaceScope).toHaveBeenCalledWith('generated', []);
     installer.saveForm.mockClear();
@@ -16,7 +45,7 @@ it('replaces the scope using the resolved form id and rejects reserved ids befor
 it('fills key-only bundled rows in definition order, preserving selected variants and row isolation', async () =>
 {
     const saveInstance = vi.fn<(instance: FormInstance) => Promise<string>>();
-    const installer = { saveForm: vi.fn().mockResolvedValue('id'), replaceScope: vi.fn(), saveInstance, saveTemplate: vi.fn(), images: { imagesFor: vi.fn(), deleteImage: vi.fn(), saveImage: vi.fn() } };
+    const installer = { models, saveForm: vi.fn().mockResolvedValue('id'), replaceScope: vi.fn(), saveInstance, saveTemplate: vi.fn(), images: { imagesFor: vi.fn(), deleteImage: vi.fn(), saveImage: vi.fn() } };
     const options = [{ value: 'small', label: 'Small' }];
 
     await installFormPackage({
@@ -25,6 +54,7 @@ it('fills key-only bundled rows in definition order, preserving selected variant
             { type: 'dropdown', param: 'result', dbOptions: { table: 'result', valueParam: 'id', fill: true } },
         ] }] },
         images: [],
+        models: [],
         tables: [
             { tableName: 'kind', schema: [], rows: [{ id: 'both', result: { hidden: false, value: '' }, variant: { hidden: true, value: '', controls: [] } }] },
             { tableName: 'result', schema: [], rows: [{ id: 'slide', variant: { hidden: false, value: '', controls: options } }] },

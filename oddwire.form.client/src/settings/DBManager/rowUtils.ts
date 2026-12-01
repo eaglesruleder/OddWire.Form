@@ -9,10 +9,10 @@ export const keyOf = (row: Row, keyParam: string): string =>
 export function rowLabel(schema: ControlDef[], keyParam: string, row: Row): string
 {
     const key = keyOf(row, keyParam);
-    const labelParam = schema[1]?.param;
+    const labelParam = schema.find(column => column.param !== keyParam)?.param;
     const extra = labelParam ? row[labelParam] : undefined;
 
-    return extra !== undefined && extra !== null && extra !== '' ? `${key} · ${extra}` : (key || '(empty)');
+    return extra !== undefined && extra !== null && extra !== '' && String(extra) !== key ? `${key} · ${extra}` : (key || '(empty)');
 }
 
 // Intent: upsert incoming rows into existing — a colliding key is overwritten only if ticked, else the existing row stays;

@@ -17,6 +17,9 @@ export function flattenControl(resolved: ControlDef, ctx: FlattenCtx): FlattenRe
         case 'looper':
             return looperFlatten(resolved, ctx);
 
+        case 'model':
+            return { value: ctx.model(resolved) };
+
         case 'calc':
             return { value: resolved.value ?? '' };
 

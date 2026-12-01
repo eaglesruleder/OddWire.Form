@@ -6,6 +6,7 @@ import { ControlTextField, ControlDropdown, ControlButton } from '../../_compone
 
 type DbSchemaEditorProps = {
     schema: ControlDef[];
+    primaryKey?: string;
     onChange: (schema: ControlDef[]) => void;
     };
 
@@ -22,7 +23,7 @@ type ColumnDraft = {
     type: SimpleType;
     };
 
-export function DbSchemaEditor({ schema, onChange }: DbSchemaEditorProps)
+export function DbSchemaEditor({ schema, primaryKey, onChange }: DbSchemaEditorProps)
 {
     const [draft, setDraft] = useState<ColumnDraft | null>(null);
 
@@ -34,6 +35,8 @@ export function DbSchemaEditor({ schema, onChange }: DbSchemaEditorProps)
 
     const removeColumn = (param: string) =>
     {
+        if (param === primaryKey)
+            return;
         onChange(schema.filter(column => column.param !== param));
 
         if (draft?.originalParam === param)
@@ -49,7 +52,7 @@ export function DbSchemaEditor({ schema, onChange }: DbSchemaEditorProps)
         const param = draft.param.trim();
         const clashes = schema.some(column => column.param === param && column.param !== draft.originalParam);
 
-        if (!param || clashes)
+        if (!param || clashes || (draft.originalParam === primaryKey && param !== primaryKey))
             return;
 
         const column = { type: draft.type, param, label: draft.label.trim() || param } as ControlDef;
@@ -81,12 +84,13 @@ export function DbSchemaEditor({ schema, onChange }: DbSchemaEditorProps)
             {schema.map(column =>
                 draft?.originalParam === column.param
                 ?   <div key={column.param}>
-                        <ColumnRow idPrefix={column.param} editing values={draft} onField={patchDraft} onPrimary={commit} onSecondary={() => setDraft(null)} />
+                        <ColumnRow idPrefix={column.param} editing keyLocked={column.param === primaryKey} values={draft} onField={patchDraft} onPrimary={commit} onSecondary={() => setDraft(null)} />
                     </div>
                 :   <ColumnRow
                         key={column.param}
                         idPrefix={column.param}
                         editing={false}
+                        keyLocked={column.param === primaryKey}
                         values={{ param: column.param, label: column.label ?? column.param, type: column.type as SimpleType }}
                         onField={() => {}}
                         onPrimary={() => startEdit(column)}
@@ -104,6 +108,7 @@ export function DbSchemaEditor({ schema, onChange }: DbSchemaEditorProps)
 type ColumnRowProps = {
     idPrefix: string;
     editing: boolean;
+    keyLocked?: boolean;
     values: { param: string; label: string; type: SimpleType };
     onField: (patch: Partial<ColumnDraft>) => void;
     onPrimary: () => void;
@@ -111,17 +116,17 @@ type ColumnRowProps = {
     };
 
 // Intent: one row built from control primitives — readonly toggles with edit mode, so display and edit share one shape
-function ColumnRow({ idPrefix, editing, values, onField, onPrimary, onSecondary }: ColumnRowProps)
+function ColumnRow({ idPrefix, editing, keyLocked, values, onField, onPrimary, onSecondary }: ColumnRowProps)
 {
     const readonly = !editing;
 
     return (
         <div className="grid items-end">
-            <ControlTextField param={`${idPrefix}-param`} className="col-4" label="param" stacked readonly={readonly} value={values.param} onChange={value => onField({ param: value })} />
+            <ControlTextField param={`${idPrefix}-param`} className="col-4" label={keyLocked ? 'Primary key' : 'param'} stacked readonly={readonly || keyLocked} value={values.param} onChange={value => onField({ param: value })} />
             <ControlTextField param={`${idPrefix}-label`} className="col-4" label="label" stacked readonly={readonly} value={values.label} onChange={value => onField({ label: value })} />
             <ControlDropdown param={`${idPrefix}-type`} className="col-2" label="type" stacked readonly={readonly} value={values.type} controls={TYPE_OPTIONS} onChange={value => onField({ type: value as SimpleType })} />
             <ControlButton label={editing ? '✓' : '✎'} className="col-1" size="sm" variant={editing ? 'outline-success' : 'outline-primary'} onClick={onPrimary} />
-            <ControlButton label="✕" className="col-1" size="sm" variant="outline-danger" onClick={onSecondary} />
+            <ControlButton label="✕" className="col-1" size="sm" variant="outline-danger" disabled={keyLocked && !editing} onClick={onSecondary} />
         </div>
         );
 }

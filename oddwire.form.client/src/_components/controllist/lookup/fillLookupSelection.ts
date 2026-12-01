@@ -14,7 +14,7 @@ export function fillLookupSelection(dbOptions: DbOptions | undefined, db: Record
 
     const valuePatch: Record<string, unknown> = Object.create(null);
     const controlPatch: Record<string, Record<string, unknown>> = Object.create(null);
-    for (const [column, columnValue] of Object.entries(row))
+    for (const [column, columnValue] of Object.entries(structuredClone(row)))
     {
         if (column === dbOptions.valueParam)
             continue;

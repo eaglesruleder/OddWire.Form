@@ -56,6 +56,17 @@
             {
               "param": "creatureVariant",
               "value": "1d4-violet-fungi"
+            },
+            {
+              "param": "statblock",
+              "value": {
+                "controls": [
+                  {
+                    "param": "monster",
+                    "value": "Violet Fungus"
+                  }
+                ]
+              }
             }
           ]
         },
@@ -64,6 +75,17 @@
             {
               "param": "creature",
               "value": "3"
+            },
+            {
+              "param": "statblock",
+              "value": {
+                "controls": [
+                  {
+                    "param": "monster",
+                    "value": "Carrion Crawler"
+                  }
+                ]
+              }
             }
           ]
         }

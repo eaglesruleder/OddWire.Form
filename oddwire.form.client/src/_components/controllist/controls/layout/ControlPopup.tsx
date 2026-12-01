@@ -24,6 +24,7 @@ type ControlPopupProps = {
     readonly?: boolean;
     triggerVariant?: ButtonProps['variant'];
     triggerSize?: ButtonProps['size'];
+    triggerWrapperClassName?: string;
     };
 
 export function ControlPopup(props: ControlPopupProps)
@@ -39,7 +40,7 @@ export function ControlPopup(props: ControlPopupProps)
         <ControlList controls={props.controls ?? []} instance={props.instance} onChange={props.onChange} readonly={props.readonly} />);
 
     return (
-        <div className="mb-3">
+        <div className={props.triggerWrapperClassName ?? 'mb-3'}>
             <ControlButton label={title} variant={props.triggerVariant} size={props.triggerSize} onClick={() => setOpen(true)} />
             <Modal show={open} onHide={() => setOpen(false)} centered dialogClassName="popup-dialog" contentClassName="popup-content">
                 <StripLayout

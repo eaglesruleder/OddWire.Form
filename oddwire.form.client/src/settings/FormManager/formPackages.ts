@@ -1,5 +1,10 @@
 import JSZip from 'jszip';
 import { isSafeLookupKey } from '../../_context/lookupKeys';
+import { validateLookupIdentity } from '../../_context/lookupOverlay';
+import { validateModel } from '../../_components/controllist/models/resolveModel';
+import type { PackagedModelDefinition } from '../../_components/controllist/models/resolveModel';
+import { validateModelRowMigration } from '../../_context/migrateModelRows';
+import { checkPackageAssetNames, normalizePackageAssetPath, packageAssetRoot, packageImageMime } from './packageAssetPaths';
 
 import type { FormDefinition, FormInstance, LookupTable, PdfTemplateRecord } from '../../_context';
 
@@ -7,24 +12,49 @@ export type BundledFormPackage = {
     form: FormDefinition;
     template?: Omit<PdfTemplateRecord, 'formId'>;
     images: BundledImage[];
+    values?: BundledValue[];
+    packageFormat?: 2;
     instances: BundledFormInstance[];
     tables: LookupTable[];
+    models: PackagedModelDefinition[];
+    preserveSeedInstances?: boolean;
     };
 
 export type BundledFormInstance = FormInstance & { fillLookupSelections?: boolean };
 
-// Intent: a package image maps to a control by filename stem; images/logo.png installs as the default of the 'logo' control
-export type BundledImage = { param: string; fileName: string; mime: string; blob: Blob };
+export type BundledImage = { path: string; param: string; mime: string; bytes: ArrayBuffer };
+export type BundledValue = { param: string; path: string; value: unknown; image?: BundledImage };
 
 export async function loadFormPackage(url: string): Promise<BundledFormPackage>
 {
-    const zip = await JSZip.loadAsync(await (await fetch(url)).arrayBuffer());
+    const bytes = await (await fetch(url)).arrayBuffer();
+    checkPackageAssetNames(bytes);
+    const zip = await JSZip.loadAsync(bytes);
     const formEntry = zip.file('form.json');
 
     if (!formEntry)
         throw new Error('Package missing form.json');
 
     const form = JSON.parse(await formEntry.async('string')) as FormDefinition;
+    const manifestEntry = zip.file('manifest.json');
+    let preserveSeedInstances = false;
+    let packageFormat: 2 | undefined;
+    if (manifestEntry)
+    {
+        const manifest: unknown = JSON.parse(await manifestEntry.async('string'));
+        if (isRecord(manifest) && manifest.packageFormat !== undefined)
+        {
+            if (manifest.packageFormat !== 2)
+                throw new Error('Unsupported manifest packageFormat; expected 2 or an unmarked legacy package');
+            packageFormat = 2;
+        }
+        preserveSeedInstances = isRecord(manifest) && manifest.preserveSeedInstances === true;
+        if (isRecord(manifest) && manifest.modelRowMigration !== undefined)
+        {
+            validateModelRowMigration(manifest.modelRowMigration, form.version);
+            form.modelRowMigration = manifest.modelRowMigration;
+        }
+    }
     const templateEntry = pdfTemplateEntry(zip);
 
     return {
@@ -36,10 +66,40 @@ export async function loadFormPackage(url: string): Promise<BundledFormPackage>
                     blob: await templateEntry.async('blob'),
                     }
             :   undefined,
-        images: await imageEntries(zip),
+        ...await packageAssets(zip, packageFormat),
+        packageFormat,
         instances: await instanceEntries(zip, form.formId),
-        tables: await lookupEntries(zip)
+        tables: await lookupEntries(zip),
+        models: await modelEntries(zip),
+        preserveSeedInstances,
         };
+}
+
+async function modelEntries(zip: JSZip): Promise<PackagedModelDefinition[]>
+{
+    const models: PackagedModelDefinition[] = [];
+    const seen = new Set<string>();
+    for (const entry of Object.values(zip.files))
+    {
+        if (entry.dir || !/^models\/[^/]+\.json$/i.test(normalisePath(entry.name)))
+            continue;
+
+        try
+        {
+            const model: unknown = JSON.parse(await entry.async('string'));
+            validateModel(model);
+            const identity = `${model.global ? 'global' : 'local'}:${model.modelId}`;
+            if (seen.has(identity))
+                throw new Error(`Duplicate model "${model.modelId}" in package scope`);
+            seen.add(identity);
+            models.push(model);
+        }
+        catch (error)
+        {
+            throw new Error(`Invalid model entry ${entry.name}: ${error instanceof Error ? error.message : 'invalid data'}`, { cause: error });
+        }
+    }
+    return models;
 }
 
 async function lookupEntries(zip: JSZip): Promise<LookupTable[]>
@@ -58,15 +118,20 @@ async function lookupEntries(zip: JSZip): Promise<LookupTable[]>
                 throw new Error('invalid or duplicate table name');
 
             const value: unknown = JSON.parse(await entry.async('string'));
-            if (!isRecord(value) || !Array.isArray(value.schema) || !Array.isArray(value.rows)
-                || !value.schema.every((item: unknown) => isRecord(item)
-                    && typeof item.type === 'string' && item.type.trim().length > 0
+            if (!isRecord(value))
+                throw new Error('expected a table object');
+            const schema = value.mergeMode === 'overlay' && value.schema === undefined ? [] : value.schema;
+            if (!Array.isArray(schema) || !Array.isArray(value.rows)
+                || !schema.every((item: unknown) => isRecord(item)
+                    && typeof item.type === 'string' && item.type.trim().length > 0 && item.type !== 'model'
                     && typeof item.param === 'string' && item.param.trim().length > 0)
                 || !value.rows.every(isRecord))
                 throw new Error('expected schema and rows arrays with valid entries');
 
+            const table = { ...value, tableName, schema } as LookupTable;
+            validateLookupIdentity(table);
             names.add(tableName);
-            tables.push({ ...value, tableName } as LookupTable);
+            tables.push(table);
         }
         catch (error)
         {
@@ -87,17 +152,56 @@ function pdfTemplateEntry(zip: JSZip): JSZip.JSZipObject | undefined
         .find(entry => !entry.dir && normalisePath(entry.name).startsWith('export/pdf/'));
 }
 
-async function imageEntries(zip: JSZip): Promise<BundledImage[]>
+async function packageAssets(zip: JSZip, format?: 2): Promise<{ images: BundledImage[]; values: BundledValue[] }>
 {
-    const entries = Object.values(zip.files)
-        .filter(entry => !entry.dir && normalisePath(entry.name).startsWith('images/'));
-
-    return Promise.all(entries.map(async entry => (
-        {param: paramOf(entry.name)
-        ,fileName: fileName(entry.name)
-        ,mime: contentType(entry.name)
-        ,blob: await entry.async('blob')
-        })));
+    const images: BundledImage[] = [];
+    const values: BundledValue[] = [];
+    const paths = new Set<string>();
+    const params = new Set<string>();
+    for (const entry of Object.values(zip.files))
+    {
+        if (entry.dir)
+            continue;
+        const original = entry.unsafeOriginalName ?? entry.name;
+        const root = packageAssetRoot(entry.name) ?? packageAssetRoot(original);
+        if (!root)
+            continue;
+        const path = normalizePackageAssetPath(original);
+        if (!path.startsWith(`${root}/`) || paths.has(path))
+            throw new Error(`Invalid or duplicate package asset "${path}"`);
+        paths.add(path);
+        const relative = path.slice(root.length + 1);
+        const param = paramOf(relative);
+        const mime = packageImageMime(path);
+        if (root === 'images')
+        {
+            if (format === 2 && !mime)
+                throw new Error(`Unsupported image type: ${path}`);
+            images.push({ path: relative, param, mime: mime ?? contentType(path), bytes: await entry.async('arraybuffer') });
+            continue;
+        }
+        if (format !== 2)
+            throw new Error(`${path} requires manifest packageFormat 2`);
+        if (relative.includes('/') || !isSafeLookupKey(param) || params.has(param))
+            throw new Error(`Invalid or duplicate package value param in "${path}"`);
+        params.add(param);
+        try
+        {
+            if (mime)
+                values.push({ path, param, value: undefined, image: { path, param, mime, bytes: await entry.async('arraybuffer') } });
+            else if (/\.txt$/i.test(path))
+                values.push({ path, param, value: await entry.async('string') });
+            else if (/\.json$/i.test(path))
+                values.push({ path, param, value: JSON.parse((await entry.async('string')).replace(/^\uFEFF/, '')) });
+            else
+                throw new Error('Expected PNG, JPEG, TXT or JSON');
+        }
+        catch (error)
+        {
+            throw new Error(`Invalid package value "${path}": ${error instanceof Error ? error.message : String(error)}`, { cause: error });
+        }
+    }
+    return { images, values };
 }
 
 async function instanceEntries(zip: JSZip, formId: string): Promise<BundledFormInstance[]>

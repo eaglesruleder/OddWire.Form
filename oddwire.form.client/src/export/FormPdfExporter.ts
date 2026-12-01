@@ -10,6 +10,7 @@ import { flattenInstance } from './flattenInstance';
 import type { FlattenedInstanceExport, FlattenedPdfField } from './flattenInstance';
 import { PdfWriter } from './PdfWriter';
 import { rasterizeToPng } from './rasterizeImage';
+import type { ModelMap } from '../_components/controllist/models/resolveModel';
 
 // Intent: rasterize a placed image only to its box footprint — a first-pass reference PDF stays light with 20+ images;
 // captured images read their full-res blob, while URL/data-URI image values are attempted through the same safe canvas path.
@@ -21,18 +22,20 @@ export class FormPdfExporter
     private readonly instance: InstanceEntity;
     private readonly template?: PdfTemplateRecord;
     private readonly images?: FormImageContextValue;
+    private readonly models: ModelMap;
 
-    constructor(form: FormDefinition, instance: InstanceEntity, template?: PdfTemplateRecord, images?: FormImageContextValue)
+    constructor(form: FormDefinition, instance: InstanceEntity, template?: PdfTemplateRecord, images?: FormImageContextValue, models: ModelMap = {})
     {
         this.form = form;
         this.instance = instance;
         this.template = template;
         this.images = images;
+        this.models = models;
     }
 
     async export(): Promise<Blob>
     {
-        const flattened = flattenInstance(this.form, this.instance);
+        const flattened = flattenInstance(this.form, this.instance, this.models, true);
         const writer = await PdfWriter.create(this.template, appSettings.export.pdf.fontSize);
 
         await this.writePlacedValues(writer, flattened);
