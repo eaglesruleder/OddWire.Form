@@ -23,7 +23,8 @@ function getStore(options?: { name?: string; storeName?: string }): Store
 
 export function __resetLocalforage(): void
 {
-    stores.clear();
+    for (const store of stores.values())
+        store.clear();
 }
 
 const localforage = {

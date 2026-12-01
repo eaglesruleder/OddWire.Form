@@ -20,6 +20,8 @@ const instanceContext: InstanceContextValue = {
     };
 
 const lookupContext: LookupContextValue = {
+    replaceScope: vi.fn(),
+    deleteScope: vi.fn(),
     get: () => ({}),
     listTables: () => [],
     getTable: () => undefined,

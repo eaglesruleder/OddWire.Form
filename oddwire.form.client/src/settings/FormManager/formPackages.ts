@@ -1,13 +1,17 @@
 import JSZip from 'jszip';
+import { isSafeLookupKey } from '../../_context/lookupKeys';
 
-import type { FormDefinition, FormInstance, PdfTemplateRecord } from '../../_context';
+import type { FormDefinition, FormInstance, LookupTable, PdfTemplateRecord } from '../../_context';
 
 export type BundledFormPackage = {
     form: FormDefinition;
     template?: Omit<PdfTemplateRecord, 'formId'>;
     images: BundledImage[];
-    instances: FormInstance[];
+    instances: BundledFormInstance[];
+    tables: LookupTable[];
     };
+
+export type BundledFormInstance = FormInstance & { fillLookupSelections?: boolean };
 
 // Intent: a package image maps to a control by filename stem; images/logo.png installs as the default of the 'logo' control
 export type BundledImage = { param: string; fileName: string; mime: string; blob: Blob };
@@ -33,8 +37,48 @@ export async function loadFormPackage(url: string): Promise<BundledFormPackage>
                     }
             :   undefined,
         images: await imageEntries(zip),
-        instances: await instanceEntries(zip, form.formId)
+        instances: await instanceEntries(zip, form.formId),
+        tables: await lookupEntries(zip)
         };
+}
+
+async function lookupEntries(zip: JSZip): Promise<LookupTable[]>
+{
+    const entries = Object.values(zip.files).filter(entry =>
+        !entry.dir && /^db\/[^/]*\.json$/i.test(normalisePath(entry.name)));
+    const names = new Set<string>();
+    const tables: LookupTable[] = [];
+
+    for (const entry of entries)
+    {
+        const tableName = fileName(entry.name).replace(/\.json$/i, '');
+        try
+        {
+            if (!isSafeLookupKey(tableName) || names.has(tableName))
+                throw new Error('invalid or duplicate table name');
+
+            const value: unknown = JSON.parse(await entry.async('string'));
+            if (!isRecord(value) || !Array.isArray(value.schema) || !Array.isArray(value.rows)
+                || !value.schema.every((item: unknown) => isRecord(item)
+                    && typeof item.type === 'string' && item.type.trim().length > 0
+                    && typeof item.param === 'string' && item.param.trim().length > 0)
+                || !value.rows.every(isRecord))
+                throw new Error('expected schema and rows arrays with valid entries');
+
+            names.add(tableName);
+            tables.push({ ...value, tableName } as LookupTable);
+        }
+        catch (error)
+        {
+            throw new Error(`Invalid lookup entry ${entry.name}: ${error instanceof Error ? error.message : 'invalid data'}`, { cause: error });
+        }
+    }
+    return tables;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown>
+{
+    return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 function pdfTemplateEntry(zip: JSZip): JSZip.JSZipObject | undefined
@@ -56,7 +100,7 @@ async function imageEntries(zip: JSZip): Promise<BundledImage[]>
         })));
 }
 
-async function instanceEntries(zip: JSZip, formId: string): Promise<FormInstance[]>
+async function instanceEntries(zip: JSZip, formId: string): Promise<BundledFormInstance[]>
 {
     const rootEntry = zip.file('instances.json');
     const entries = Object.values(zip.files)
@@ -70,13 +114,13 @@ async function instanceEntries(zip: JSZip, formId: string): Promise<FormInstance
     return groups.flat();
 }
 
-function normaliseInstances(value: unknown, formId: string, path: string): FormInstance[]
+function normaliseInstances(value: unknown, formId: string, path: string): BundledFormInstance[]
 {
     const values = Array.isArray(value) ? value : [value];
 
     return values.map((instance, index) =>
     {
-        const body = instance as FormInstance;
+        const body = instance as BundledFormInstance;
 
         return {
             ...body,

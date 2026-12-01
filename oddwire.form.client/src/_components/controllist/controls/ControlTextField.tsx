@@ -22,6 +22,7 @@ export const ControlTextField = (props: ControlTextFieldProps) =>
         <Form.Control
             id={props.param}
             type="text"
+            aria-label={props.ariaLabel}
             placeholder={props.placeholder}
             value={props.value ?? ''}
             disabled={props.disabled}

@@ -5,6 +5,8 @@ import type { ControlDef } from '../_components/controllist';
 import type { DisplayParam, FormDefinition, FormIndexEntry, ParamList } from './types';
 
 import { instanceStore } from './InstanceContext';
+import { lookupStore } from './LookupContext';
+import { requireFormScope } from './lookupKeys';
 import { formImageStore } from './FormImageContext';
 import { pdfTemplateStore } from './PdfTemplateContext';
 import { installFormPackage } from './installFormPackage';
@@ -76,6 +78,7 @@ class FormStore implements FormContextValue
         if (this.initialised)
             return;
 
+        await lookupStore.initialise();
         this.index = await storage.getItem<FormIndexEntry[]>(INDEX_KEY) ?? [];
 
         if (this.index.length === 0)
@@ -136,6 +139,8 @@ class FormStore implements FormContextValue
 
     deleteForm = async (formId: string): Promise<void> =>
     {
+        requireFormScope(formId);
+        await lookupStore.deleteScope(formId);
         await storage.removeItem(formId);
         this.index = this.index.filter(entry => entry.formId !== formId);
         await storage.setItem(INDEX_KEY, this.index);
@@ -145,7 +150,8 @@ class FormStore implements FormContextValue
     private installDefaultPackage = async (url: string): Promise<void> =>
     {
         await installFormPackage(await loadFormPackage(url),
-            {saveForm: this.saveForm
+            {replaceScope: lookupStore.replaceScope
+            ,saveForm: this.saveForm
             ,saveInstance: instanceStore.save
             ,saveTemplate: pdfTemplateStore.saveTemplate
             ,images: formImageStore

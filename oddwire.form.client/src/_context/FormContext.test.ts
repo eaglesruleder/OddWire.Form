@@ -4,6 +4,7 @@ vi.mock('localforage');
 
 import { formStore, paramList } from './FormContext';
 import { instanceStore } from './InstanceContext';
+import { lookupStore } from './LookupContext';
 import type { FormDefinition } from './types';
 import type { ControlDef } from '../_components/controllist';
 import { __resetLocalforage } from '../../__mocks__/localforage';
@@ -17,6 +18,8 @@ const form = (controls: ControlDef[], extra: Partial<FormDefinition> = {}): Form
 beforeEach(() =>
 {
     __resetLocalforage();
+    lookupStore.db = {};
+    lookupStore.initialised = false;
     formStore.index = [];
     formStore.initialised = false;
     instanceStore.index = [];
@@ -93,12 +96,25 @@ describe('FormStore.getProjectionParams', () =>
 
 describe('FormStore.deleteForm', () =>
 {
+    it('keeps lookup data when deleting instances and rejects global form deletion', async () =>
+    {
+        await lookupStore.saveTable('_global', { tableName: 'T', schema: [], rows: [] });
+        await lookupStore.replaceScope('f1', [{ tableName: 'T', schema: [], rows: [] }]);
+        await instanceStore.save({ formId: 'f1', controls: [] });
+        await instanceStore.deleteFormInstances('f1');
+        expect(lookupStore.db.f1.T).toBeDefined();
+        await expect(formStore.deleteForm('_global')).rejects.toThrow();
+        expect(lookupStore.db._global.T).toBeDefined();
+    });
+
     it('removes the form from the index and cascades to its instances', async () =>
     {
         await formStore.saveForm(form([]));
         await instanceStore.save({ formId: 'f1', controls: [] });
 
+        await lookupStore.replaceScope('f1', [{ tableName: 'T', schema: [], rows: [] }]);
         await formStore.deleteForm('f1');
+        expect(lookupStore.db.f1).toBeUndefined();
 
         expect(formStore.list().find(e => e.formId === 'f1')).toBeUndefined();
         expect(instanceStore.list('f1')).toHaveLength(0);

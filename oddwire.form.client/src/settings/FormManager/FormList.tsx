@@ -5,7 +5,7 @@ import Toast from 'react-bootstrap/Toast';
 import ToastContainer from 'react-bootstrap/ToastContainer';
 
 import type { FormDefinition } from '../../_context';
-import { FormContext, InstanceContext, PdfTemplateContext, FormImageContext } from '../../_context';
+import { FormContext, InstanceContext, PdfTemplateContext, FormImageContext, LookupContext } from '../../_context';
 import { installFormPackage } from '../../_context/installFormPackage';
 
 import { loadFormPackage } from './formPackages';
@@ -18,7 +18,7 @@ const bundledForms = Object.values(
     {...import.meta.glob('../../_context/data/forms/*.json', { eager: true })
     ,...import.meta.glob('../../mods/*/forms/*.json', { eager: true })
     })
-    .map(module => ({ form: (module as { default: FormDefinition }).default, images: [], instances: [] }));
+    .map(module => ({ form: (module as { default: FormDefinition }).default, images: [], instances: [], tables: [] }));
 
 const bundledPackageUrls = Object.values(
     {...import.meta.glob('../../_context/data/forms/*.zip', { eager: true, query: '?url', import: 'default' })
@@ -34,6 +34,7 @@ export function FormList()
     const { save: saveInstance } = useContext(InstanceContext);
     const { saveTemplate } = useContext(PdfTemplateContext);
     const images = useContext(FormImageContext);
+    const { replaceScope } = useContext(LookupContext);
     const [packages, setPackages] = useState<BundledFormPackage[]>(bundledForms);
     const [toastMessage, setToastMessage] = useState<string>();
     const [, bumpRender] = useReducer(tick => tick + 1, 0);
@@ -69,7 +70,7 @@ export function FormList()
     {
         try
         {
-            await installFormPackage(pkg, { saveForm, saveInstance, saveTemplate, images });
+            await installFormPackage(pkg, { saveForm, saveInstance, saveTemplate, images, replaceScope });
 
             bumpRender();
         }

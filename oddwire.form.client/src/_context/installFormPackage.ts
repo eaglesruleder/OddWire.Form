@@ -1,11 +1,15 @@
 import type { CapturedImage, ControlDef } from '../_components/controllist';
 import { captureImage } from '../_components/controllist/controls/captureImage';
+import { fillLookupSelection } from '../_components/controllist/lookup/fillLookupSelection';
 import type { BundledFormPackage } from '../settings/FormManager/formPackages';
 import type { FormImageContextValue } from './FormImageContext';
 import { FORM_DEFAULT_INSTANCE } from './FormImageContext';
-import type { FormDefinition, FormInstance } from './types';
+import { InstanceEntity, mergeInstances } from './InstanceEntity';
+import type { FormDefinition, FormInstance, LookupTable } from './types';
+import { requireFormScope } from './lookupKeys';
 
 type FormPackageInstaller = {
+    replaceScope: (formId: string, tables: LookupTable[]) => Promise<void>;
     saveForm: (form: FormDefinition) => Promise<string>;
     saveInstance: (instance: FormInstance) => Promise<string>;
     saveTemplate: (formId: string, fileName: string, type: string, blob: Blob) => Promise<void>;
@@ -14,15 +18,56 @@ type FormPackageInstaller = {
 
 export async function installFormPackage(pkg: BundledFormPackage, installer: FormPackageInstaller): Promise<string>
 {
+    if (pkg.form.formId !== undefined)
+        requireFormScope(pkg.form.formId);
+
     const form = pkg.images.length > 0 ? await installImageDefaults(pkg, installer.images) : pkg.form;
     const formId = await installer.saveForm(form);
+    await installer.replaceScope(formId, pkg.tables);
 
     if (pkg.template)
         await installer.saveTemplate(formId, pkg.template.fileName, pkg.template.type, pkg.template.blob);
 
-    await Promise.all(pkg.instances.map(instance => installer.saveInstance({ ...instance, formId })));
+    const tables = Object.fromEntries(pkg.tables.map(table => [table.tableName, table]));
+    await Promise.all(pkg.instances.map(({ fillLookupSelections, ...instance }) => installer.saveInstance(
+        { ...(fillLookupSelections === true ? resolveSeedLookups(instance, form.controls, tables) : instance), formId })));
 
     return formId;
+}
+
+// Intent: fill in definition order, then keep authored selections when an earlier fill resets a dependent control.
+function resolveSeedLookups(instance: FormInstance, controls: ControlDef[], tables: Record<string, LookupTable>): FormInstance
+{
+    const authored = new InstanceEntity(instance);
+    const filled = new InstanceEntity({ ...instance, controls: [] });
+
+    function walk(defs: ControlDef[]): void
+    {
+        for (const control of defs)
+        {
+            const selected = authored.get(control.param)?.value;
+            switch (control.type)
+            {
+                case 'dropdown':
+                case 'radio':
+                    if (typeof selected === 'string' && selected !== '')
+                        fillLookupSelection(control.dbOptions, tables, filled, selected);
+                    break;
+                case 'collapsible':
+                case 'tab':
+                case 'popup':
+                    walk(control.controls);
+                    break;
+                case 'looper':
+                    if (Array.isArray(selected))
+                        authored.setValue(control.param, 'value', selected.map(row => resolveSeedLookups(row, control.controls, tables)));
+                    break;
+            }
+        }
+    }
+
+    walk(controls);
+    return mergeInstances(filled.instance, authored.instance);
 }
 
 // Intent: store each bundled image blob as a form-default (shared, FORM_DEFAULT_INSTANCE-scoped) and return the form with

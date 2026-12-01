@@ -3,6 +3,7 @@ import type { HTMLAttributes, ReactNode } from 'react';
 export type CoreControlProps<TValue> = {
     param: string;
     label?: string;
+    ariaLabel?: string;
     labelHeading?: LabelHeading;
     value?: TValue;
     hidden?: boolean;
@@ -89,6 +90,7 @@ export type ControlDefBase<TType extends string, TValue = unknown> = {
     type: TType;
     param: string;
     label?: string;
+    ariaLabel?: string;
     labelHeading?: LabelHeading;
     value?: TValue;
     hidden?: boolean;

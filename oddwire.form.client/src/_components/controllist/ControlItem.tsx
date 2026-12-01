@@ -15,6 +15,7 @@ import
     } from './controls';
 import { ControlCollapsible, ControlLooper, ControlPopup, ControlTab } from './controls/layout';
 import { DbContext, resolveDbOptions } from './lookup';
+import { fillLookupSelection } from './lookup/fillLookupSelection';
 import { resolveLabel } from './resolveLabel';
 import { resolveIcon } from './resolveIcon';
 
@@ -84,37 +85,9 @@ function fillOnChange(dbOptions: DbOptions | undefined, db: Record<string, Looku
     if (!dbOptions || typeof dbOptions === 'string' || !dbOptions.fill)
         return onChange;
 
-    const table = db[dbOptions.table];
-    if (!table)
-        return onChange;
-
     return (value, key, subkey) =>
     {
-        const row = table.rows.find(entry => String(entry[dbOptions.valueParam] ?? '') === value);
-
-        if (row)
-        {
-            const valuePatch: Record<string, unknown> = {};
-            const controlPatch: Record<string, Record<string, unknown>> = {};
-
-            for (const [column, columnValue] of Object.entries(row))
-            {
-                if (column === dbOptions.valueParam)
-                    continue;
-
-                if (isControlPatch(columnValue))
-                    controlPatch[column] = columnValue;
-                else
-                    valuePatch[column] = columnValue;
-            }
-
-            if (Object.keys(valuePatch).length > 0)
-                instance.setValues(valuePatch);
-
-            if (Object.keys(controlPatch).length > 0)
-                instance.setControls(controlPatch);
-        }
-
+        fillLookupSelection(dbOptions, db, instance, value);
         onChange(value, key, subkey);   // the key + the single render
     };
 }
@@ -130,12 +103,4 @@ function signatureDraw(draw: DrawConfig | undefined): DrawConfig
 function targetHidden(param: string | undefined, instance: InstanceEntity): boolean
 {
     return param ? instance.get(param)?.hidden === true : false;
-}
-
-function isControlPatch(value: unknown): value is Record<string, unknown>
-{
-    return typeof value === 'object'
-    &&  value !== null
-    && !Array.isArray(value)
-    &&  Object.keys(value).some(key => ['value', 'hidden', 'disabled', 'placeholder', 'readonly', 'rows'].includes(key));
 }

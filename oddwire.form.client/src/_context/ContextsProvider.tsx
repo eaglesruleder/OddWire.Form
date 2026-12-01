@@ -19,9 +19,9 @@ export function ContextsProvider({ children }: { children: ReactNode })
         // Intent: forms first — instance display projection reads the form index
         (async () =>
         {
+            await lookupStore.initialise();
             await formStore.initialise();
             await instanceStore.initialise();
-            await lookupStore.initialise();
             await pdfTemplateStore.initialise();
             await formImageStore.initialise();
 

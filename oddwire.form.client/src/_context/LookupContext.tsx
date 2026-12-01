@@ -4,6 +4,7 @@ import localforage from 'localforage';
 import type { ControlDef } from '../_components/controllist';
 import type { LookupDatabase, LookupTable } from './types';
 import { GLOBAL_SCOPE } from './types';
+import { isSafeLookupKey, requireFormScope } from './lookupKeys';
 
 import modelLookup from './data/lookup/model.json';
 import onLotLookup from './data/lookup/onlot.json';
@@ -18,8 +19,10 @@ const seedTables =
 const storage = localforage.createInstance({ name: 'oddwire.form', storeName: 'lookup' });
 
 export type LookupContextValue = {
-    // Intent: one aggregated map per form — global tables overlaid by form-local ones (local layer deferred)
+    // Intent: one aggregated map per form — global tables overlaid by form-local ones
     get: (formId?: string) => Record<string, LookupTable>;
+    replaceScope: (formId: string, tables: LookupTable[]) => Promise<void>;
+    deleteScope: (formId: string) => Promise<void>;
     listTables: (scope: string) => LookupTable[];
     getTable: (scope: string, tableName: string) => LookupTable | undefined;
     saveTable: (scope: string, table: LookupTable) => Promise<void>;
@@ -51,11 +54,42 @@ class LookupStore implements LookupContextValue
     {
         const merged: Record<string, LookupTable> = { ...(this.db[GLOBAL_SCOPE] ?? {}) };
 
-        if (formId)
+        if (isSafeLookupKey(formId) && Object.hasOwn(this.db, formId))
             for (const [tableName, table] of Object.entries(this.db[formId] ?? {}))
                 merged[tableName] = table;
 
         return merged;
+    };
+
+    replaceScope = async (formId: string, tables: LookupTable[]): Promise<void> =>
+    {
+        requireFormScope(formId);
+        const scope: Record<string, LookupTable> = {};
+        const now = new Date().toISOString();
+        for (const table of tables)
+        {
+            if (!isSafeLookupKey(table.tableName) || Object.hasOwn(scope, table.tableName))
+                throw new Error('Invalid or duplicate lookup table name');
+            scope[table.tableName] = { ...table, lastUpdated: now };
+        }
+        const next = { ...this.db };
+        if (tables.length)
+            next[formId] = scope;
+        else
+            delete next[formId];
+        this.db = next;
+        await storage.setItem(DB_KEY, next);
+    };
+
+    deleteScope = async (formId: string): Promise<void> =>
+    {
+        requireFormScope(formId);
+        if (!Object.hasOwn(this.db, formId))
+            return;
+        const next = { ...this.db };
+        delete next[formId];
+        this.db = next;
+        await storage.setItem(DB_KEY, next);
     };
 
     listTables = (scope: string): LookupTable[] =>

@@ -4,6 +4,7 @@ import { InstanceEntity } from '../../../../_context';
 import { ControlButton } from '../ControlButton';
 import type { ControlDef, LooperRowInstance } from '../controlTypes';
 import { ControlList } from '../../ControlList';
+import './layoutControls.css';
 
 type ControlLooperProps = {
     param: string;
@@ -48,7 +49,7 @@ export function ControlLooper(props: ControlLooperProps)
                 })}
             </div>
             {addRows && !props.readonly &&
-            <ControlButton label="+ Add Row" size="sm" variant="outline-primary" onClick={addRow} />
+            <ControlButton label="+ Add Row" size="sm" variant="outline-primary" className="looper-add-row" onClick={addRow} />
             }
         </div>
         );

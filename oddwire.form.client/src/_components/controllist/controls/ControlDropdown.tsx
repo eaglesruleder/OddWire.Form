@@ -89,6 +89,7 @@ export function ControlDropdown(props: ControlDropdownProps)
                     id={props.param}
                     type="text"
                     role="combobox"
+                    aria-label={props.ariaLabel}
                     aria-expanded={open}
                     aria-controls={`${props.param}-options`}
                     aria-autocomplete="list"

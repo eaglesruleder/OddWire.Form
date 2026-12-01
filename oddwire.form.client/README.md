@@ -106,3 +106,39 @@ The public package surface is intentionally limited to `ContextsProvider`, `Form
 internals. Styling is explicit: import `oddwire.form.client/styles.css` once in the host
 application. It includes Bootstrap and the previously HTML-loaded Form styles; component-local
 styles remain packaged with the runtime.
+
+## Form package lookup tables
+
+A form ZIP can include `db/Difficulty.json` alongside `form.json`:
+
+```json
+{ "schema": [{ "type": "text", "param": "id" }, { "type": "text", "param": "name" }],
+  "rows": [{ "id": "easy", "name": "Easy" }] }
+```
+
+A control can use `"dbOptions": { "table": "Difficulty", "valueParam": "id", "labelParam": "name" }`. The filename supplies the table name. Tables are private to the form and replace global tables of the same name; installing or refreshing the package replaces the form's entire local table scope.
+
+To convert an existing JSON table, create a map such as `difficulty-map.json`:
+
+```json
+{
+  "rows": "/tables/0/rows",
+  "fields": {
+    "id": "/0",
+    "name": "/1"
+  }
+}
+```
+
+Run this from the client directory. The output file must be new, and its parent directory must already exist.
+
+```sh
+node tools/map-lookup-table.mjs source.json difficulty-map.json db/Difficulty.json
+```
+
+`rows` is a JSON Pointer into the source document. Use `""` if the document itself is the row array.
+Each key in `fields` becomes a FormDB column, and its pointer starts at the current row.
+For object rows, use paths such as `/code` or `/details/name` instead of numeric indices.
+The mapper generates text schema columns, preserves the original JSON values (including arrays and objects),
+and reports missing fields with the row number. It leaves source markup as supplied. Put the result under
+`db/` in the form ZIP.
