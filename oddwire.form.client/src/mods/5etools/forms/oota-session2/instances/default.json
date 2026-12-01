@@ -1,0 +1,198 @@
+{
+  "instanceId": "c5ebd3ff-66d2-4c7e-92d9-2390497922fa",
+  "fillLookupSelections": true,
+  "controls": [
+    {
+      "param": "encounterChecks1",
+      "value": [
+        {
+          "controls": [
+            {
+              "param": "encounterType",
+              "value": "19"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "encounterType",
+              "value": "18"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "param": "terrainEncounters1",
+      "value": [
+        {
+          "controls": [
+            {
+              "param": "terrain",
+              "value": "4"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "terrain",
+              "value": "4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "param": "creatureEncounters1",
+      "value": [
+        {
+          "controls": [
+            {
+              "param": "creature",
+              "value": "6"
+            },
+            {
+              "param": "creatureVariant",
+              "value": "1d4-violet-fungi"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "creature",
+              "value": "3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "param": "encounterChecks2",
+      "value": [
+        {
+          "controls": [
+            {
+              "param": "encounterType",
+              "value": "14"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "encounterType",
+              "value": "14"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "param": "terrainEncounters2",
+      "value": [
+        {
+          "controls": [
+            {
+              "param": "terrain",
+              "value": "13"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "terrain",
+              "value": "11"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "param": "creatureEncounters2",
+      "value": []
+    },
+    {
+      "param": "encounterChecks3",
+      "value": [
+        {
+          "controls": [
+            {
+              "param": "encounterType",
+              "value": "19"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "encounterType",
+              "value": "16"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "encounterType",
+              "value": "14"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "param": "terrainEncounters3",
+      "value": [
+        {
+          "controls": [
+            {
+              "param": "terrain",
+              "value": "4"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "terrain",
+              "value": "9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "param": "creatureEncounters3",
+      "value": [
+        {
+          "controls": [
+            {
+              "param": "creature",
+              "value": "12"
+            },
+            {
+              "param": "creatureVariant",
+              "value": "1-duergar"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "creature",
+              "value": "19"
+            },
+            {
+              "param": "creatureVariant",
+              "value": "2d4-duergar"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
