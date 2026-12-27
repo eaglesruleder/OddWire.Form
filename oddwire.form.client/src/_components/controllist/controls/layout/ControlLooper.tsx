@@ -11,7 +11,7 @@ type ControlLooperProps = {
     value?: LooperRowInstance[];
     hidden?: boolean;
     controls: ControlDef[];
-    addRows?: boolean;
+    addRows?: boolean | string;
     cellClassName?: string;
     readonly?: boolean;
     onChange?: InstanceChange;
@@ -49,7 +49,7 @@ export function ControlLooper(props: ControlLooperProps)
                 })}
             </div>
             {addRows && !props.readonly &&
-            <ControlButton label="+ Add Row" size="sm" variant="outline-primary" className="looper-add-row" onClick={addRow} />
+            <ControlButton label={typeof addRows === 'string' ? addRows : '+ Add Row'} size="sm" variant="outline-primary" className="looper-add-row" onClick={addRow} />
             }
         </div>
         );

@@ -199,6 +199,17 @@
             {
               "param": "creatureVariant",
               "value": "1-duergar"
+            },
+            {
+              "param": "statblock",
+              "value": {
+                "controls": [
+                  {
+                    "param": "monster",
+                    "value": "Duergar"
+                  }
+                ]
+              }
             }
           ]
         },
@@ -211,6 +222,67 @@
             {
               "param": "creatureVariant",
               "value": "2d4-duergar"
+            },
+            {
+              "param": "statblock",
+              "value": {
+                "controls": [
+                  {
+                    "param": "monster",
+                    "value": "Duergar"
+                  }
+                ]
+              }
+            },
+            {
+              "param": "extraStatblocks",
+              "value": [
+                {
+                  "controls": [
+                    {
+                      "param": "statblock",
+                      "value": {
+                        "controls": [
+                          {
+                            "param": "monster",
+                            "value": "Duergar Kavalrachni"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "controls": [
+                    {
+                      "param": "statblock",
+                      "value": {
+                        "controls": [
+                          {
+                            "param": "monster",
+                            "value": "Male Steeder"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "controls": [
+                    {
+                      "param": "statblock",
+                      "value": {
+                        "controls": [
+                          {
+                            "param": "monster",
+                            "value": "Female Steeder"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }

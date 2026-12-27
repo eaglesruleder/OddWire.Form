@@ -1,7 +1,7 @@
 {
   "formId": "b61ec5ff-a7fb-4d4a-97e2-5a199662bf13",
   "label": "OotA - Chapter 2: Into Darkness",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "displayParam": [
     "sessionDate",
     "playersPresent"
@@ -215,6 +215,38 @@
                       "disabled": true
                     }
                   ]
+                },
+                {
+                  "type": "looper",
+                  "param": "extraStatblocks",
+                  "addRows": "+ Add Statblock",
+                  "controls": [
+                    {
+                      "type": "model",
+                      "param": "statblock",
+                      "src": "dnd5e.statblock",
+                      "controls": [
+                        {
+                          "type": "dropdown",
+                          "param": "monster",
+                          "stacked": true,
+                          "label": "Statblock",
+                          "dbOptions": {
+                            "table": "Monster",
+                            "valueParam": "monster",
+                            "labelParam": "name",
+                            "fill": "live"
+                          }
+                        },
+                        {
+                          "type": "image",
+                          "param": "image",
+                          "label": "",
+                          "disabled": true
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             },
@@ -396,6 +428,38 @@
                       "disabled": true
                     }
                   ]
+                },
+                {
+                  "type": "looper",
+                  "param": "extraStatblocks",
+                  "addRows": "+ Add Statblock",
+                  "controls": [
+                    {
+                      "type": "model",
+                      "param": "statblock",
+                      "src": "dnd5e.statblock",
+                      "controls": [
+                        {
+                          "type": "dropdown",
+                          "param": "monster",
+                          "stacked": true,
+                          "label": "Statblock",
+                          "dbOptions": {
+                            "table": "Monster",
+                            "valueParam": "monster",
+                            "labelParam": "name",
+                            "fill": "live"
+                          }
+                        },
+                        {
+                          "type": "image",
+                          "param": "image",
+                          "label": "",
+                          "disabled": true
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             },
@@ -575,6 +639,38 @@
                       "param": "image",
                       "label": "",
                       "disabled": true
+                    }
+                  ]
+                },
+                {
+                  "type": "looper",
+                  "param": "extraStatblocks",
+                  "addRows": "+ Add Statblock",
+                  "controls": [
+                    {
+                      "type": "model",
+                      "param": "statblock",
+                      "src": "dnd5e.statblock",
+                      "controls": [
+                        {
+                          "type": "dropdown",
+                          "param": "monster",
+                          "stacked": true,
+                          "label": "Statblock",
+                          "dbOptions": {
+                            "table": "Monster",
+                            "valueParam": "monster",
+                            "labelParam": "name",
+                            "fill": "live"
+                          }
+                        },
+                        {
+                          "type": "image",
+                          "param": "image",
+                          "label": "",
+                          "disabled": true
+                        }
+                      ]
                     }
                   ]
                 }

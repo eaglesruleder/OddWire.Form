@@ -198,7 +198,7 @@ it('reads the Chapter 2 request', async () =>
 {
     const { local, missing } = await resolve5etools(chapter2, false);
     expect(local.map(entry => entry.tableName)).toEqual(['terrain', 'creature']);
-    expect(missing).toHaveLength(4);
+    expect(missing).toHaveLength(8);
 });
 
 it('names every Chapter 1 monster and spell without the network', async () =>

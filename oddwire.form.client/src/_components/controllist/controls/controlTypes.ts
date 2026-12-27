@@ -177,7 +177,7 @@ export type LayoutColumnControlDef = ControlDefBase<'layoutColumn'> & {
     };
 export type LooperControlDef = ControlDefBase<'looper', LooperRowInstance[]> & {
     controls: ControlDef[];
-    addRows?: boolean;
+    addRows?: boolean | string;   // a string names the button
     };
 export type ModelControlDef = ControlDefBase<'model', LooperRowInstance> & {
     src?: string;
