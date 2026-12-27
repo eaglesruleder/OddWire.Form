@@ -92,7 +92,7 @@ function optionSource
 // Batches the columns through instance.setValues (one persist) instead of N onChange calls.
 function fillOnChange(dbOptions: DbOptions | undefined, db: Record<string, LookupTable>, onChange: InstanceChange, instance: InstanceEntity): InstanceChange
 {
-    if (!dbOptions || typeof dbOptions === 'string' || !dbOptions.fill)
+    if (!dbOptions || typeof dbOptions === 'string' || !dbOptions.fill || (dbOptions.fill === 'live' && instance.defaults))
         return onChange;
 
     return (value, key, subkey) =>

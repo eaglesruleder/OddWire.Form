@@ -1,7 +1,7 @@
 {
   "formId": "5e550001-0001-4001-8001-000000000001",
   "label": "OotA - Session 1: Five Days in Velkynvelve",
-  "version": "1.9.1",
+  "version": "1.10.0",
   "displayParam": [
     "sessionDate",
     "playersPresent"
@@ -3651,6 +3651,80 @@
                                     "param": "daily",
                                     "value": "1e: darkness, faerie fire",
                                     "rows": 1
+                                  },
+                                  {
+                                    "param": "spellList",
+                                    "value": [
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Dancing Lights (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Dancing Lights"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "At will"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Darkness (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Darkness"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "1/day each"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Faerie Fire (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Faerie Fire"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "1/day each"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
                                   }
                                 ]
                               }
@@ -5920,6 +5994,103 @@
                                     "param": "daily",
                                     "value": "1e: darkness, faerie fire, levitate (self only)",
                                     "rows": 1
+                                  },
+                                  {
+                                    "param": "spellList",
+                                    "value": [
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Dancing Lights (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Dancing Lights"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "At will"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Darkness (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Darkness"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "1/day each"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Faerie Fire (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Faerie Fire"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "1/day each"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Levitate (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Levitate"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "1/day each, self only"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
                                   }
                                 ]
                               }
@@ -6378,6 +6549,103 @@
                                     "param": "daily",
                                     "value": "1e: darkness, faerie fire, levitate (self only)",
                                     "rows": 1
+                                  },
+                                  {
+                                    "param": "spellList",
+                                    "value": [
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Dancing Lights (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Dancing Lights"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "At will"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Darkness (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Darkness"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "1/day each"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Faerie Fire (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Faerie Fire"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "1/day each"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Levitate (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Levitate"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "1/day each, self only"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
                                   }
                                 ]
                               }
@@ -6822,6 +7090,103 @@
                                     "param": "daily",
                                     "value": "1e: darkness, faerie fire, levitate (self only)",
                                     "rows": 1
+                                  },
+                                  {
+                                    "param": "spellList",
+                                    "value": [
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Dancing Lights (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Dancing Lights"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "At will"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Darkness (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Darkness"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "1/day each"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Faerie Fire (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Faerie Fire"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "1/day each"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Levitate (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Levitate"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "1/day each, self only"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
                                   }
                                 ]
                               },
@@ -6851,6 +7216,425 @@
                                     "param": "spells",
                                     "value": "Cantrips: guidance, poison spray, resistance, spare the dying, thaumaturgy\nLevel 1 (4 slots): animal friendship, cure wounds, detect poison and disease, ray of sickness\nLevel 2 (3 slots): lesser restoration, protection from poison, web\nLevel 3 (3 slots): conjure animals (2 giant spider), dispel magic\nLevel 4 (3 slots): divination, freedom of movement\nLevel 5 (2 slots): insect plague, mass cure wounds",
                                     "rows": 6
+                                  },
+                                  {
+                                    "param": "spellList",
+                                    "value": [
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Guidance (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Guidance"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "Cantrip"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Poison Spray (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Poison Spray"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "Cantrip"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Resistance (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Resistance"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "Cantrip"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Spare the Dying (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Spare the Dying"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "Cantrip"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Thaumaturgy (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Thaumaturgy"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "Cantrip"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Animal Friendship (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Animal Friendship"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "Level 1"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Cure Wounds (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Cure Wounds"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "Level 1"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Detect Poison and Disease (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Detect Poison and Disease"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "Level 1"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Ray of Sickness (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Ray of Sickness"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "Level 1"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Lesser Restoration (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Lesser Restoration"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "Level 2"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Protection from Poison (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Protection from Poison"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "Level 2"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Web (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Web"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "Level 2"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Conjure Animals (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Conjure Animals"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "Level 3, 2 giant spider"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Dispel Magic (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Dispel Magic"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "Level 3"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Divination (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Divination"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "Level 4"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Freedom of Movement (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Freedom of Movement"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "Level 4"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Insect Plague (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Insect Plague"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "Level 5"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Mass Cure Wounds (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Mass Cure Wounds"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "Level 5"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
                                   }
                                 ]
                               }
@@ -7184,6 +7968,241 @@
                                     "param": "spells",
                                     "value": "Cantrips: light, sacred flame, thaumaturgy\nLevel 1 (4 slots): cure wounds, guiding bolt, sanctuary\nLevel 2 (3 slots): lesser restoration, spiritual weapon\nLevel 3 (2 slots): dispel magic, spirit guardians",
                                     "rows": 4
+                                  },
+                                  {
+                                    "param": "spellList",
+                                    "value": [
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Light (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Light"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "Cantrip"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Sacred Flame (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Sacred Flame"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "Cantrip"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Thaumaturgy (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Thaumaturgy"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "Cantrip"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Cure Wounds (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Cure Wounds"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "Level 1"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Guiding Bolt (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Guiding Bolt"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "Level 1"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Sanctuary (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Sanctuary"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "Level 1"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Lesser Restoration (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Lesser Restoration"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "Level 2"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Spiritual Weapon (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Spiritual Weapon"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "Level 2"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Dispel Magic (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Dispel Magic"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "Level 3"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Spirit Guardians (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Spirit Guardians"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "Level 3"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
                                   }
                                 ]
                               }
@@ -7540,6 +8559,80 @@
                                     "param": "daily",
                                     "value": "1e: darkness, faerie fire",
                                     "rows": 1
+                                  },
+                                  {
+                                    "param": "spellList",
+                                    "value": [
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Dancing Lights (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Dancing Lights"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "At will"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Darkness (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Darkness"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "1/day each"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Faerie Fire (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Faerie Fire"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "1/day each"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
                                   }
                                 ]
                               }
@@ -7940,6 +9033,103 @@
                                     "param": "daily",
                                     "value": "1e: darkness, faerie fire, levitate (self only)",
                                     "rows": 1
+                                  },
+                                  {
+                                    "param": "spellList",
+                                    "value": [
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Dancing Lights (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Dancing Lights"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "At will"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Darkness (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Darkness"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "1/day each"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Faerie Fire (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Faerie Fire"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "1/day each"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Levitate (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Levitate"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "1/day each, self only"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
                                   }
                                 ]
                               }
@@ -9060,6 +10250,80 @@
                                     "param": "daily",
                                     "value": "1: dominate person",
                                     "rows": 1
+                                  },
+                                  {
+                                    "param": "spellList",
+                                    "value": [
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Detect Thoughts (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Detect Thoughts"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "At will"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Web (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Web"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "At will"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "controls": [
+                                          {
+                                            "param": "spell",
+                                            "value": {
+                                              "controls": [
+                                                {
+                                                  "param": "spell",
+                                                  "value": "Dominate Person (PHB)"
+                                                },
+                                                {
+                                                  "param": "name",
+                                                  "value": "Dominate Person"
+                                                },
+                                                {
+                                                  "param": "usage",
+                                                  "value": "1/day"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
                                   }
                                 ]
                               }

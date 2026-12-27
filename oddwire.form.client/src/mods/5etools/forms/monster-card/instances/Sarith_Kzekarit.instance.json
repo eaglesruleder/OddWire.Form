@@ -257,6 +257,80 @@
               "param": "daily",
               "value": "1e: darkness, faerie fire",
               "rows": 1
+            },
+            {
+              "param": "spellList",
+              "value": [
+                {
+                  "controls": [
+                    {
+                      "param": "spell",
+                      "value": {
+                        "controls": [
+                          {
+                            "param": "spell",
+                            "value": "Dancing Lights (PHB)"
+                          },
+                          {
+                            "param": "name",
+                            "value": "Dancing Lights"
+                          },
+                          {
+                            "param": "usage",
+                            "value": "At will"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "controls": [
+                    {
+                      "param": "spell",
+                      "value": {
+                        "controls": [
+                          {
+                            "param": "spell",
+                            "value": "Darkness (PHB)"
+                          },
+                          {
+                            "param": "name",
+                            "value": "Darkness"
+                          },
+                          {
+                            "param": "usage",
+                            "value": "1/day each"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "controls": [
+                    {
+                      "param": "spell",
+                      "value": {
+                        "controls": [
+                          {
+                            "param": "spell",
+                            "value": "Faerie Fire (PHB)"
+                          },
+                          {
+                            "param": "name",
+                            "value": "Faerie Fire"
+                          },
+                          {
+                            "param": "usage",
+                            "value": "1/day each"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }

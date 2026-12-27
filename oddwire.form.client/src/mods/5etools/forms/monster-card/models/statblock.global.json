@@ -1417,6 +1417,42 @@
                           "type": "textarea",
                           "param": "spells",
                           "label": "Spell Slots"
+                        },
+                        {
+                          "type": "label",
+                          "param": "spellListTitle",
+                          "label": "Spells",
+                          "labelFor": "spellList",
+                          "labelHeading": "h5"
+                        },
+                        {
+                          "type": "looper",
+                          "param": "spellList",
+                          "label": "Spells",
+                          "addRows": true,
+                          "cellClassName": "sm-col-12 lg-col-6",
+                          "value": [],
+                          "controls": [
+                            {
+                              "type": "model",
+                              "param": "spell",
+                              "src": "dnd5e.spell",
+                              "controls": [
+                                {
+                                  "type": "text",
+                                  "param": "name",
+                                  "label": "Spell",
+                                  "cellClassName": "sm-col-7"
+                                },
+                                {
+                                  "type": "text",
+                                  "param": "usage",
+                                  "label": "Usage",
+                                  "cellClassName": "sm-col-5"
+                                }
+                              ]
+                            }
+                          ]
                         }
                       ],
                       "labelHeading": "h4"

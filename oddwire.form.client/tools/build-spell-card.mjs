@@ -30,7 +30,7 @@ await mkdir(path.dirname(templatePath), { recursive: true });
 await writeFile(templatePath, template);
 
 const zip = new JSZip();
-for (const file of ['form.json', 'manifest.json'])
+for (const file of ['form.json', 'manifest.json', 'models/spell.global.json'])
     zip.file(file, await readFile(path.join(cardRoot, file)), { date: TEMPLATE_DATE, createFolders: false });
 zip.file('export/pdf/template.pdf', template, { date: TEMPLATE_DATE, createFolders: false });
 await writeFile(`${cardRoot}.zip`, await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' }));

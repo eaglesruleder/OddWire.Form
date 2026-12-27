@@ -29,6 +29,9 @@ export class InstanceEntity
 {
     instance: FormInstance;
 
+    // Intent: read-only values beneath the overlay (e.g. a live lookup row) — seen by get/resolve, never written to the instance
+    defaults?: FormInstance;
+
     private onPersist?: (instance: FormInstance) => void;
     private timer?: ReturnType<typeof setTimeout>;
     private readonly parentImageOwner?: ImageOwner;
@@ -74,6 +77,13 @@ export class InstanceEntity
     }
 
     get(param: string): ControlInstance | undefined
+    {
+        const fallback = this.defaults?.controls.find(control => control.param === param);
+        const own = this.own(param);
+        return fallback && own ? { ...fallback, ...own } : own ?? fallback;
+    }
+
+    private own(param: string): ControlInstance | undefined
     {
         const matches = this.instance.controls.filter(control => control.param === param);
 
@@ -129,7 +139,7 @@ export class InstanceEntity
             return;
         }
 
-        const merged: ControlInstance = { ...this.get(param), param, [subkey]: value };
+        const merged: ControlInstance = { ...this.own(param), param, [subkey]: value };
 
         const exists = this.instance.controls.some(control => control.param === param);
 
@@ -142,7 +152,7 @@ export class InstanceEntity
 
     private applyControl(param: string, value: Record<string, unknown>): void
     {
-        const merged: ControlInstance = { ...this.get(param), param, ...value };
+        const merged: ControlInstance = { ...this.own(param), param, ...value };
 
         const exists = this.instance.controls.some(control => control.param === param);
 

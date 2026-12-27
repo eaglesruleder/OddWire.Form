@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 
 import { ControlError } from '../../_components/controllist';
 import { StripLayout } from '../../_components/layout';
-import { FormContext, InstanceContext, InstanceEntity, PdfTemplateContext, FormImageContext } from '../../_context';
+import { FormContext, InstanceContext, InstanceEntity, LookupContext, PdfTemplateContext, FormImageContext } from '../../_context';
 import type { FormDefinition } from '../../_context';
 import { ModelContext } from '../../_context/ModelContext';
 import { FormPdfExporter } from '../FormPdfExporter';
@@ -19,6 +19,7 @@ export function ExportPDFPage()
     const { getTemplate } = useContext(PdfTemplateContext);
     const images = useContext(FormImageContext);
     const { get: getModels } = useContext(ModelContext);
+    const { get: getDb } = useContext(LookupContext);
 
     const [form, setForm] = useState<FormDefinition | null>(null);
     const [blob, setBlob] = useState<Blob | null>(null);
@@ -54,7 +55,7 @@ export function ExportPDFPage()
                     throw new Error('Instance Not Found');
 
                 const template = await getTemplate(loadedForm.formId);
-                const exported = await new FormPdfExporter(loadedForm, InstanceEntity.from(loadedInstance), template, images, getModels(formId)).export();
+                const exported = await new FormPdfExporter(loadedForm, InstanceEntity.from(loadedInstance), template, images, getModels(formId), getDb(formId)).export();
 
                 if (active)
                 {
@@ -75,7 +76,7 @@ export function ExportPDFPage()
         })();
 
         return () => { active = false; };
-    }, [formId, instanceId, getForm, getInstance, getTemplate, images, getModels]);
+    }, [formId, instanceId, getForm, getInstance, getTemplate, images, getModels, getDb]);
 
     const url = useMemo(() =>
     {

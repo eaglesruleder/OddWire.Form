@@ -1,0 +1,152 @@
+{
+  "modelId": "dnd5e.spell",
+  "label": "5e Spell",
+  "controls": [
+    {
+      "type": "popup",
+      "param": "spellPopup",
+      "label": "{name?\"{name}\":\"Choose a spell\"}{usage?\" ({usage})\":\"\"}",
+      "triggerVariant": "outline-primary",
+      "triggerSize": "sm",
+      "triggerWrapperClassName": "mb-2",
+      "controls": [
+        {
+          "type": "dropdown",
+          "param": "spell",
+          "label": "Spell",
+          "stacked": true,
+          "cellClassName": "sm-col-12 lg-col-8",
+          "dbOptions": {
+            "table": "Spell",
+            "valueParam": "spell",
+            "labelParam": "spell",
+            "fill": "live"
+          }
+        },
+        {
+          "type": "text",
+          "param": "usage",
+          "label": "Usage",
+          "stacked": true,
+          "cellClassName": "sm-col-12 lg-col-4"
+        },
+        {
+          "type": "text",
+          "param": "name",
+          "label": "Name",
+          "stacked": true,
+          "cellClassName": "sm-col-12 lg-col-6"
+        },
+        {
+          "type": "text",
+          "param": "level",
+          "label": "Level",
+          "stacked": true,
+          "cellClassName": "sm-col-6 lg-col-3"
+        },
+        {
+          "type": "text",
+          "param": "school",
+          "label": "School",
+          "stacked": true,
+          "cellClassName": "sm-col-6 lg-col-3"
+        },
+        {
+          "type": "layoutColumn",
+          "param": "castColumn",
+          "className": "label-wide",
+          "cellClassName": "sm-col-12 lg-col-6",
+          "controls": [
+            {
+              "type": "text",
+              "param": "castingTime",
+              "label": "Casting Time"
+            },
+            {
+              "type": "text",
+              "param": "range",
+              "label": "Range"
+            },
+            {
+              "type": "text",
+              "param": "duration",
+              "label": "Duration"
+            },
+            {
+              "type": "text",
+              "param": "attackSave",
+              "label": "Atk / Save"
+            },
+            {
+              "type": "text",
+              "param": "effect",
+              "label": "Dmg / Heal"
+            }
+          ]
+        },
+        {
+          "type": "layoutColumn",
+          "param": "componentColumn",
+          "className": "label-wide",
+          "cellClassName": "sm-col-12 lg-col-6",
+          "controls": [
+            {
+              "type": "checkbox",
+              "param": "ritual",
+              "label": "Ritual"
+            },
+            {
+              "type": "checkbox",
+              "param": "concentration",
+              "label": "Concentration"
+            },
+            {
+              "type": "text",
+              "param": "components",
+              "label": "Components"
+            },
+            {
+              "type": "textarea",
+              "param": "material",
+              "label": "Material",
+              "stacked": false,
+              "rows": 1
+            }
+          ]
+        },
+        {
+          "type": "textarea",
+          "param": "trigger",
+          "label": "Trigger",
+          "rows": 2
+        },
+        {
+          "type": "textarea",
+          "param": "description",
+          "label": "Description",
+          "rows": 8
+        },
+        {
+          "type": "textarea",
+          "param": "higherLevel",
+          "label": "At Higher Levels",
+          "rows": 3
+        },
+        {
+          "type": "text",
+          "param": "classes",
+          "label": "Classes",
+          "stacked": true,
+          "cellClassName": "sm-col-12 lg-col-6"
+        },
+        {
+          "type": "text",
+          "param": "source",
+          "label": "Source",
+          "stacked": true,
+          "cellClassName": "sm-col-6 lg-col-3"
+        }
+      ]
+    }
+  ]
+}

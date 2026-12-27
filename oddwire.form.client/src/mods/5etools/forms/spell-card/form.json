@@ -1,7 +1,7 @@
 {
   "formId": "55555555-5555-4555-8555-555555555555",
   "label": "Spell Card",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "displayParam": [
     "name",
     "level",

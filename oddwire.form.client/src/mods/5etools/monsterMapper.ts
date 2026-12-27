@@ -1,6 +1,8 @@
 import type { ControlDef } from '../../_components/controllist';
 
 import APPEARANCE from './appearance.json';
+import { parseSpellRef, spellListRows, usageAtWill, usageDaily, usageLevel } from './spellRefs';
+import type { SpellRef } from './spellRefs';
 
 // Intent: the lookup table the monster-card form binds to (dropdown valueParam 'monster', labelParam 'name')
 export { MONSTER_TABLE, MONSTER_KEY } from './monsterTable';
@@ -529,7 +531,23 @@ function spellcastingSection(entries: SpellcastingEntry[] | undefined): LooperCo
             ,will: listToText(entry.will)
             ,daily: dailySpellsToText(entry.daily)
             ,spells: slotSpellsToText(entry.spells)
+            ,spellList: spellList(entry)
             })));
+}
+
+// Intent: the same spells as the text columns, but as references a form can open against the Spell table
+function spellList(entry: SpellcastingEntry): unknown
+{
+    const refs = (spells: unknown[] | undefined, usage: string): (SpellRef | undefined)[] =>
+        (spells ?? []).map(spell => typeof spell === 'string' ? parseSpellRef(spell, usage) : undefined);
+
+    const found =
+        [...refs(entry.will, usageAtWill)
+        ,...Object.entries(entry.daily ?? {}).flatMap(([frequency, spells]) => refs(spells, usageDaily(frequency)))
+        ,...Object.entries(entry.spells ?? {}).flatMap(([level, slot]) => refs(slot.spells, usageLevel(level)))
+        ].filter(ref => ref !== undefined);
+
+    return found.length > 0 ? spellListRows(found) : undefined;
 }
 
 function looperSection(rows: LooperRowInstance[] | undefined): LooperControlPatch

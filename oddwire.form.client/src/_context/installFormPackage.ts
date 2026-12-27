@@ -177,6 +177,9 @@ function resolveSeedLookups(instance: FormInstance, controls: ControlDef[], tabl
             {
                 case 'dropdown':
                 case 'radio':
+                    // Intent: a live fill inside a model is read from the table at render, so a seed keeps only its key
+                    if (path.length > 0 && typeof control.dbOptions === 'object' && control.dbOptions.fill === 'live')
+                        break;
                     if (typeof selected === 'string' && selected !== '')
                         fillLookupSelection(control.dbOptions, tables, filled, selected);
                     break;

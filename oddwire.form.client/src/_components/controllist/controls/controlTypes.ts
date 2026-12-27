@@ -63,7 +63,9 @@ export type DbOptions = string | {
     labelParam?: string;
     filter?: DbOptionsFilter;
     joinOptions?: boolean;
-    fill?: boolean;   // on select, write every column of the chosen row into its matching param
+    // true: on select, write every column of the chosen row into its matching param.
+    // 'live': inside a model, show the row's columns beneath the stored values instead of copying them (elsewhere same as true)
+    fill?: boolean | 'live';
     };
 
 export type TextValueType = 'text' | 'int' | 'decimal' | 'email' | 'phone';
@@ -165,6 +167,9 @@ export type TabControlDef = ControlDefBase<'tab'> & {
     };
 export type PopupControlDef = ControlDefBase<'popup'> & {
     controls: ControlDef[];
+    triggerVariant?: string;   // Bootstrap button variant, e.g. outline-primary
+    triggerSize?: 'sm' | 'lg';
+    triggerWrapperClassName?: string;
     };
 // Intent: layout-only — stacks its controls in one grid cell; children stay in the parent's value scope
 export type LayoutColumnControlDef = ControlDefBase<'layoutColumn'> & {

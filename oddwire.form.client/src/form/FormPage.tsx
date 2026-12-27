@@ -196,7 +196,7 @@ export function FormSurface({ formId, instanceId, onNavigate }: FormSurfaceProps
             const response = await fetch(url, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(flattenInstance(form, instance, modelView.models)),
+                body: JSON.stringify(flattenInstance(form, instance, modelView.models, false, getDb(formId))),
                 });
 
             if (!response.ok)

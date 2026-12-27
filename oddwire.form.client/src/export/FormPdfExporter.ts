@@ -1,6 +1,6 @@
 import type { FormDefinition } from '../_context';
 import { InstanceEntity } from '../_context';
-import type { PdfTemplateRecord, FormImageContextValue } from '../_context';
+import type { LookupTable, PdfTemplateRecord, FormImageContextValue } from '../_context';
 import type { ControlPdfBox } from '../_components/controllist';
 import { isCapturedImage } from '../_components/controllist';
 
@@ -23,19 +23,21 @@ export class FormPdfExporter
     private readonly template?: PdfTemplateRecord;
     private readonly images?: FormImageContextValue;
     private readonly models: ModelMap;
+    private readonly db: Record<string, LookupTable>;
 
-    constructor(form: FormDefinition, instance: InstanceEntity, template?: PdfTemplateRecord, images?: FormImageContextValue, models: ModelMap = {})
+    constructor(form: FormDefinition, instance: InstanceEntity, template?: PdfTemplateRecord, images?: FormImageContextValue, models: ModelMap = {}, db: Record<string, LookupTable> = {})
     {
         this.form = form;
         this.instance = instance;
         this.template = template;
         this.images = images;
         this.models = models;
+        this.db = db;
     }
 
     async export(): Promise<Blob>
     {
-        const flattened = flattenInstance(this.form, this.instance, this.models, true);
+        const flattened = flattenInstance(this.form, this.instance, this.models, true, this.db);
         const writer = await PdfWriter.create(this.template, appSettings.export.pdf.fontSize);
 
         await this.writePlacedValues(writer, flattened);

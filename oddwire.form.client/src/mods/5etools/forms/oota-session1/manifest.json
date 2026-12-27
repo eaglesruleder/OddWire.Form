@@ -1,7 +1,7 @@
 {
   "id": "oota-session1",
   "modelRowMigration": {
-    "version": "1.9.1",
+    "version": "1.10.0",
     "rules": [
       {
         "looper": "npcStatblocks",
