@@ -5,7 +5,7 @@ import { MonsterSetCatalog } from './MonsterSetCatalog';
 export const MonsterImportPopup = () =>
     <ControlPopup
         param="importMonsters"
-        label="5etools"
+        label="5etools Monsters"
         triggerVariant="outline-primary"
         triggerSize="sm"
         content={<MonsterSetCatalog />}

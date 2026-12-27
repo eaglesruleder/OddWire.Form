@@ -1,0 +1,356 @@
+{
+  "formId": "55555555-5555-4555-8555-555555555555",
+  "label": "Spell Card",
+  "version": "0.1.0",
+  "displayParam": [
+    "name",
+    "level",
+    "school",
+    null,
+    "castingTime",
+    "range",
+    "duration"
+  ],
+  "groupParam": "collection",
+  "filterParam": [
+    "level",
+    "school"
+  ],
+  "orderParam": [
+    "level",
+    "name"
+  ],
+  "export": {
+    "pdf": true
+  },
+  "controls": [
+    {
+      "type": "dropdown",
+      "param": "spell",
+      "label": "Spell",
+      "dbOptions": {
+        "table": "Spell",
+        "valueParam": "spell",
+        "labelParam": "spell",
+        "fill": true
+      }
+    },
+    {
+      "type": "text",
+      "param": "name",
+      "label": "Name",
+      "stacked": true,
+      "cellClassName": "sm-col-12 lg-col-6",
+      "pdf": {
+        "0": [
+          {
+            "x": 140,
+            "y": 1330,
+            "w": 830,
+            "h": 70,
+            "fontSize": 60,
+            "align": "center",
+            "valign": "middle",
+            "shrinkToFit": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "param": "level",
+      "label": "Level",
+      "stacked": true,
+      "cellClassName": "sm-col-6 lg-col-3"
+    },
+    {
+      "type": "text",
+      "param": "school",
+      "label": "School",
+      "stacked": true,
+      "cellClassName": "sm-col-6 lg-col-3"
+    },
+    {
+      "type": "calc",
+      "param": "typeLine",
+      "label": "Level / School",
+      "hidden": true,
+      "value": "{level}{school?\" - {school}\":\"\"}",
+      "pdf": {
+        "0": [
+          {
+            "x": 140,
+            "y": 1215,
+            "w": 775,
+            "h": 45,
+            "fontSize": 38,
+            "align": "center",
+            "valign": "middle",
+            "shrinkToFit": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "param": "castingTime",
+      "label": "Casting Time",
+      "stacked": true,
+      "cellClassName": "sm-col-6 lg-col-3"
+    },
+    {
+      "type": "calc",
+      "param": "castingTimeCard",
+      "label": "Casting Time Render",
+      "hidden": true,
+      "value": "{castingTime}{ritual?\" (ritual)\":\"\"}",
+      "pdf": {
+        "0": [
+          {
+            "x": 85,
+            "y": 1070,
+            "w": 415,
+            "h": 80,
+            "fontSize": 40,
+            "align": "center",
+            "valign": "middle",
+            "shrinkToFit": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "param": "range",
+      "label": "Range",
+      "stacked": true,
+      "cellClassName": "sm-col-6 lg-col-3",
+      "pdf": {
+        "0": [
+          {
+            "x": 555,
+            "y": 1070,
+            "w": 415,
+            "h": 80,
+            "fontSize": 40,
+            "align": "center",
+            "valign": "middle",
+            "shrinkToFit": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "param": "components",
+      "label": "Components",
+      "stacked": true,
+      "cellClassName": "sm-col-6 lg-col-3",
+      "pdf": {
+        "0": [
+          {
+            "x": 85,
+            "y": 915,
+            "w": 415,
+            "h": 80,
+            "fontSize": 40,
+            "align": "center",
+            "valign": "middle",
+            "shrinkToFit": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "param": "duration",
+      "label": "Duration",
+      "stacked": true,
+      "cellClassName": "sm-col-6 lg-col-3"
+    },
+    {
+      "type": "calc",
+      "param": "durationCard",
+      "label": "Duration Render",
+      "hidden": true,
+      "value": "{concentration?\"Concentration, \":\"\"}{duration}",
+      "pdf": {
+        "0": [
+          {
+            "x": 555,
+            "y": 915,
+            "w": 415,
+            "h": 80,
+            "fontSize": 40,
+            "align": "center",
+            "valign": "middle",
+            "shrinkToFit": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "param": "attackSave",
+      "label": "Attack / Save",
+      "stacked": true,
+      "cellClassName": "sm-col-6 lg-col-3",
+      "pdf": {
+        "0": [
+          {
+            "x": 85,
+            "y": 760,
+            "w": 415,
+            "h": 80,
+            "fontSize": 40,
+            "align": "center",
+            "valign": "middle",
+            "shrinkToFit": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "param": "effect",
+      "label": "Damage / Healing",
+      "stacked": true,
+      "cellClassName": "sm-col-6 lg-col-3",
+      "pdf": {
+        "0": [
+          {
+            "x": 555,
+            "y": 760,
+            "w": 415,
+            "h": 80,
+            "fontSize": 40,
+            "align": "center",
+            "valign": "middle",
+            "shrinkToFit": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "checkbox",
+      "param": "ritual",
+      "label": "Ritual",
+      "stacked": true,
+      "cellClassName": "sm-col-6 lg-col-3"
+    },
+    {
+      "type": "checkbox",
+      "param": "concentration",
+      "label": "Concentration",
+      "stacked": true,
+      "cellClassName": "sm-col-6 lg-col-3"
+    },
+    {
+      "type": "textarea",
+      "param": "trigger",
+      "label": "Trigger",
+      "rows": 2
+    },
+    {
+      "type": "textarea",
+      "param": "material",
+      "label": "Material",
+      "rows": 2
+    },
+    {
+      "type": "textarea",
+      "param": "description",
+      "label": "Description",
+      "rows": 8,
+      "pdf": {
+        "0": [
+          {
+            "x": 70,
+            "y": 1555,
+            "w": 915,
+            "h": 1360,
+            "fontSize": 38,
+            "align": "right",
+            "valign": "bottom",
+            "shrinkToFit": true,
+            "rotate": 180
+          }
+        ]
+      }
+    },
+    {
+      "type": "textarea",
+      "param": "higherLevel",
+      "label": "At Higher Levels",
+      "rows": 3
+    },
+    {
+      "type": "calc",
+      "param": "cardNotes",
+      "label": "Card Notes",
+      "hidden": true,
+      "value": "{trigger?\"TRIGGER: {trigger}\n\n\":\"\"}{material?\"MATERIAL: {material}\n\n\":\"\"}{higherLevel?\"HIGHER LEVELS: {higherLevel}\":\"\"}",
+      "pdf": {
+        "0": [
+          {
+            "x": 70,
+            "y": 140,
+            "w": 915,
+            "h": 560,
+            "fontSize": 38,
+            "valign": "top",
+            "shrinkToFit": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "param": "classes",
+      "label": "Classes",
+      "stacked": true,
+      "cellClassName": "sm-col-12 lg-col-6",
+      "pdf": {
+        "0": [
+          {
+            "x": 70,
+            "y": 75,
+            "w": 640,
+            "h": 40,
+            "fontSize": 28,
+            "valign": "middle",
+            "shrinkToFit": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "param": "source",
+      "label": "Source",
+      "stacked": true,
+      "cellClassName": "sm-col-6 lg-col-3",
+      "pdf": {
+        "0": [
+          {
+            "x": 735,
+            "y": 75,
+            "w": 250,
+            "h": 40,
+            "fontSize": 28,
+            "align": "right",
+            "valign": "middle",
+            "shrinkToFit": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "param": "collection",
+      "label": "Collection",
+      "stacked": true,
+      "cellClassName": "sm-col-6 lg-col-3"
+    }
+  ]
+}
