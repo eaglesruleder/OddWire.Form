@@ -87,7 +87,8 @@ it('validates model entries and rejects duplicate IDs within a scope', async () 
 {
     const model = { modelId: 'shared', controls: [{ type: 'text', param: 'name' }] };
     const pkg = await load({ 'models/local.json': JSON.stringify(model), 'models/published.json': JSON.stringify({ ...model, global: true }) });
-    expect(pkg.models).toEqual([model, { ...model, global: true }]);
+    expect(pkg.models).toEqual([model]);
+    expect(pkg.published?.models).toEqual([model]);
     await expect(load({ 'models/one.json': JSON.stringify(model), 'models/two.json': JSON.stringify(model) })).rejects.toThrow('Duplicate model');
     await expect(load({ 'models/bad.json': JSON.stringify({ ...model, controls: [{ type: 'model', param: 'bad' }] }) })).rejects.toThrow('requires a valid source or inline controls');
 });

@@ -1,14 +1,19 @@
 import { createContext } from 'react';
 import localforage from 'localforage';
 import { validateModel } from '../_components/controllist/models/resolveModel';
-import type { ModelDefinition, ModelMap, PackagedModelDefinition } from '../_components/controllist/models/resolveModel';
+import type { ModelDefinition, ModelMap } from '../_components/controllist/models/resolveModel';
 import { requireFormScope } from './lookupKeys';
 import { GLOBAL_SCOPE } from './types';
+import { emptyResources, packageResourceStore } from './PackageResourceStore';
+import type { PackageRegistry, PackageResourceStore } from './PackageResourceStore';
+import { reportResourceDiagnostic, resolveResourceModels, resourceLayers } from './resourceLayers';
 
-type RegisteredModel = { definition: ModelDefinition; publisher?: string };
+type RegisteredModel = { definition: ModelDefinition; publisher?: string; detachedPublisher?: string };
 type ModelRegistry = Record<string, Record<string, RegisteredModel>>;
 const storage = localforage.createInstance({ name: 'oddwire.form', storeName: 'models' });
 const REGISTRY_KEY = 'registry';
+const LEGACY_BACKUP = 'legacy-publication-backup';
+const LEGACY_MIGRATED = 'legacy-publication-migrated';
 
 export class ModelStore
 {
@@ -16,6 +21,12 @@ export class ModelStore
     private loading?: Promise<void>;
     private pending: Promise<unknown> = Promise.resolve();
     initialised = false;
+    readonly resources: PackageResourceStore;
+
+    constructor(resources: PackageResourceStore = packageResourceStore)
+    {
+        this.resources = resources;
+    }
 
     initialise = async (): Promise<void> =>
     {
@@ -30,11 +41,12 @@ export class ModelStore
     }
 
     get = (formId?: string): ModelMap =>
-        Object.fromEntries(Object.entries({
-            ...this.scope(GLOBAL_SCOPE),
-            ...(formId ? this.scope(formId) : {}),
-        }).map(([id, entry]) => [id, entry.definition]));
+        resolveResourceModels(resourceLayers(
+            { tables: [], models: this.raw(GLOBAL_SCOPE) }, this.resources.read(), formId,
+            formId ? { tables: [], models: this.raw(formId) } : undefined,
+        ), reportResourceDiagnostic);
 
+    raw = (scope: string): ModelDefinition[] => this.list(scope).map(entry => entry.definition);
     list = (scope: string): RegisteredModel[] => Object.values(this.scope(scope));
 
     saveGlobal = (model: ModelDefinition): Promise<void> => this.enqueue(async () =>
@@ -43,7 +55,7 @@ export class ModelStore
         const global = this.scope(GLOBAL_SCOPE);
         await this.persist({ ...this.registry, [GLOBAL_SCOPE]: {
             ...global,
-            [model.modelId]: { definition: definitionOf(model), publisher: Object.hasOwn(global, model.modelId) ? global[model.modelId].publisher : undefined },
+            [model.modelId]: { definition: definitionOf(model) },
         } });
     });
 
@@ -67,55 +79,37 @@ export class ModelStore
         await this.persist(next);
     });
 
-    install = <T>(formId: string, models: PackagedModelDefinition[], work: () => Promise<T>, beforePersist?: () => Promise<void>): Promise<T> => this.enqueue(async () =>
+    migrateLegacy = (installed: ReadonlySet<string>): Promise<void> => this.resources.run(() => this.enqueue(async () =>
     {
-        requireFormScope(formId);
-        const previous = this.registry;
-        const next = this.packageRegistry(formId, models);
-        await beforePersist?.();
-        if (next === previous)
-            return work();
+        if (await storage.getItem(LEGACY_MIGRATED))
+            return;
 
-        await this.persist(next);
-        try
+        const global = { ...this.scope(GLOBAL_SCOPE) };
+        const legacy = Object.values(global).filter(entry => entry.publisher);
+        if (legacy.length)
         {
-            return await work();
-        }
-        catch (error)
-        {
-            try { await this.persist(previous); }
-            catch (rollback) { throw new AggregateError([error, rollback], 'Form installation and model registration rollback failed', { cause: rollback }); }
-            throw error;
-        }
-    });
+            if (!(await storage.getItem(LEGACY_BACKUP)))
+                await storage.setItem(LEGACY_BACKUP, this.registry);
 
-    private packageRegistry(formId: string, models: PackagedModelDefinition[]): ModelRegistry
-    {
-        if (models.length === 0 && !Object.hasOwn(this.registry, formId))
-            return this.registry;
-
-        const local = new Map<string, RegisteredModel>();
-        const published = new Map<string, RegisteredModel>();
-        const global = this.scope(GLOBAL_SCOPE);
-        for (const model of models)
-        {
-            validateModel(model);
-            const entries = model.global ? published : local;
-            if (entries.has(model.modelId))
-                throw new Error(`Duplicate model "${model.modelId}" in package scope`);
-            if (model.global && Object.hasOwn(global, model.modelId) && global[model.modelId].publisher !== formId)
-                throw new Error(`Global model "${model.modelId}" is registered by a different owner`);
-            entries.set(model.modelId, { definition: definitionOf(model), ...(model.global ? { publisher: formId } : {}) });
+            const next: Record<string, PackageRegistry[string]> = { ...this.resources.read() };
+            for (const { definition, publisher } of legacy)
+            {
+                if (publisher && installed.has(publisher))
+                {
+                    requireFormScope(publisher);
+                    const snapshot = next[publisher] ?? { published: emptyResources };
+                    if (!snapshot.published.models.some(model => model.modelId === definition.modelId))
+                        next[publisher] = { ...snapshot, published: { ...snapshot.published, models: [...snapshot.published.models, definition] } };
+                    delete global[definition.modelId];
+                }
+                else
+                    global[definition.modelId] = { definition, detachedPublisher: publisher };
+            }
+            await this.resources.write(next);
+            await this.persist({ ...this.registry, [GLOBAL_SCOPE]: global });
         }
-        const next = { ...this.registry };
-        if (local.size)
-            next[formId] = Object.fromEntries(local);
-        else
-            delete next[formId];
-        if (published.size)
-            next[GLOBAL_SCOPE] = { ...global, ...Object.fromEntries(published) };
-        return next;
-    }
+        await storage.setItem(LEGACY_MIGRATED, true);
+    }));
 
     private scope(scope: string): Record<string, RegisteredModel>
     {

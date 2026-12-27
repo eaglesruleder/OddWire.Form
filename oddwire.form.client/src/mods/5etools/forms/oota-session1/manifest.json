@@ -1,7 +1,7 @@
 {
   "id": "oota-session1",
   "modelRowMigration": {
-    "version": "1.9.0",
+    "version": "1.9.1",
     "rules": [
       {
         "looper": "npcStatblocks",
@@ -325,5 +325,6 @@
         ]
       }
     ]
-  }
+  },
+  "preserveSeedInstances": true
 }

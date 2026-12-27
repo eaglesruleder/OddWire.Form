@@ -5,8 +5,8 @@ import Toast from 'react-bootstrap/Toast';
 import ToastContainer from 'react-bootstrap/ToastContainer';
 
 import type { FormDefinition } from '../../_context';
-import { FormContext, InstanceContext, PdfTemplateContext, FormImageContext, LookupContext } from '../../_context';
-import { ModelContext } from '../../_context/ModelContext';
+import { FormContext } from '../../_context';
+import { usePackageInstaller } from './usePackageInstaller';
 import { installFormPackage } from '../../_context/installFormPackage';
 
 import { loadFormPackage } from './formPackages';
@@ -26,12 +26,8 @@ type FormAction = { label: string; variant: ButtonProps['variant'] };
 
 export function FormList()
 {
-    const { list, saveForm } = useContext(FormContext);
-    const { save: saveInstance, getInstance } = useContext(InstanceContext);
-    const { saveTemplate } = useContext(PdfTemplateContext);
-    const images = useContext(FormImageContext);
-    const models = useContext(ModelContext);
-    const { replaceScope, validateScope, get: getTables } = useContext(LookupContext);
+    const { list } = useContext(FormContext);
+    const installer = usePackageInstaller();
     const [packages, setPackages] = useState<BundledFormPackage[]>(bundledForms);
     const [toastMessage, setToastMessage] = useState<string>();
     const [, bumpRender] = useReducer(tick => tick + 1, 0);
@@ -67,7 +63,7 @@ export function FormList()
     {
         try
         {
-            await installFormPackage(pkg, { saveForm, saveInstance, getInstance, saveTemplate, images, replaceScope, validateScope, getTables, models });
+            await installFormPackage(pkg, installer);
 
             bumpRender();
         }

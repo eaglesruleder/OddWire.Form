@@ -1,15 +1,25 @@
-import { expect, it, vi } from 'vitest';
+import { beforeEach, expect, it, vi } from 'vitest';
 import { installFormPackage } from './installFormPackage';
 import type { FormDefinition, FormInstance } from './types';
 
-const models = {
-    install: async <T,>(_formId: string, _models: unknown[], work: () => Promise<T>, beforePersist?: () => Promise<void>) =>
-    {
-        await beforePersist?.();
-        return work();
-    },
-    get: () => ({}),
-};
+import { ModelStore } from './ModelContext';
+import { PackageResourceStore } from './PackageResourceStore';
+import { __resetLocalforage } from '../../__mocks__/localforage';
+
+vi.mock('localforage');
+beforeEach(__resetLocalforage);
+
+function setup()
+{
+    return {
+        models: new ModelStore(new PackageResourceStore()),
+        lookup: { listTables: () => [], deleteScope: vi.fn() },
+        saveForm: vi.fn(async (form: FormDefinition) => form.formId),
+        saveInstance: vi.fn<(instance: FormInstance) => Promise<string>>(),
+        saveTemplate: vi.fn(),
+        images: { saveImage: vi.fn() },
+    };
+}
 
 it('preserves installed seed edits when the publisher opts in and still installs missing seeds', async () =>
 {
@@ -23,9 +33,7 @@ it('preserves installed seed edits when the publisher opts in and still installs
         preserveSeedInstances: true,
         instances: [{ instanceId: 'edited', controls: [] }, { instanceId: 'new', controls: [] }],
     }, {
-        models, getInstance, saveInstance, replaceScope: vi.fn(), saveTemplate: vi.fn(),
-        saveForm: vi.fn().mockResolvedValue('publisher'),
-        images: { imagesFor: vi.fn(), deleteImage: vi.fn(), saveImage: vi.fn() },
+        ...setup(), getInstance, saveInstance,
     });
     expect(saveInstance).toHaveBeenCalledTimes(1);
     expect(saveInstance).toHaveBeenCalledWith({ formId: 'publisher', instanceId: 'new', controls: [] });
@@ -33,19 +41,20 @@ it('preserves installed seed edits when the publisher opts in and still installs
 
 it('replaces the scope using the resolved form id and rejects reserved ids before writes', async () =>
 {
-    const installer = { models, saveForm: vi.fn().mockResolvedValue('generated'), replaceScope: vi.fn(), saveInstance: vi.fn(), saveTemplate: vi.fn(), images: { imagesFor: vi.fn(), deleteImage: vi.fn(), saveImage: vi.fn() } };
+    const installer = setup();
     const pkg = { form: { controls: [] } as FormDefinition, images: [], instances: [], tables: [], models: [] };
-    await installFormPackage(pkg, installer);
-    expect(installer.replaceScope).toHaveBeenCalledWith('generated', []);
+    const id = await installFormPackage(pkg, installer);
+    expect(installer.models.resources.read()[id]?.local?.tables).toEqual([]);
     installer.saveForm.mockClear();
-    await expect(installFormPackage({ ...pkg, form: { ...pkg.form, formId: '_global' } }, installer)).rejects.toThrow();
+    for (const formId of ['_global', '_collaborative'])
+        await expect(installFormPackage({ ...pkg, form: { ...pkg.form, formId } }, installer)).rejects.toThrow();
     expect(installer.saveForm).not.toHaveBeenCalled();
 });
 
 it('fills key-only bundled rows in definition order, preserving selected variants and row isolation', async () =>
 {
     const saveInstance = vi.fn<(instance: FormInstance) => Promise<string>>();
-    const installer = { models, saveForm: vi.fn().mockResolvedValue('id'), replaceScope: vi.fn(), saveInstance, saveTemplate: vi.fn(), images: { imagesFor: vi.fn(), deleteImage: vi.fn(), saveImage: vi.fn() } };
+    const installer = { ...setup(), saveInstance };
     const options = [{ value: 'small', label: 'Small' }];
 
     await installFormPackage({

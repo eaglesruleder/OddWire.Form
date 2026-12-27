@@ -34,7 +34,7 @@ export function checkPackageAssetNames(bytes: ArrayBuffer): void
         if (next > directory.end)
             throw new Error('Invalid ZIP entry name');
         const raw = decoder.decode(new Uint8Array(bytes, position + 46, length));
-        if (packageAssetRoot(raw) && !/[\\/]$/.test(raw))
+        if ((packageAssetRoot(raw) || /^(?:[A-Za-z]:|[./])*(db|models)[\\/]/.test(raw)) && !/[\\/]$/.test(raw))
         {
             const path = normalizePackageAssetPath(raw);
             if (seen.has(path))

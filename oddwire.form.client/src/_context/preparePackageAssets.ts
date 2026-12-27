@@ -15,21 +15,17 @@ type AssetStore = Pick<FormImageContextValue, 'saveImage'> & Partial<Pick<FormIm
 export async function preparePackageAssets(
     pkg: BundledFormPackage,
     images: AssetStore,
-    globalModels: ModelMap = {},
-    globalTables: Record<string, LookupTable> = {},
+    views: { models: ModelMap; localBase: Record<string, LookupTable>; publishedBase: Record<string, LookupTable> },
 ): Promise<{ pkg: BundledFormPackage; saveImages: () => Promise<void> }>
 {
     const explicit = pkg.packageFormat === 2;
     if (!explicit && pkg.images.length === 0)
         return { pkg, saveImages: async () => undefined };
 
-    const { form, instances, models, tables } = structuredClone(
-        { form: pkg.form, instances: pkg.instances, models: pkg.models, tables: pkg.tables });
-    const definitions: ModelMap = {
-        ...globalModels,
-        ...Object.fromEntries(models.filter(model => model.global).map(model => [model.modelId, model])),
-        ...Object.fromEntries(models.filter(model => !model.global).map(model => [model.modelId, model])),
-    };
+    const { form, instances, models, tables, published } = structuredClone(
+        { form: pkg.form, instances: pkg.instances, models: pkg.models, tables: pkg.tables, published: pkg.published });
+    const authoredModels = [...models, ...(published?.models ?? [])];
+    const definitions = views.models;
     const assets = new Map(pkg.images.map(asset => [asset.path, asset]));
     const values = new Map(pkg.values?.map(value => [value.param, value]));
     const legacy = new Map(pkg.images.map(asset => [asset.param, asset]));
@@ -171,7 +167,7 @@ export async function preparePackageAssets(
     if (explicit)
     {
         await assignDefaults(form.controls, 'form.json');
-        for (const model of models)
+        for (const model of authoredModels)
             await assignDefaults(model.controls, `model ${model.modelId}`);
         for (const entry of values.values())
             if (!matched.has(entry.param))
@@ -181,15 +177,22 @@ export async function preparePackageAssets(
     await walkDefinitions(form.controls, 'form.json', []);
     if (explicit)
     {
-        for (const model of models)
+        for (const model of authoredModels)
             await walkDefinitions(model.controls, `model ${model.modelId}`, [model.modelId]);
         for (const [index, instance] of instances.entries())
             await resolveInstance(form.controls, instance, `seed instance ${instance.instanceId ?? index + 1}`, []);
-        for (const table of tables)
+        await resolveTables(tables, views.localBase);
+        await resolveTables(published?.tables ?? [], views.publishedBase, true);
+
+    }
+
+    async function resolveTables(own: LookupTable[], bases: Record<string, LookupTable>, shared = false): Promise<void>
+    {
+        for (const table of own)
         {
             const columns = new Map<string, ControlDef>();
-            if (table.mergeMode === 'overlay' && Object.hasOwn(globalTables, table.tableName))
-                for (const column of globalTables[table.tableName].schema)
+            if ((shared || table.mergeMode === 'overlay') && Object.hasOwn(bases, table.tableName))
+                for (const column of bases[table.tableName].schema)
                     columns.set(column.param, column);
             for (const column of table.schema)
                 columns.set(column.param, column);
@@ -201,7 +204,7 @@ export async function preparePackageAssets(
                     const column = columns.get(param);
                     if (!column)
                         continue;
-                    const location = `db/${table.tableName}.json row ${index + 1}/${param}`;
+                    const location = `db/${table.tableName}${shared ? '.global' : ''}.json row ${index + 1}/${param}`;
                     if (record(value) && Object.hasOwn(value, 'value'))
                         value.value = await resolveValue(column, value.value, location, []);
                     else
@@ -211,7 +214,7 @@ export async function preparePackageAssets(
     }
 
     return {
-        pkg: { ...pkg, form, models, tables, instances },
+        pkg: { ...pkg, form, models, tables, instances, published },
         saveImages: async () => { for (const record of pending) await images.saveImage(record); },
     };
 }

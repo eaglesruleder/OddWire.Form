@@ -5,13 +5,14 @@ import { FormContext, formStore } from './FormContext';
 import { InstanceContext, instanceStore } from './InstanceContext';
 import { LookupContext, lookupStore } from './LookupContext';
 import { ModelContext, modelStore } from './ModelContext';
+import { packageResourceStore } from './PackageResourceStore';
 import { PdfTemplateContext, pdfTemplateStore } from './PdfTemplateContext';
 import { FormImageContext, formImageStore } from './FormImageContext';
 import { StripLayout } from '../_components/layout';
 
 export function ContextsProvider({ children }: { children: ReactNode })
 {
-    const [initialised, setInitialised] = useState(formStore.initialised && instanceStore.initialised && lookupStore.initialised && modelStore.initialised && pdfTemplateStore.initialised && formImageStore.initialised);
+    const [initialised, setInitialised] = useState(formStore.initialised && instanceStore.initialised && packageResourceStore.initialised && lookupStore.initialised && modelStore.initialised && pdfTemplateStore.initialised && formImageStore.initialised);
 
     useEffect(() =>
     {
@@ -20,6 +21,7 @@ export function ContextsProvider({ children }: { children: ReactNode })
         // Intent: forms first — instance display projection reads the form index
         (async () =>
         {
+            await packageResourceStore.initialise();
             await lookupStore.initialise();
             await modelStore.initialise();
             await formImageStore.initialise();

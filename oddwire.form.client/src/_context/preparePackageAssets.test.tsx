@@ -13,7 +13,8 @@ import { FormImageContext, formImageStore } from './FormImageContext';
 import { installFormPackage } from './installFormPackage';
 import { InstanceEntity } from './InstanceEntity';
 import { ModelStore } from './ModelContext';
-import type { FormDefinition, FormInstance, LookupTable } from './types';
+import { PackageResourceStore } from './PackageResourceStore';
+import type { FormDefinition, FormInstance } from './types';
 import { __resetLocalforage } from '../../__mocks__/localforage';
 
 vi.mock('localforage');
@@ -62,9 +63,9 @@ async function packageFixture(files: Record<string, string | Uint8Array>, form: 
 }
 
 const setup = () => ({
-    models: new ModelStore(),
+    models: new ModelStore(new PackageResourceStore()),
+    lookup: { listTables: () => [], deleteScope: vi.fn() },
     saveForm: vi.fn(async (form: FormDefinition) => form.formId),
-    replaceScope: vi.fn<(formId: string, tables: LookupTable[]) => Promise<void>>().mockResolvedValue(undefined),
     saveInstance: vi.fn<(instance: FormInstance) => Promise<string>>().mockResolvedValue('instance'),
     saveTemplate: vi.fn(),
     images: formImageStore,
@@ -93,8 +94,8 @@ it('installs one full source per asset and resolves typed references in defaults
         'values/comment.json': 'null',
         'values/logo.png': source,
         'values/rows.json': JSON.stringify([{ controls: [{ param: 'portrait', value: imageRef }] }]),
-        'models/shared.json': JSON.stringify({ modelId: 'shared', global: true, controls: [{ type: 'image', param: 'photo', value: imageRef }] }),
-        'db/Monster.json': JSON.stringify({ primaryKey: 'monster', mergeMode: 'overlay', rows: [{ monster: 'sample', image: { value: imageRef, hidden: false }, other: imageRef }] }),
+        'models/shared.global.json': JSON.stringify({ modelId: 'shared', controls: [{ type: 'image', param: 'photo', value: imageRef }] }),
+        'db/Monster.global.json': JSON.stringify({ primaryKey: 'monster', mergeMode: 'overlay', rows: [{ monster: 'sample', image: { value: imageRef, hidden: false }, other: imageRef }] }),
         'db/Portraits.json': JSON.stringify({ primaryKey: 'id', mergeMode: 'overlay', rows: [{ id: 'demo', displayPortrait: imageRef }] }),
         'instances/seed.json': JSON.stringify({ controls: [{ param: 'details', value: { controls: [{ param: 'photo', value: { src: 'monsters/token.png' } }] } }] }),
     }, { formId: 'sample', controls: [
@@ -107,23 +108,25 @@ it('installs one full source per asset and resolves typed references in defaults
         { type: 'looper', param: 'rows', controls: [{ type: 'image', param: 'portrait' }] },
         { type: 'model', param: 'details', src: 'shared' },
     ] });
-    const installer = { ...setup(), getTables: () => ({ Portraits: {
+    const base = setup();
+    const installer = { ...base, lookup: { ...base.lookup, listTables: () => [{
         tableName: 'Portraits', schema: [{ type: 'image' as const, param: 'displayPortrait' }], rows: [],
-    } }) };
+    }] } };
     await installFormPackage(pkg, installer);
     const stored = installer.saveForm.mock.calls[0][0].controls;
     expect(stored.slice(0, 4)).toMatchObject([{ value: '  hello\n', hidden: true }, { value: false }, { value: 0 }, { value: null }]);
     expect(stored[5].value).toBe('https://example.invalid/image');
     expect(stored[7]).toMatchObject({ src: 'shared' });
     const sharedValue = installer.models.get().shared.controls[0].value as CapturedImage;
-    const row = installer.replaceScope.mock.calls[0][1][0].rows[0];
+    const snapshot = installer.models.resources.read().sample;
+    const row = snapshot.published.tables[0].rows[0];
     expect(row).toMatchObject({ image: { value: sharedValue, hidden: false }, other: imageRef });
-    expect(installer.replaceScope.mock.calls[0][1][1].rows[0].displayPortrait).toEqual(sharedValue);
+    expect(snapshot.local!.tables[0].rows[0].displayPortrait).toEqual(sharedValue);
     expect(stored[6].value).toEqual([{ controls: [{ param: 'portrait', value: sharedValue }] }]);
     const seed = installer.saveInstance.mock.calls[0][0];
     const nested = seed.controls[0].value as FormInstance;
     expect(nested.controls[0].value).not.toEqual(sharedValue);
-    expect(pkg.models[0].controls[0].value).toEqual(imageRef);
+    expect(pkg.published!.models[0].controls[0].value).toEqual(imageRef);
 
     const blobs = await formImageStore.imagesFor({ formId: 'sample' });
     expect(blobs).toHaveLength(3);

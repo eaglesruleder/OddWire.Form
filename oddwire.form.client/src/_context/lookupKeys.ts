@@ -1,4 +1,4 @@
-import { GLOBAL_SCOPE } from './types';
+import { COLLABORATIVE_SCOPE, GLOBAL_SCOPE } from './types';
 
 export function isSafeLookupKey(key: unknown): key is string
 {
@@ -8,6 +8,6 @@ export function isSafeLookupKey(key: unknown): key is string
 
 export function requireFormScope(scope: unknown): asserts scope is string
 {
-    if (!isSafeLookupKey(scope) || scope === GLOBAL_SCOPE)
-        throw new Error('Invalid form lookup scope');
+    if (!isSafeLookupKey(scope) || scope === GLOBAL_SCOPE || scope === COLLABORATIVE_SCOPE)
+        throw new Error('Invalid form resource scope');
 }

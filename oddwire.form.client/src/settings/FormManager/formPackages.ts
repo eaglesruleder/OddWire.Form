@@ -2,8 +2,10 @@ import JSZip from 'jszip';
 import { isSafeLookupKey } from '../../_context/lookupKeys';
 import { validateLookupIdentity } from '../../_context/lookupOverlay';
 import { validateModel } from '../../_components/controllist/models/resolveModel';
-import type { PackagedModelDefinition } from '../../_components/controllist/models/resolveModel';
+import type { ModelDefinition } from '../../_components/controllist/models/resolveModel';
 import { validateModelRowMigration } from '../../_context/migrateModelRows';
+import type { PackageResources } from '../../_context/PackageResourceStore';
+import { reportResourceDiagnostic } from '../../_context/resourceLayers';
 import { checkPackageAssetNames, normalizePackageAssetPath, packageAssetRoot, packageImageMime } from './packageAssetPaths';
 
 import type { FormDefinition, FormInstance, LookupTable, PdfTemplateRecord } from '../../_context';
@@ -16,7 +18,8 @@ export type BundledFormPackage = {
     packageFormat?: 2;
     instances: BundledFormInstance[];
     tables: LookupTable[];
-    models: PackagedModelDefinition[];
+    models: ModelDefinition[];
+    published?: PackageResources;
     preserveSeedInstances?: boolean;
     };
 
@@ -56,6 +59,8 @@ export async function loadFormPackage(url: string): Promise<BundledFormPackage>
         }
     }
     const templateEntry = pdfTemplateEntry(zip);
+    const tables = await lookupEntries(zip);
+    const models = await modelEntries(zip);
 
     return {
         form,
@@ -69,30 +74,50 @@ export async function loadFormPackage(url: string): Promise<BundledFormPackage>
         ...await packageAssets(zip, packageFormat),
         packageFormat,
         instances: await instanceEntries(zip, form.formId),
-        tables: await lookupEntries(zip),
-        models: await modelEntries(zip),
+        tables: tables.local,
+        models: models.local,
+        published: { tables: tables.shared, models: models.shared },
         preserveSeedInstances,
         };
 }
 
-async function modelEntries(zip: JSZip): Promise<PackagedModelDefinition[]>
+type ResourceEntries<T> = { local: T[]; shared: T[] };
+
+function resourceFile(entry: JSZip.JSZipObject, folder: 'db' | 'models'): { name: string; shared: boolean } | undefined
 {
-    const models: PackagedModelDefinition[] = [];
+    const path = normalisePath(entry.name);
+    if (entry.dir || !path.startsWith(`${folder}/`) || path.slice(folder.length + 1).includes('/') || !/\.json$/i.test(path))
+        return;
+    normalizePackageAssetPath(entry.unsafeOriginalName ?? entry.name);
+    const suffix = /\.global\.json$/i.test(path) ? '.global.json' : '.json';
+    return { name: path.slice(folder.length + 1, -suffix.length), shared: suffix === '.global.json' };
+}
+
+async function modelEntries(zip: JSZip): Promise<ResourceEntries<ModelDefinition>>
+{
+    const models: ResourceEntries<ModelDefinition> = { local: [], shared: [] };
     const seen = new Set<string>();
     for (const entry of Object.values(zip.files))
     {
-        if (entry.dir || !/^models\/[^/]+\.json$/i.test(normalisePath(entry.name)))
+        const file = resourceFile(entry, 'models');
+        if (!file)
             continue;
 
         try
         {
             const model: unknown = JSON.parse(await entry.async('string'));
             validateModel(model);
-            const identity = `${model.global ? 'global' : 'local'}:${model.modelId}`;
+            if (file.shared && model.global === false)
+                throw new Error('A .global.json model cannot declare global: false');
+            const shared = file.shared || model.global === true;
+            if (!file.shared && model.global === true)
+                reportResourceDiagnostic(`Model "${model.modelId}" uses legacy global: true. Rename ${entry.name} to .global.json and remove the flag.`);
+            const identity = `${shared ? 'global' : 'local'}:${model.modelId}`;
             if (seen.has(identity))
                 throw new Error(`Duplicate model "${model.modelId}" in package scope`);
             seen.add(identity);
-            models.push(model);
+            const definition = { modelId: model.modelId, controls: model.controls, ...(model.label !== undefined ? { label: model.label } : {}) };
+            (shared ? models.shared : models.local).push(definition);
         }
         catch (error)
         {
@@ -102,25 +127,31 @@ async function modelEntries(zip: JSZip): Promise<PackagedModelDefinition[]>
     return models;
 }
 
-async function lookupEntries(zip: JSZip): Promise<LookupTable[]>
+async function lookupEntries(zip: JSZip): Promise<ResourceEntries<LookupTable>>
 {
-    const entries = Object.values(zip.files).filter(entry =>
-        !entry.dir && /^db\/[^/]*\.json$/i.test(normalisePath(entry.name)));
     const names = new Set<string>();
-    const tables: LookupTable[] = [];
+    const tables: ResourceEntries<LookupTable> = { local: [], shared: [] };
 
-    for (const entry of entries)
+    for (const entry of Object.values(zip.files))
     {
-        const tableName = fileName(entry.name).replace(/\.json$/i, '');
+        const file = resourceFile(entry, 'db');
+        if (!file)
+            continue;
+        const { name: tableName, shared } = file;
+        const identity = `${shared ? 'global' : 'local'}:${tableName}`;
         try
         {
-            if (!isSafeLookupKey(tableName) || names.has(tableName))
+            if (!isSafeLookupKey(tableName) || names.has(identity))
                 throw new Error('invalid or duplicate table name');
 
             const value: unknown = JSON.parse(await entry.async('string'));
             if (!isRecord(value))
                 throw new Error('expected a table object');
-            const schema = value.mergeMode === 'overlay' && value.schema === undefined ? [] : value.schema;
+            if (Object.hasOwn(value, 'global'))
+                throw new Error('Use the filename, not a global flag, to publish a table');
+            if (shared && (!isSafeLookupKey(value.primaryKey) || (value.mergeMode !== undefined && value.mergeMode !== 'overlay')))
+                throw new Error('Published tables require an explicit primaryKey and overlay merge semantics');
+            const schema = (shared || value.mergeMode === 'overlay') && value.schema === undefined ? [] : value.schema;
             if (!Array.isArray(schema) || !Array.isArray(value.rows)
                 || !schema.every((item: unknown) => isRecord(item)
                     && typeof item.type === 'string' && item.type.trim().length > 0 && item.type !== 'model'
@@ -130,8 +161,8 @@ async function lookupEntries(zip: JSZip): Promise<LookupTable[]>
 
             const table = { ...value, tableName, schema } as LookupTable;
             validateLookupIdentity(table);
-            names.add(tableName);
-            tables.push(table);
+            names.add(identity);
+            (shared ? tables.shared : tables.local).push(table);
         }
         catch (error)
         {

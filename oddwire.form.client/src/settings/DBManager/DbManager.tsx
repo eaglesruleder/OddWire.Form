@@ -1,4 +1,4 @@
-import { useContext, useMemo, useReducer, useState } from 'react';
+import { useContext, useMemo, useReducer, useState, useSyncExternalStore } from 'react';
 import Button from 'react-bootstrap/Button';
 
 import type { ControlDef, TabSection } from '../../_components/controllist';
@@ -10,6 +10,8 @@ import { ControlDropdown } from '../../_components/controllist/controls';
 import { MonsterImportPopup, SpellImportPopup } from '../../mods/5etools';
 import { MONSTER_TABLE } from '../../mods/5etools/monsterMapper';
 import { lookupKeyParam } from '../../_context/lookupOverlay';
+import { FormContext } from '../../_context/FormContext';
+import { packageResourceStore } from '../../_context/PackageResourceStore';
 import { SettingsPane } from '../SettingsPane';
 import { ImportFromFileButton } from './ImportFromFileButton';
 import { DbSchemaEditor } from './DbSchemaEditor';
@@ -27,6 +29,10 @@ const ADD_NEW = '__addNew';
 export function DbManager()
 {
     const store = useContext(LookupContext);
+    const { list: listForms } = useContext(FormContext);
+    const registry = useSyncExternalStore(packageResourceStore.subscribe, packageResourceStore.read);
+    const publishers = Object.entries(registry).filter(([, snapshot]) => snapshot.published.tables.length);
+    const formNames = new Map(listForms().map(form => [form.formId, form.label]));
 
     const [expanded, setExpanded] = useState(true);
     const [selected, setSelected] = useState<string | null>(null);
@@ -192,6 +198,19 @@ export function DbManager()
             </div>
 
             <ControlTab sections={editorTabs} defaultParam="rows" />
+            {!!publishers.length &&
+            <section className="mt-3">
+                <h4 className="h6">Published tables</h4>
+                <p className="text-muted">Package rows take precedence over app-global rows. Update the publishing package to change its contribution.</p>
+                <ul className="list-unstyled mb-0">
+                    {publishers.map(([publisher, snapshot]) => (
+                        <li key={publisher} className="mb-2">
+                            <strong>{formNames.get(publisher) ?? publisher}</strong>
+                            <ul>{snapshot.published.tables.map(table => <li key={table.tableName}>{table.tableName} · {table.rows.length} rows</li>)}</ul>
+                        </li>
+                    ))}
+                </ul>
+            </section>}
         </SettingsPane>
 
         {pendingImport &&

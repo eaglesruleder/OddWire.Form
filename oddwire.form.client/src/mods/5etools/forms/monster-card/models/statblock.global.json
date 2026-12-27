@@ -1,7 +1,6 @@
 {
   "modelId": "dnd5e.statblock",
   "label": "D&D Character Statblock",
-  "global": true,
   "controls": [
     {
       "type": "collapsible",

@@ -1,11 +1,10 @@
-import { useContext, useReducer, useRef, useState } from 'react';
+import { useContext, useReducer, useRef, useState, useSyncExternalStore } from 'react';
 import Button from 'react-bootstrap/Button';
 import { ModelContext } from '../_context/ModelContext';
 import { FormContext } from '../_context/FormContext';
 import { GLOBAL_SCOPE } from '../_context/types';
-import { FormImageContext } from '../_context/FormImageContext';
-import { LookupContext } from '../_context/LookupContext';
-import { preparePackageAssets } from '../_context/preparePackageAssets';
+import { installFormPackage } from '../_context/installFormPackage';
+import { usePackageInstaller } from './FormManager/usePackageInstaller';
 import { resolveModel, validateModel } from '../_components/controllist/models/resolveModel';
 import type { ModelDefinition, ModelMap, ModelPath } from '../_components/controllist/models/resolveModel';
 import type { ControlDef } from '../_components/controllist/controls/controlTypes';
@@ -20,31 +19,25 @@ const json = (value: unknown) => JSON.stringify(value, null, 2);
 export function ModelManager()
 {
     const store = useContext(ModelContext);
-    const images = useContext(FormImageContext);
-    const { get: getTables } = useContext(LookupContext);
+    const installer = usePackageInstaller();
+    const registry = useSyncExternalStore(store.resources.subscribe, store.resources.read);
     const { list: listForms } = useContext(FormContext);
     const [expanded, setExpanded] = useState(false);
     const [editing, setEditing] = useState<string>();
+    const [inspecting, setInspecting] = useState<ModelDefinition>();
     const [draft, setDraft] = useState(json(starter));
     const [message, setMessage] = useState('');
     const [refreshing, setRefreshing] = useState<string>();
     const editor = useRef<HTMLTextAreaElement>(null);
     const [, refresh] = useReducer(value => value + 1, 0);
-    const entries = store.list(GLOBAL_SCOPE);
-    const publishers = new Map<string | undefined, typeof entries>();
-    for (const entry of entries)
-    {
-        const group = publishers.get(entry.publisher);
-        if (group)
-            group.push(entry);
-        else
-            publishers.set(entry.publisher, [entry]);
-    }
+    const appEntries = store.list(GLOBAL_SCOPE);
+    const publishers = Object.entries(registry).filter(([, snapshot]) => snapshot.published.models.length);
     const formNames = new Map(listForms().map(form => [form.formId, form.label]));
 
     const newModel = () =>
     {
         setEditing(undefined);
+        setInspecting(undefined);
         setDraft(json(starter));
         setMessage('');
     };
@@ -58,14 +51,15 @@ export function ModelManager()
             if (editing && editing !== model.modelId)
                 throw new Error('Model IDs cannot be renamed. Use New model to register a separate ID.');
             const global = store.get();
-            if (Object.hasOwn(global, model.modelId)
-                && !window.confirm(`Replace "${model.modelId}" for all consuming forms on their next load?`))
+            const shadowed = Object.values(registry).some(snapshot => snapshot.published.models.some(entry => entry.modelId === model.modelId));
+            if (appEntries.some(entry => entry.definition.modelId === model.modelId)
+                && !window.confirm(`Replace the app model "${model.modelId}"?`))
                 return;
             const warning = firstDiagnostic(model, { ...global, [model.modelId]: model });
             await store.saveGlobal(model);
             refresh();
             setEditing(model.modelId);
-            setMessage(warning ? `Saved. ${warning}` : 'Model saved.');
+            setMessage(shadowed ? 'App model saved. A package currently takes precedence.' : warning ? `Saved. ${warning}` : 'Model saved.');
         }
         catch (error)
         {
@@ -101,10 +95,10 @@ export function ModelManager()
             const found = catalogue.find(result => result.status === 'fulfilled' && result.value.form.formId === publisher);
             if (found?.status !== 'fulfilled')
                 throw new Error('The publishing form package is unavailable.');
-            const staged = await preparePackageAssets(found.value, images, store.get(), getTables());
-            await store.install(publisher, staged.pkg.models, async () => undefined, staged.saveImages);
+            await installFormPackage(found.value, installer, true);
+            setInspecting(undefined);
             refresh();
-            setMessage('Published models refreshed.');
+            setMessage('Package refreshed. Existing instances were kept.');
         }
         catch (error)
         {
@@ -116,9 +110,10 @@ export function ModelManager()
         }
     };
 
-    const show = (definition: ModelDefinition) =>
+    const show = (definition: ModelDefinition, published = false) =>
     {
-        setEditing(definition.modelId);
+        setInspecting(published ? definition : undefined);
+        setEditing(published ? undefined : definition.modelId);
         setDraft(json(definition));
         setMessage('');
         editor.current?.focus();
@@ -126,31 +121,49 @@ export function ModelManager()
 
     return (
         <SettingsPane title="Model Manager" expanded={expanded} onToggle={() => setExpanded(!expanded)}>
-            {[...publishers].map(([publisher, entries]) => (
-                <section className="mb-3" key={publisher ?? '_app'}>
+            {publishers.map(([publisher, snapshot]) => (
+                <section className="mb-3" key={publisher}>
                     <div className="form-manager-row">
-                        <h4 className="fill h6 mb-0">{publisher ? formNames.get(publisher) ?? 'Uninstalled publisher' : 'App models'}</h4>
-                        {publisher &&
-                            <Button size="sm" variant="outline-secondary" disabled={refreshing !== undefined}
-                                onClick={() => void refreshPublisher(publisher)}>{refreshing === publisher ? 'Refreshing…' : 'Refresh'}</Button>
-                        }
+                        <h4 className="fill h6 mb-0">{formNames.get(publisher) ?? publisher}</h4>
+                        <Button size="sm" variant="outline-secondary" disabled={refreshing !== undefined}
+                            onClick={() => void refreshPublisher(publisher)}>{refreshing === publisher ? 'Refreshing…' : 'Refresh package'}</Button>
                     </div>
                     <ul className="list-unstyled mb-0">
-                        {entries.map(({ definition }) => (
+                        {snapshot.published.models.map(definition => (
                             <li key={definition.modelId} className="form-manager-row">
                                 <span className="fill">{definition.label || definition.modelId}</span>
-                                <Button size="sm" variant="outline-secondary" onClick={() => show(definition)}>Show</Button>
-                                <Button size="sm" variant="outline-danger" onClick={() => void remove(definition.modelId)}>Delete</Button>
+                                <Button size="sm" variant="outline-secondary" onClick={() => show(definition, true)}>Show</Button>
                             </li>
                         ))}
                     </ul>
                 </section>
             ))}
-            <h4 className="h6 mt-2">Import Model</h4>
-            <textarea ref={editor} aria-label="Model JSON" className="form-control font-monospace" rows={9} value={draft}
+            {!!appEntries.length &&
+            <section className="mb-3">
+                <h4 className="h6">App models</h4>
+                <ul className="list-unstyled mb-0">
+                    {appEntries.map(({ definition, detachedPublisher }) => (
+                        <li key={definition.modelId} className="form-manager-row">
+                            <span className="fill">
+                                {definition.label || definition.modelId}
+                                {detachedPublisher && <span className="text-muted"> · Recovered from {formNames.get(detachedPublisher) ?? detachedPublisher}</span>}
+                                {publishers.some(([, snapshot]) => snapshot.published.models.some(model => model.modelId === definition.modelId)) &&
+                                    <span className="text-muted"> · Shadowed by a package</span>}
+                            </span>
+                            <Button size="sm" variant="outline-secondary" onClick={() => show(definition)}>Show</Button>
+                            <Button size="sm" variant="outline-danger" onClick={() => void remove(definition.modelId)}>Delete</Button>
+                        </li>
+                    ))}
+                </ul>
+            </section>}
+            <h4 className="h6 mt-2">{inspecting ? `Published model: ${inspecting.modelId}` : 'Import Model'}</h4>
+            <textarea ref={editor} aria-label="Model JSON" className="form-control font-monospace" rows={9} value={draft} readOnly={!!inspecting}
                 onChange={event => setDraft(event.target.value)} />
             <div className="d-flex flex-wrap align-items-center gap-2 mt-2">
-                <Button size="sm" onClick={() => void save()}>Save</Button>
+                {inspecting
+                    ? <Button size="sm" onClick={() => setInspecting(undefined)}>Copy to app models</Button>
+                    : <Button size="sm" onClick={() => void save()}>Save</Button>
+                }
                 <input className="form-control" type="file" accept=".json,application/json" onChange={async event =>
                 {
                     const file = event.currentTarget.files?.[0];
@@ -160,6 +173,7 @@ export function ModelManager()
                     try
                     {
                         setDraft(await file.text());
+                        setInspecting(undefined);
                         setEditing(undefined);
                         setMessage('Review the JSON before saving.');
                     }
@@ -168,11 +182,11 @@ export function ModelManager()
                         setMessage(error instanceof Error ? error.message : 'Could not read model file.');
                     }
                 }} aria-label="Choose model JSON file" style={{ width: 'auto', maxWidth: '100%' }} />
-                {editing && <>
+                {(editing || inspecting) && <>
                     <Button size="sm" variant="outline-secondary" onClick={newModel}>New model</Button>
                     <Button size="sm" variant="outline-secondary" onClick={() =>
                     {
-                        const definition = store.get()[editing];
+                        const definition = inspecting ?? appEntries.find(entry => entry.definition.modelId === editing)?.definition;
                         if (definition)
                             download(definition);
                     }}>Download JSON</Button>

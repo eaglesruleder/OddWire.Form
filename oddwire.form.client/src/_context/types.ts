@@ -76,6 +76,7 @@ export type InstanceIndexEntry = {
 
 // Intent: '_global' is the reserved scope key holding shared tables; real formIds hold form-local overrides
 export const GLOBAL_SCOPE = '_global';
+export const COLLABORATIVE_SCOPE = '_collaborative';
 
 export type LookupTable = {
     tableName: string;

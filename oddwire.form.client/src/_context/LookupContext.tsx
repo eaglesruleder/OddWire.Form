@@ -3,7 +3,9 @@ import localforage from 'localforage';
 
 import type { ControlDef } from '../_components/controllist';
 import type { LookupDatabase, LookupTable } from './types';
-import { GLOBAL_SCOPE } from './types';
+import { COLLABORATIVE_SCOPE, GLOBAL_SCOPE } from './types';
+import { packageResourceStore } from './PackageResourceStore';
+import { resolveResourceTables, resourceLayers } from './resourceLayers';
 import { isSafeLookupKey, requireFormScope } from './lookupKeys';
 import { definedColumns, indexLookupRows, resolveLookupOverlay, validateLookupIdentity } from './lookupOverlay';
 import { MONSTER_KEY, MONSTER_TABLE } from '../mods/5etools/monsterTable';
@@ -81,37 +83,10 @@ class LookupStore implements LookupContextValue
     }
 
     get = (formId?: string): Record<string, LookupTable> =>
-    {
-        const merged = { ...this.scope(GLOBAL_SCOPE) };
-        if (!formId || formId === GLOBAL_SCOPE)
-            return merged;
-
-        for (const [name, local] of Object.entries(this.scope(formId)))
-        {
-            if (local.mergeMode === undefined || local.mergeMode === 'replace')
-            {
-                merged[name] = local;
-                continue;
-            }
-
-            const base = Object.hasOwn(merged, name) ? merged[name] : undefined;
-            try
-            {
-                if (local.mergeMode !== 'overlay')
-                    throw new Error('Invalid lookup merge mode');
-                merged[name] = resolveLookupOverlay(base, local);
-                if (!base)
-                    this.report(`Lookup overlay "${name}" in "${formId}" has no global base. Only local rows are available.`);
-            }
-            catch (error)
-            {
-                this.report(`Lookup overlay "${name}" in "${formId}" was skipped: ${errorMessage(error)}`);
-                if (base && !this.validBase(base, base.primaryKey ?? local.primaryKey))
-                    delete merged[name];
-            }
-        }
-        return merged;
-    };
+        resolveResourceTables(resourceLayers(
+            { tables: this.listTables(GLOBAL_SCOPE), models: [] }, packageResourceStore.read(), formId,
+            formId ? { tables: Object.values(this.scope(formId)), models: [] } : undefined,
+        ), { warn: message => this.report(message) });
 
     validateScope = (formId: string, tables: LookupTable[]): void =>
     {
@@ -148,18 +123,24 @@ class LookupStore implements LookupContextValue
     });
 
     listTables = (scope: string): LookupTable[] =>
-        Object.values(this.scope(scope));
+        (Object.hasOwn(packageResourceStore.read(), scope) ? packageResourceStore.read()[scope].local?.tables : undefined)
+            ?? Object.values(this.scope(scope));
 
     getTable = (scope: string, tableName: string): LookupTable | undefined =>
     {
+        const registry = packageResourceStore.read();
+        const local = Object.hasOwn(registry, scope) ? registry[scope].local : undefined;
         const tables = this.scope(scope);
-        return Object.hasOwn(tables, tableName) ? tables[tableName] : undefined;
+        return local ? local.tables.find(table => table.tableName === tableName)
+            : Object.hasOwn(tables, tableName) ? tables[tableName] : undefined;
     };
 
     saveTable = (scope: string, table: LookupTable): Promise<void> => this.write(() => this.save(scope, table));
 
     private async save(scope: string, table: LookupTable): Promise<void>
     {
+        if (scope === COLLABORATIVE_SCOPE)
+            throw new Error('Published contributions are package owned');
         const existing = this.getTable(scope, table.tableName);
         const next = { ...table, primaryKey: table.primaryKey ?? existing?.primaryKey, mergeMode: table.mergeMode ?? existing?.mergeMode };
         if (existing?.primaryKey && next.primaryKey !== existing.primaryKey)
@@ -170,6 +151,8 @@ class LookupStore implements LookupContextValue
 
     deleteTable = (scope: string, tableName: string): Promise<void> => this.write(async () =>
     {
+        if (scope === COLLABORATIVE_SCOPE)
+            throw new Error('Published contributions are package owned');
         const scopeTables = { ...this.scope(scope) };
         delete scopeTables[tableName];
         await this.persist({ ...this.db, [scope]: scopeTables });
@@ -192,7 +175,7 @@ class LookupStore implements LookupContextValue
             if (table.mergeMode === 'overlay')
             {
                 requireFormScope(scope);
-                resolveLookupOverlay(this.getTable(GLOBAL_SCOPE, table.tableName), table);
+                resolveLookupOverlay(this.get()[table.tableName], table);
             }
         }
         catch (error)
@@ -210,20 +193,6 @@ class LookupStore implements LookupContextValue
     private scope(scope: string): Record<string, LookupTable>
     {
         return Object.hasOwn(this.db, scope) ? this.db[scope] : {};
-    }
-
-    private validBase(base: LookupTable, key?: string): boolean
-    {
-        try
-        {
-            if (key)
-                indexLookupRows(base, key);
-            return true;
-        }
-        catch
-        {
-            return false;
-        }
     }
 
     private report(message: string): void

@@ -10,6 +10,7 @@ import { modelStore } from './ModelContext';
 import { requireFormScope } from './lookupKeys';
 import { formImageStore } from './FormImageContext';
 import { pdfTemplateStore } from './PdfTemplateContext';
+import { packageResourceStore } from './PackageResourceStore';
 import { installFormPackage } from './installFormPackage';
 import { upsert } from './storeUtils';
 import { loadFormPackage } from '../settings/FormManager/formPackages';
@@ -67,6 +68,7 @@ export type FormContextValue = {
     getForm: (formId: string) => Promise<FormDefinition | undefined>;
     list: () => FormIndexEntry[];
     saveForm: (form: FormDefinition) => Promise<string>;
+    restoreForm?: (formId: string, previous?: FormDefinition) => Promise<void>;
     deleteForm: (formId: string) => Promise<void>;
     };
 
@@ -75,15 +77,24 @@ class FormStore implements FormContextValue
     initialised = false;
     index: FormIndexEntry[] = [];
 
+    private opening?: Promise<void>;
+
     async initialise()
     {
         if (this.initialised)
             return;
+        this.opening ??= this.load().finally(() => { this.opening = undefined; });
+        await this.opening;
+    }
 
+    private async load()
+    {
+        await packageResourceStore.initialise();
         await lookupStore.initialise();
         await modelStore.initialise();
         await formImageStore.initialise();
         this.index = await storage.getItem<FormIndexEntry[]>(INDEX_KEY) ?? [];
+        await modelStore.migrateLegacy(new Set(this.index.map(entry => entry.formId)));
 
         if (this.index.length === 0)
         {
@@ -142,25 +153,56 @@ class FormStore implements FormContextValue
         return form.formId;
     };
 
-    deleteForm = async (formId: string): Promise<void> =>
+    restoreForm = async (formId: string, previous?: FormDefinition): Promise<void> =>
+    {
+        if (previous)
+        {
+            await this.saveForm(previous);
+            return;
+        }
+        await storage.removeItem(formId);
+        const next = this.index.filter(entry => entry.formId !== formId);
+        await storage.setItem(INDEX_KEY, next);
+        this.index = next;
+    };
+
+    deleteForm = (formId: string): Promise<void> => packageResourceStore.run(async () =>
     {
         requireFormScope(formId);
+        const prior = packageResourceStore.read();
+        const previous = await this.getForm(formId);
+        const next = { ...prior };
+        delete next[formId];
+        // Intent: remove legacy fallbacks before withdrawal so stale definitions cannot reappear.
         await lookupStore.deleteScope(formId);
         await modelStore.deleteLocal(formId);
-        await storage.removeItem(formId);
-        this.index = this.index.filter(entry => entry.formId !== formId);
-        await storage.setItem(INDEX_KEY, this.index);
-        await instanceStore.deleteFormInstances(formId);
-    };
+        await packageResourceStore.write(next);
+        try
+        {
+            await this.restoreForm(formId);
+            await instanceStore.deleteFormInstances(formId);
+        }
+        catch (error)
+        {
+            const settled = await Promise.allSettled([
+                packageResourceStore.write(prior),
+                this.restoreForm(formId, previous),
+            ]);
+            const rollback = settled.flatMap(result => result.status === 'rejected' ? [result.reason] : []);
+            throw new AggregateError([error, ...rollback], rollback.length
+                ? 'Form deletion failed and rollback was incomplete'
+                : 'Form deletion failed; package registration was restored', { cause: error });
+        }
+    });
 
     private installDefaultPackage = async (url: string): Promise<void> =>
     {
         await installFormPackage(await loadFormPackage(url),
-            {replaceScope: lookupStore.replaceScope
-            ,validateScope: lookupStore.validateScope
-            ,getTables: lookupStore.get
+            {lookup: lookupStore
             ,models: modelStore
             ,saveForm: this.saveForm
+            ,getForm: this.getForm
+            ,restoreForm: this.restoreForm
             ,saveInstance: instanceStore.save
             ,getInstance: instanceStore.getInstance
             ,saveTemplate: pdfTemplateStore.saveTemplate
