@@ -11,7 +11,7 @@ import { requireFormScope } from './lookupKeys';
 import { formImageStore } from './FormImageContext';
 import { pdfTemplateStore } from './PdfTemplateContext';
 import { packageResourceStore } from './PackageResourceStore';
-import { installFormPackage } from './installFormPackage';
+import { fillSavedLookups, installFormPackage } from './installFormPackage';
 import { completePackageSources } from './packageSources';
 import { upsert } from './storeUtils';
 import { loadFormPackage } from '../settings/FormManager/formPackages';
@@ -113,8 +113,19 @@ class FormStore implements FormContextValue
         await this.installDefaults(this.index.length === 0 ? Object.keys(defaultPackages) : pending);
 
         this.initialised = true;
-        void completePackageSources(packageResourceStore);
+        void completePackageSources(packageResourceStore, this.fillSheets);
     }
+
+    private fillSheets = async (formId: string): Promise<void> =>
+    {
+        const form = await this.getForm(formId);
+        for (const entry of form ? instanceStore.list(formId) : [])
+        {
+            const instance = await instanceStore.getInstance(entry.instanceId);
+            if (form && instance)
+                await instanceStore.save(fillSavedLookups(instance, form.controls, lookupStore.get(formId), modelStore.get(formId)));
+        }
+    };
 
     getForm = async (formId: string): Promise<FormDefinition | undefined> =>
         await storage.getItem<FormDefinition>(formId) ?? undefined;

@@ -105,6 +105,7 @@ function tagText(tag: string, parts: string[]): string
         case 'filter':
         case 'book':
         case 'adventure':
+        case 'area':
         case 'classFeature': return first;
         default:            return third || first.replace(/ \[[^\]]*\]$/, '');   // name|source|display
     }

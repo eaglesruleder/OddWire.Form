@@ -2,8 +2,10 @@ import type { LookupTable } from '../../_context/types';
 import { resolve5etools } from '../../mods/5etools/packageSource';
 
 export type PackageModResult =
-    {tables: LookupTable[]
-    ,missing: { table: string; key: string }[]   // rows that hold only their key and overrides, because their data could not be fetched
+    {tables: LookupTable[]    // published to every form
+    ,local: LookupTable[]     // for the requesting form only
+    // What could not be fetched: a row holding only its key and overrides, or without a key a whole table left empty
+    ,missing: { table: string; key?: string }[]
     };
 
 // Intent: online = false returns every row without touching the network
@@ -28,5 +30,5 @@ export async function resolvePackageMods(requests: PackageModRequests, online: b
             throw new Error(`Invalid ${name}.json: ${error instanceof Error ? error.message : String(error)}`, { cause: error });
         }
     }));
-    return { tables: results.flatMap(result => result.tables), missing: results.flatMap(result => result.missing) };
+    return { tables: results.flatMap(result => result.tables), local: results.flatMap(result => result.local), missing: results.flatMap(result => result.missing) };
 }

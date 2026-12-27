@@ -1,6 +1,7 @@
 import type { ControlDef } from '../../_components/controllist';
 import type { LookupTable } from '../../_context/types';
 import type { PackageModResult } from '../../settings/FormManager/packageMods';
+import { emptyEncounters, fetchAdventure, mapEncounters } from './encounterTables';
 import { mapMonster, MONSTER_KEY, MONSTER_SCHEMA, MONSTER_TABLE } from './monsterMapper';
 import { monsterSets } from './monsterSets';
 import { mapSpell, SPELL_KEY, SPELL_SCHEMA, SPELL_TABLE, spellKey } from './spellMapper';
@@ -39,13 +40,13 @@ const SPELLS: Kind<Parameters<typeof mapSpell>[0]> =
     ,rekey: () => ({})
     };
 
-// Intent: a package's 5etools.json -> published Monster / Spell tables. Without the network (or when a book fails to download)
-// each affected row still carries its name and overrides, and is reported as missing so the app can finish it later.
+// Intent: a package's 5etools.json -> published Monster / Spell tables and form-local encounter tables. Without the network (or when
+// a book fails to download) an encounter table comes back empty and each affected monster or spell row still carries its name and overrides, and is reported as missing so the app can finish it later.
 export async function resolve5etools(request: unknown, online: boolean): Promise<PackageModResult>
 {
     if (!isRecord(request))
         throw new Error('expected an object');
-    const { version, monsters, spells, ...unknown } = request;
+    const { version, monsters, spells, encounters = [], ...unknown } = request;
     if (Object.keys(unknown).length > 0)
         throw new Error(`unknown entry "${Object.keys(unknown)[0]}"`);
     if (typeof version !== 'string' || !/^\w[\w.-]*$/.test(version))
@@ -55,7 +56,45 @@ export async function resolve5etools(request: unknown, online: boolean): Promise
         [...(monsters === undefined ? [] : [resolveKind(MONSTERS, entriesOf('monsters', monsters), version, online)])
         ,...(spells === undefined ? [] : [resolveKind(SPELLS, entriesOf('spells', spells), version, online)])
         ]);
-    return { tables: resolved.map(result => result.table), missing: resolved.flatMap(result => result.missing) };
+    const local = await resolveEncounters(encounters, version, online);
+    return { tables: resolved.map(result => result.table), local: local.tables, missing: [...resolved.flatMap(result => result.missing), ...local.missing] };
+}
+
+async function resolveEncounters(value: unknown, version: string, online: boolean): Promise<{ tables: LookupTable[]; missing: PackageModResult['missing'] }>
+{
+    if (!Array.isArray(value))
+        throw new Error('"encounters" must be a list');
+
+    const taken = new Set([MONSTER_TABLE, SPELL_TABLE]);
+    const requests = value.map((item: unknown, index) =>
+    {
+        const { base, table, ...unknown } = isRecord(item) ? item : {};
+        const parsed = parseBase(base);
+        if (!parsed || typeof table !== 'string' || !/^[A-Za-z]\w*$/.test(table) || taken.has(table) || Object.keys(unknown).length > 0)
+            throw new Error(`encounters[${index + 1}] must be { "base": "Chapter/Section|SOURCE", "table": "<unused table name>" }`);
+        taken.add(table);
+        return { ...parsed, table };
+    });
+
+    const books = new Map([...new Set(requests.map(request => request.source))].map(source =>
+        [source, online ? fetchAdventure(source, version).catch((error: unknown) =>
+        {
+            if (error instanceof Error && error.cause === 404)
+                throw new Error(`unknown adventure "${source}"`, { cause: error });
+            console.warn(`Could not fetch the adventure "${source}"`, error);
+            return undefined;
+        }) : undefined]));
+
+    const missing: PackageModResult['missing'] = [];
+    const tables = await Promise.all(requests.map(async ({ name, source, table }) =>
+    {
+        const book = await books.get(source);
+        if (book)
+            return mapEncounters(book, name, table);
+        missing.push({ table });
+        return emptyEncounters(table);
+    }));
+    return { tables, missing };
 }
 
 async function resolveKind<T extends { name: string }>(kind: Kind<T>, entries: Entry[], version: string, online: boolean)
@@ -99,11 +138,17 @@ function entriesOf(list: string, value: unknown): Entry[]
     return value.map((item: unknown, index) =>
     {
         const { base, overrides = {}, ...unknown } = isRecord(item) ? item : { base: item };
-        const [, name, source] = typeof base === 'string' ? base.match(/^([^|]+)\|([^|]+)$/) ?? [] : [];
-        if (!name || !source || !isRecord(overrides) || Object.keys(unknown).length > 0)
+        const parsed = parseBase(base);
+        if (!parsed || !isRecord(overrides) || Object.keys(unknown).length > 0)
             throw new Error(`${list}[${index + 1}] must be "Name|SOURCE" or { "base": "Name|SOURCE", "overrides": { ... } }`);
-        return { name: name.trim(), source: source.trim(), overrides };
+        return { ...parsed, overrides };
     });
+}
+
+function parseBase(base: unknown): { name: string; source: string } | undefined
+{
+    const [, name, source] = typeof base === 'string' ? base.match(/^([^|]+)\|([^|]+)$/) ?? [] : [];
+    return name && source ? { name: name.trim(), source: source.trim() } : undefined;
 }
 
 const sameName = (a: string, b: string): boolean => a.toLowerCase() === b.toLowerCase();

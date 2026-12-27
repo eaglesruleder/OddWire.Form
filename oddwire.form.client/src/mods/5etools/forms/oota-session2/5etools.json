@@ -1,0 +1,17 @@
+{
+  "version": "v2.42.1",
+  "monsters": [
+    "Violet Fungus|MM",
+    "Carrion Crawler|MM"
+  ],
+  "encounters": [
+    {
+      "base": "Chapter 2: Into Darkness/Terrain Encounters|OotA",
+      "table": "terrain"
+    },
+    {
+      "base": "Chapter 2: Into Darkness/Creature Encounters|OotA",
+      "table": "creature"
+    }
+  ]
+}

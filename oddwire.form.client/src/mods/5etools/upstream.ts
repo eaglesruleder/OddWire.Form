@@ -9,7 +9,7 @@ export async function fetchUpstream<T>(path: string, version: string = LATEST): 
     const response = await fetch(`${REPOSITORY}/${version}/data/${path}`, { signal: AbortSignal.timeout(STALLED_AFTER) });
 
     if (!response.ok)
-        throw new Error(`Could not download ${path} (${response.status})`);
+        throw new Error(`Could not download ${path} (${response.status})`, { cause: response.status });
 
     return await response.json() as T;
 }

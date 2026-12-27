@@ -1,6 +1,6 @@
 # OotA - Chapter 2: Into Darkness
 
-The lookup tables live in this directory's `db/` folder. After changing them or the form, rebundle from the client directory:
+`5etools.json` lists the monsters and encounter tables fetched from 5etools at install; `db/` holds only the hand-written `terrain-or-creature` table. After changing them or the form, rebundle from the client directory:
 
 ```sh
 node tools/bundle-form.mjs src/mods/5etools/forms/oota-session2

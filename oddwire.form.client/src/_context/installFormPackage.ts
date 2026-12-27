@@ -37,7 +37,7 @@ export async function installFormPackage(source: BundledFormPackage, installer: 
     const formId = source.form.formId ?? crypto.randomUUID();
     await installer.models.resources.initialise();
     // Intent: fetch before joining the install queue, so a slow download never holds up other installs
-    const { pkg, incomplete } = await addFetchedTables(source, installer.models.resources.read()[formId]?.published.tables ?? [], !installer.deferFetches);
+    const { pkg, incomplete } = await addFetchedTables(source, installer.models.resources.read()[formId], !installer.deferFetches);
     return installer.models.resources.run(async () =>
     {
         requireFormScope(formId);
@@ -167,6 +167,10 @@ function errorMessage(error: unknown): string
 {
     return error instanceof Error ? error.message : String(error);
 }
+
+// Intent: the same fill for a saved sheet whose tables arrived after it did — only adds what the sheet does not hold
+export const fillSavedLookups = (instance: FormInstance, controls: ControlDef[], tables: Record<string, LookupTable>, models: ModelMap): FormInstance =>
+    resolveSeedLookups(instance, controls, tables, models, []);
 
 // Intent: fill in definition order, then keep authored selections when an earlier fill resets a dependent control.
 function resolveSeedLookups(instance: FormInstance, controls: ControlDef[], tables: Record<string, LookupTable>, models: ModelMap, path: ModelPath): FormInstance
