@@ -1,7 +1,7 @@
 {
   "formId": "b61ec5ff-a7fb-4d4a-97e2-5a199662bf13",
   "label": "OotA - Chapter 2: Into Darkness",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "displayParam": [
     "sessionDate",
     "playersPresent"
@@ -17,26 +17,30 @@
           "param": "sessionDate",
           "label": "Session Date",
           "stacked": true,
-          "cellClassName": "sm-col-12 lg-col-6"
+          "cellClassName": "sm-col-12 lg-col-6",
+          "value": "16/01/2027"
         },
         {
           "type": "text",
           "param": "playersPresent",
           "label": "Players Present",
           "stacked": true,
-          "cellClassName": "sm-col-12 lg-col-6"
+          "cellClassName": "sm-col-12 lg-col-6",
+          "value": "Javert, Gregory, Victor, Leandros"
         },
         {
           "type": "textarea",
           "param": "overview",
           "label": "OotA - Chapter 2",
-          "rows": 8
+          "rows": 8,
+          "value": "Velkynvelve → Into Darkness. Free of the slave pen but miles below the surface: find food and water, stay ahead of Ilvara's hunting party, and work out where to go with only fellow escapees for guides.\n\nThe three-leg arc: Leg 1 crosses the fungi caverns, where rations start to matter, a carrion crawler stalks the party and Topsy & Turvy's secret comes out at camp. Leg 2 brings down a rockfall that drops everyone into the Oozing Temple. Leg 3 meets duergar traders, one of them laughing at all the wrong moments, before a lava swell threatens the lot."
         },
         {
           "type": "textarea",
           "param": "sessionGoal",
           "label": "Session Goal",
-          "rows": 3
+          "rows": 3,
+          "value": "Define what travel and survival in the Underdark looks like."
         },
         {
           "type": "textarea",
@@ -830,6 +834,21 @@
                           {
                             "param": "monster",
                             "value": "Carrion Crawler"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "controls": [
+                    {
+                      "param": "statblock",
+                      "value": {
+                        "controls": [
+                          {
+                            "param": "monster",
+                            "value": "Wererat"
                           }
                         ]
                       }
