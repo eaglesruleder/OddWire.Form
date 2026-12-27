@@ -1,0 +1,374 @@
+{
+  "schema": [
+    {
+      "type": "text",
+      "param": "id",
+      "label": "id"
+    },
+    {
+      "type": "text",
+      "param": "label",
+      "label": "label"
+    },
+    {
+      "type": "text",
+      "param": "terrainVariant",
+      "label": "terrainVariant"
+    },
+    {
+      "type": "text",
+      "param": "terrainReference",
+      "label": "terrainReference"
+    },
+    {
+      "type": "text",
+      "param": "terrainResult",
+      "label": "Terrain result"
+    }
+  ],
+  "rows": [
+    {
+      "id": "1",
+      "label": "1",
+      "terrainResult": "Boneyard",
+      "terrainVariant": {
+        "hidden": false,
+        "value": "",
+        "controls": [
+          {
+            "value": "no-encounter",
+            "label": "1–14 — No encounter"
+          },
+          {
+            "value": "3d4-skeletons",
+            "label": "15–18 — 3d4 skeletons"
+          },
+          {
+            "value": "1d3-minotaur-skeleton",
+            "label": "19–20 — 1d3 minotaur skeleton"
+          }
+        ],
+        "ariaLabel": "Boneyard encounter (d20)"
+      },
+      "terrainReference": {
+        "value": "The characters come upon an eerie cavern littered with countless bones of various creatures. Whether the site is a natural graveyard for some Underdark species or the former lair of a fearsome predator, the characters can potentially gather useful material for crafting among the bones.\n\nWhen the party enters a boneyard, roll a d20 and consult the table to determine what creatures, if any, are present. The undead rise up out of the bones and attack when the first characters are halfway across the cavern.",
+        "hidden": false
+      }
+    },
+    {
+      "id": "2",
+      "label": "2",
+      "terrainResult": "Cliff and ladder",
+      "terrainVariant": {
+        "hidden": true,
+        "value": "",
+        "controls": [],
+        "ariaLabel": "Terrain variant"
+      },
+      "terrainReference": {
+        "value": "A cliff 2d4 × 10 feet high blocks the party's passage, but a rolled-up rope ladder is visible at the top. If someone can climb the cliff—requiring a successful DC 15 Strength (Athletics) check—and toss down the ladder, the characters can proceed. Otherwise, they lose a day's travel finding another route. If the characters remove the ladder once they are at the top, they decrease the drow pursuit level by 1.",
+        "hidden": false
+      }
+    },
+    {
+      "id": "3",
+      "label": "3",
+      "terrainResult": "Crystal clusters",
+      "terrainVariant": {
+        "hidden": true,
+        "value": "",
+        "controls": [],
+        "ariaLabel": "Terrain variant"
+      },
+      "terrainReference": {
+        "value": "The adventurers pass through a faerzress-suffused area containing fist-sized chunks of quartz that shed Vision and Light in a 10-foot radius. A sharp blow to one of the crystals, including throwing it so it impacts a hard surface, causes it to burst in a 10-foot-radius flash of blinding light. Any creature within the radius must succeed on a DC 10 Constitution saving throw or be blinded for 1 minute. A creature blinded by this effect repeats the Constitution saving throw at the end of each of its turns. On a successful save, it is no longer blinded.\n\nThe characters can harvest up to twelve of the crystals in total, but taking the time to do so increases the drow pursuit level by 1.",
+        "hidden": false
+      }
+    },
+    {
+      "id": "4",
+      "label": "4",
+      "terrainResult": "Fungus cavern",
+      "terrainVariant": {
+        "hidden": true,
+        "value": "",
+        "controls": [],
+        "ariaLabel": "Terrain variant"
+      },
+      "terrainReference": {
+        "value": "The adventurers stumble upon a cavern filled with fungi and mushrooms of all sizes and types. See \"Fungi of the Underdark\" and choose some interesting examples.",
+        "hidden": false
+      }
+    },
+    {
+      "id": "5",
+      "label": "5",
+      "terrainResult": "Gas leak",
+      "terrainVariant": {
+        "hidden": true,
+        "value": "",
+        "controls": [],
+        "ariaLabel": "Terrain variant"
+      },
+      "terrainReference": {
+        "value": "The adventurers come upon a cavern with a dangerous natural gas leak. Any member of the party with a passive Wisdom (Perception) score of 14 or higher detects signs of the gas. The characters' travel pace for the day is slowed by half as they circumvent the area, but there are no ill effects. If the gas goes undetected, each character in the area must make a DC 12 Constitution saving throw, taking 5 (1d10) poison damage on a failed save, or half as much damage on a successful one. Any open flames brought into the area cause the gas to explode. Each creature in the explosion must make a DC 15 Dexterity saving throw, taking 10 (3d6) fire damage on a failed save, or half as much damage on a successful one.",
+        "hidden": false
+      }
+    },
+    {
+      "id": "6",
+      "label": "6",
+      "terrainResult": "Gorge",
+      "terrainVariant": {
+        "hidden": true,
+        "value": "",
+        "controls": [],
+        "ariaLabel": "Terrain variant"
+      },
+      "terrainReference": {
+        "value": "The characters must make a difficult climb down a gorge 2d4 × 100 feet deep and up the other side, or find a way around it. Their travel pace for the day is slowed by half unless they come up with a plan to cross the gorge quickly.",
+        "hidden": false
+      }
+    },
+    {
+      "id": "7",
+      "label": "7",
+      "terrainResult": "High ledge",
+      "terrainVariant": {
+        "hidden": true,
+        "value": "",
+        "controls": [],
+        "ariaLabel": "Terrain variant"
+      },
+      "terrainReference": {
+        "value": "The characters must walk along an 18-inch-wide ledge that skirts a ravine 2d6 × 10 feet deep. The party's travel pace for the day is slowed by half, and each character must succeed on a DC 10 Dexterity saving throw to avoid a fall. Precautions such as roping everyone together let each character make the save with advantage. Increase the pursuit level of the drow by 1.",
+        "hidden": false
+      }
+    },
+    {
+      "id": "8",
+      "label": "8",
+      "terrainResult": "Horrid sounds",
+      "terrainVariant": {
+        "hidden": true,
+        "value": "",
+        "controls": [],
+        "ariaLabel": "Terrain variant"
+      },
+      "terrainReference": {
+        "value": "For hours, the party's travel is plagued by terrible shrieks, moans, and incoherent gibbering echoing through nearby passages, without any apparent origin. Each character must make a successful DC 11 Wisdom saving throw. On a failed save, the character's madness level increases by 1.",
+        "hidden": false
+      }
+    },
+    {
+      "id": "9",
+      "label": "9",
+      "terrainResult": "Lava swell",
+      "terrainVariant": {
+        "hidden": true,
+        "value": "",
+        "controls": [],
+        "ariaLabel": "Terrain variant"
+      },
+      "terrainReference": {
+        "value": "As the party traverses a long and winding corridor, a tremor opens up a lava-filled fissure behind them. Each character must make a DC 10 Dexterity saving throw to avoid the lava swell, taking 21 (6d6) fire damage on a failed save. Decrease the drow pursuit level by 1.",
+        "hidden": false
+      }
+    },
+    {
+      "id": "10",
+      "label": "10",
+      "terrainResult": "Muck pit",
+      "terrainVariant": {
+        "hidden": true,
+        "value": "",
+        "controls": [],
+        "ariaLabel": "Terrain variant"
+      },
+      "terrainReference": {
+        "value": "The adventurers must wade through a broad, 3-foot-deep pit of slimy muck. The muck is difficult terrain and characters have disadvantage on Dexterity saving throws while within it, but their travel pace for the day is slowed by half if they go around it.",
+        "hidden": false
+      }
+    },
+    {
+      "id": "11",
+      "label": "11",
+      "terrainResult": "Rockfall",
+      "terrainVariant": {
+        "hidden": true,
+        "value": "",
+        "controls": [],
+        "ariaLabel": "Terrain variant"
+      },
+      "terrainReference": {
+        "value": "As the adventurers make their way through a long, twisting cavern, a tremor sets off a rockfall. Each party member must attempt three DC 12 Dexterity saving throws, taking 10 (3d6) bludgeoning damage on each failed save. Any incapacitated creature not moved out of the area is buried under rubble, taking an additional 1d6 bludgeoning damage at the end of each of its turns until the creature is dug out or dead. Decrease the drow pursuit level by 1.",
+        "hidden": false
+      }
+    },
+    {
+      "id": "12",
+      "label": "12",
+      "terrainResult": "Rope bridge",
+      "terrainVariant": {
+        "hidden": true,
+        "value": "",
+        "controls": [],
+        "ariaLabel": "Terrain variant"
+      },
+      "terrainReference": {
+        "value": "A ravine 2d4 × 10 feet wide and 2d4 × 10 feet deep cuts across the party's path, spanned by an old rope bridge. If the characters cut the bridge after they pass, the drow pursuit level decreases by 1.",
+        "hidden": false
+      }
+    },
+    {
+      "id": "13",
+      "label": "13",
+      "terrainResult": "Ruins",
+      "terrainVariant": {
+        "hidden": true,
+        "value": "",
+        "controls": [],
+        "ariaLabel": "Terrain variant"
+      },
+      "terrainReference": {
+        "value": "The adventurers come across a small ruin hidden in the Underdark. This might be the creation of a subterranean race or a surface ruin that collapsed and sank long ago. If the characters search the ruins, there is a 50 percent chance of them finding 1d4 trinkets (see chapter 5, \"Equipment,\" of the Player's Handbook). Roll on the Trinkets table or choose appropriate ones.",
+        "hidden": false
+      }
+    },
+    {
+      "id": "14",
+      "label": "14",
+      "terrainResult": "Shelter",
+      "terrainVariant": {
+        "hidden": true,
+        "value": "",
+        "controls": [],
+        "ariaLabel": "Terrain variant"
+      },
+      "terrainReference": {
+        "value": "The party stumbles upon a cave that is sheltered and easily defended. If the characters camp here, they can finish a long rest without any chance of an encounter while they are resting.",
+        "hidden": false
+      }
+    },
+    {
+      "id": "15",
+      "label": "15",
+      "terrainResult": "Sinkhole",
+      "terrainVariant": {
+        "hidden": true,
+        "value": "",
+        "controls": [],
+        "ariaLabel": "Terrain variant"
+      },
+      "terrainReference": {
+        "value": "One random party member steps on and collapses a sinkhole, and must succeed on a DC 12 Dexterity saving throw to avoid falling into a 20-foot-deep pit and taking 7 (2d6) bludgeoning damage. Climbing out of the pit requires a successful DC 15 Strength (Athletics) check.",
+        "hidden": false
+      }
+    },
+    {
+      "id": "16",
+      "label": "16",
+      "terrainResult": "Slime or mold",
+      "terrainVariant": {
+        "hidden": false,
+        "value": "",
+        "controls": [
+          {
+            "value": "patch-of-green-slime",
+            "label": "1–3 — Patch of green slime"
+          },
+          {
+            "value": "patch-of-yellow-mold",
+            "label": "4–5 — Patch of yellow mold"
+          },
+          {
+            "value": "patch-of-brown-mold",
+            "label": "6 — Patch of brown mold"
+          }
+        ],
+        "ariaLabel": "Slime or mold encounter (d6)"
+      },
+      "terrainReference": {
+        "value": "As the adventurers pass through a small cavern, they encounter a patch of slime or mold. Roll a d6 and consult the table to determine what type of slime or mold is present (see \"Dungeon Hazards\" in chapter 5 of the Dungeon Master's Guide for details on these threats).",
+        "hidden": false
+      }
+    },
+    {
+      "id": "17",
+      "label": "17",
+      "terrainResult": "Steam vent",
+      "terrainVariant": {
+        "hidden": true,
+        "value": "",
+        "controls": [],
+        "ariaLabel": "Terrain variant"
+      },
+      "terrainReference": {
+        "value": "A hot steam vent erupts beneath a random party member, who must succeed on a DC 12 Dexterity saving throw or take 7 (2d6) fire damage.",
+        "hidden": false
+      }
+    },
+    {
+      "id": "18",
+      "label": "18",
+      "terrainResult": "Underground stream",
+      "terrainVariant": {
+        "hidden": true,
+        "value": "",
+        "controls": [],
+        "ariaLabel": "Terrain variant"
+      },
+      "terrainReference": {
+        "value": "A waterway 2d4 × 5 feet wide cuts across the party's path. The stream is shallow and easily crossed, and the characters can drink and refresh their water supplies. Edible fish inhabit the stream, so that the DC of any foraging attempts for food in this area is reduced to 10. Crossing the stream reduces the drow pursuit level by 1.",
+        "hidden": false
+      }
+    },
+    {
+      "id": "19",
+      "label": "19",
+      "terrainResult": "Warning sign",
+      "terrainVariant": {
+        "hidden": false,
+        "value": "",
+        "controls": [
+          {
+            "value": "no-encounter",
+            "label": "1–14 — No encounter"
+          },
+          {
+            "value": "1-invisible-barlgura",
+            "label": "15–16 — 1 invisible barlgura"
+          },
+          {
+            "value": "3d4-dretches",
+            "label": "17–18 — 3d4 dretches"
+          },
+          {
+            "value": "1d2-shadow-demons",
+            "label": "19–20 — 1d2 shadow demons"
+          }
+        ],
+        "ariaLabel": "Warning sign encounter (d20)"
+      },
+      "terrainReference": {
+        "value": "The characters enter a cavern dotted with stalagmites and stalactites. Those with a passive Wisdom (Perception) score of 11 or higher spot the sigil to the right carved into one of the stalagmites.\n\nThe sigil is a drow warning sign that means \"Demons ahead!\" Any non-drow creature that touches the symbol must make a DC 10 Wisdom saving throw. On a failed save, the creature's madness level increases by 1.\n\nIf the characters take a long rest within one mile of the warning sign, roll a d20 and consult the table to determine what, if anything, they encounter at the end of their rest.",
+        "hidden": false
+      }
+    },
+    {
+      "id": "20",
+      "label": "20",
+      "terrainResult": "Webs",
+      "terrainVariant": {
+        "hidden": true,
+        "value": "",
+        "controls": [],
+        "ariaLabel": "Terrain variant"
+      },
+      "terrainReference": {
+        "value": "Sticky webs fills a passage (see \"Dungeon Hazards\" in chapter 5 of the Dungeon Master's Guide). The webs extend for hundreds of feet. Unless the characters come up with a plan for clearing the webs quickly, the party's travel pace for the day is halved as the characters are forced to cut their way through or find an alternate route.\n\nCheck for an encounter when the party enters the webs. On a roll of 1–2 on a d6, the characters encounter 1d4 giant spiders lurking among the webs.",
+        "hidden": false
+      }
+    }
+  ]
+}

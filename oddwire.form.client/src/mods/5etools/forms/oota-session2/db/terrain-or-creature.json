@@ -1,0 +1,121 @@
+{
+  "schema": [
+    {
+      "type": "text",
+      "param": "id",
+      "label": "id"
+    },
+    {
+      "type": "text",
+      "param": "label",
+      "label": "label"
+    },
+    {
+      "type": "text",
+      "param": "encounterResult",
+      "label": "Encounter result"
+    }
+  ],
+  "rows": [
+    {
+      "id": "1",
+      "label": "1",
+      "encounterResult": "No encounter"
+    },
+    {
+      "id": "2",
+      "label": "2",
+      "encounterResult": "No encounter"
+    },
+    {
+      "id": "3",
+      "label": "3",
+      "encounterResult": "No encounter"
+    },
+    {
+      "id": "4",
+      "label": "4",
+      "encounterResult": "No encounter"
+    },
+    {
+      "id": "5",
+      "label": "5",
+      "encounterResult": "No encounter"
+    },
+    {
+      "id": "6",
+      "label": "6",
+      "encounterResult": "No encounter"
+    },
+    {
+      "id": "7",
+      "label": "7",
+      "encounterResult": "No encounter"
+    },
+    {
+      "id": "8",
+      "label": "8",
+      "encounterResult": "No encounter"
+    },
+    {
+      "id": "9",
+      "label": "9",
+      "encounterResult": "No encounter"
+    },
+    {
+      "id": "10",
+      "label": "10",
+      "encounterResult": "No encounter"
+    },
+    {
+      "id": "11",
+      "label": "11",
+      "encounterResult": "No encounter"
+    },
+    {
+      "id": "12",
+      "label": "12",
+      "encounterResult": "No encounter"
+    },
+    {
+      "id": "13",
+      "label": "13",
+      "encounterResult": "No encounter"
+    },
+    {
+      "id": "14",
+      "label": "14",
+      "encounterResult": "Terrain"
+    },
+    {
+      "id": "15",
+      "label": "15",
+      "encounterResult": "Terrain"
+    },
+    {
+      "id": "16",
+      "label": "16",
+      "encounterResult": "Creature (also camp encounters)"
+    },
+    {
+      "id": "17",
+      "label": "17",
+      "encounterResult": "Creature (also camp encounters)"
+    },
+    {
+      "id": "18",
+      "label": "18",
+      "encounterResult": "Terrain and creature"
+    },
+    {
+      "id": "19",
+      "label": "19",
+      "encounterResult": "Terrain and creature"
+    },
+    {
+      "id": "20",
+      "label": "20",
+      "encounterResult": "Terrain and creature"
+    }
+  ]
+}

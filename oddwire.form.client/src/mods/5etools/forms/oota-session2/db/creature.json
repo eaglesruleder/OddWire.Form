@@ -1,0 +1,577 @@
+{
+  "schema": [
+    {
+      "type": "text",
+      "param": "id",
+      "label": "id"
+    },
+    {
+      "type": "text",
+      "param": "label",
+      "label": "label"
+    },
+    {
+      "type": "text",
+      "param": "creatureVariant",
+      "label": "creatureVariant"
+    },
+    {
+      "type": "text",
+      "param": "creatureReference",
+      "label": "creatureReference"
+    },
+    {
+      "type": "text",
+      "param": "creatureResult",
+      "label": "Creature result"
+    }
+  ],
+  "rows": [
+    {
+      "id": "1",
+      "label": "1",
+      "creatureResult": "Ambushers",
+      "creatureVariant": {
+        "hidden": false,
+        "value": "",
+        "controls": [
+          {
+            "value": "1-chuul-lurking-in-a-pool-of-water",
+            "label": "1–2 — 1 chuul lurking in a pool of water"
+          },
+          {
+            "value": "1d6-giant-spiders-clinging-to-the-walls-or-ceiling",
+            "label": "3 — 1d6 giant spiders clinging to the walls or ceiling"
+          },
+          {
+            "value": "1-grell-floating-near-the-high-ceiling",
+            "label": "4–5 — 1 grell floating near the high ceiling"
+          },
+          {
+            "value": "1d4-gricks-hiding-in-a-crevice-or-fissure",
+            "label": "6–9 — 1d4 gricks hiding in a crevice or fissure"
+          },
+          {
+            "value": "1d4-orogs-perching-on-ledges",
+            "label": "10–15 — 1d4 orogs perching on ledges"
+          },
+          {
+            "value": "1d6-piercers-masquerading-as-stalactites",
+            "label": "16–17 — 1d6 piercers masquerading as stalactites"
+          },
+          {
+            "value": "1-umber-hulk-bursting-out-of-a-nearby-wall",
+            "label": "18–20 — 1 umber hulk bursting out of a nearby wall"
+          }
+        ],
+        "ariaLabel": "Ambushers (d20)"
+      },
+      "creatureReference": {
+        "value": "Reroll this encounter if the characters are resting.\n\nOne or more creatures attempt to ambush the party as it makes its way through the Underdark. Roll a d20 and consult the table to determine what the characters encounter.\n\nIf the ambush occurs in the monster's lair, there is a chance that characters searching the area find something of interest or value. Roll a d20 and consult the table below to see what, if anything, they find.\n\nAmbusher Lair Discoveries (d20):\n1–10: None\n11–12: A humanoid skeleton or corpse clutching a salvageable, nonmagical weapon (your choice)\n13–14: A humanoid skeleton or corpse wearing a salvageable suit of nonmagical armor (your choice)\n15–17: 1d6 50 gp gems\n18–19: A humanoid skeleton or corpse carrying a random magic item (roll once on Magic Item Table B in chapter 7 of the Dungeon Master's Guide)\n20: A monster hoard containing 2d6 50 gp gems and one or more random magic items (roll 1d4 times on Magic Item Table C in chapter 7 of the Dungeon Master's Guide)",
+        "hidden": false
+      }
+    },
+    {
+      "id": "2",
+      "label": "2",
+      "creatureResult": "Ambushers",
+      "creatureVariant": {
+        "hidden": false,
+        "value": "",
+        "controls": [
+          {
+            "value": "1-chuul-lurking-in-a-pool-of-water",
+            "label": "1–2 — 1 chuul lurking in a pool of water"
+          },
+          {
+            "value": "1d6-giant-spiders-clinging-to-the-walls-or-ceiling",
+            "label": "3 — 1d6 giant spiders clinging to the walls or ceiling"
+          },
+          {
+            "value": "1-grell-floating-near-the-high-ceiling",
+            "label": "4–5 — 1 grell floating near the high ceiling"
+          },
+          {
+            "value": "1d4-gricks-hiding-in-a-crevice-or-fissure",
+            "label": "6–9 — 1d4 gricks hiding in a crevice or fissure"
+          },
+          {
+            "value": "1d4-orogs-perching-on-ledges",
+            "label": "10–15 — 1d4 orogs perching on ledges"
+          },
+          {
+            "value": "1d6-piercers-masquerading-as-stalactites",
+            "label": "16–17 — 1d6 piercers masquerading as stalactites"
+          },
+          {
+            "value": "1-umber-hulk-bursting-out-of-a-nearby-wall",
+            "label": "18–20 — 1 umber hulk bursting out of a nearby wall"
+          }
+        ],
+        "ariaLabel": "Ambushers (d20)"
+      },
+      "creatureReference": {
+        "value": "Reroll this encounter if the characters are resting.\n\nOne or more creatures attempt to ambush the party as it makes its way through the Underdark. Roll a d20 and consult the table to determine what the characters encounter.\n\nIf the ambush occurs in the monster's lair, there is a chance that characters searching the area find something of interest or value. Roll a d20 and consult the table below to see what, if anything, they find.\n\nAmbusher Lair Discoveries (d20):\n1–10: None\n11–12: A humanoid skeleton or corpse clutching a salvageable, nonmagical weapon (your choice)\n13–14: A humanoid skeleton or corpse wearing a salvageable suit of nonmagical armor (your choice)\n15–17: 1d6 50 gp gems\n18–19: A humanoid skeleton or corpse carrying a random magic item (roll once on Magic Item Table B in chapter 7 of the Dungeon Master's Guide)\n20: A monster hoard containing 2d6 50 gp gems and one or more random magic items (roll 1d4 times on Magic Item Table C in chapter 7 of the Dungeon Master's Guide)",
+        "hidden": false
+      }
+    },
+    {
+      "id": "3",
+      "label": "3",
+      "creatureResult": "Carrion crawler",
+      "creatureVariant": {
+        "hidden": true,
+        "value": "",
+        "controls": [],
+        "ariaLabel": "Creature variant"
+      },
+      "creatureReference": {
+        "value": "The characters encounter a carrion crawler scouring tunnels and caves for food.\n\nThere is a 25 percent chance that the crawler is domesticated and outfitted with a leather saddle and harness, though there's no sign of the rider. A character can approach and mount the carrion crawler without being attacked by succeeding on a DC 13 Wisdom (Animal Handling) check. While in the saddle and harness, a rider can remain mounted on the carrion crawler as it crawls across walls and ceilings.",
+        "hidden": false
+      }
+    },
+    {
+      "id": "4",
+      "label": "4",
+      "creatureResult": "Escaped slaves",
+      "creatureVariant": {
+        "hidden": false,
+        "value": "",
+        "controls": [
+          {
+            "value": "1d2-moon-elf-commoners",
+            "label": "1 — 1d2 moon elf commoners"
+          },
+          {
+            "value": "1d3-shield-dwarf-commoners",
+            "label": "2 — 1d3 shield dwarf commoners"
+          },
+          {
+            "value": "1d4-human-commoners",
+            "label": "3 — 1d4 human commoners"
+          },
+          {
+            "value": "1d6-goblins",
+            "label": "4 — 1d6 goblins"
+          }
+        ],
+        "ariaLabel": "Escaped slaves (d4)"
+      },
+      "creatureReference": {
+        "value": "These slaves have been wandering the Underdark since their escape from Gracklstugh or Menzoberranzan. They are scrounging for food and water. Roll a d4 and consult the table to determine what the characters encounter. Elf, dwarf, and human slaves are friendly; if given food and water they'll join the party. Goblin slaves are hostile and likely to attack.",
+        "hidden": false
+      }
+    },
+    {
+      "id": "5",
+      "label": "5",
+      "creatureResult": "Escaped slaves",
+      "creatureVariant": {
+        "hidden": false,
+        "value": "",
+        "controls": [
+          {
+            "value": "1d2-moon-elf-commoners",
+            "label": "1 — 1d2 moon elf commoners"
+          },
+          {
+            "value": "1d3-shield-dwarf-commoners",
+            "label": "2 — 1d3 shield dwarf commoners"
+          },
+          {
+            "value": "1d4-human-commoners",
+            "label": "3 — 1d4 human commoners"
+          },
+          {
+            "value": "1d6-goblins",
+            "label": "4 — 1d6 goblins"
+          }
+        ],
+        "ariaLabel": "Escaped slaves (d4)"
+      },
+      "creatureReference": {
+        "value": "These slaves have been wandering the Underdark since their escape from Gracklstugh or Menzoberranzan. They are scrounging for food and water. Roll a d4 and consult the table to determine what the characters encounter. Elf, dwarf, and human slaves are friendly; if given food and water they'll join the party. Goblin slaves are hostile and likely to attack.",
+        "hidden": false
+      }
+    },
+    {
+      "id": "6",
+      "label": "6",
+      "creatureResult": "Fungi",
+      "creatureVariant": {
+        "hidden": false,
+        "value": "",
+        "controls": [
+          {
+            "value": "1d4-gas-spores",
+            "label": "1–2 — 1d4 gas spores"
+          },
+          {
+            "value": "1d4-shriekers",
+            "label": "3–4 — 1d4 shriekers"
+          },
+          {
+            "value": "1d4-violet-fungi",
+            "label": "5–6 — 1d4 violet fungi"
+          }
+        ],
+        "ariaLabel": "Fungi (d6)"
+      },
+      "creatureReference": {
+        "value": "Roll a d6 and consult the table to determine what kinds of fungi the characters encounter.\n\nThere's a 25 percent chance that a gas spore carries a memory fragment from a dead beholder in its spores (see the gas spore's description in the \"Fungi\" entry of Monster Manual). This memory can be of anything you wish, or you can roll a d4 and consult the Beholder Memories table.\n\nBeholder Memories (d4):\n1: A tense negotiation with drow, ending with the beholder agreeing to allow the drow safe passage through \"the Vast Oblivium\" in exchange for help ridding its lair of a deep gnome infestation\n2: Chasing svirfneblin thieves through the tunnels of its domain to recover stolen gemstones\n3: A fierce battle against a wizened drow archmage, ending with the beholder suffering a grievous injury\n4: Spying on a drow ranger with two gleaming scimitars and a black, quadrupedal animal companion",
+        "hidden": false
+      }
+    },
+    {
+      "id": "7",
+      "label": "7",
+      "creatureResult": "Fungi",
+      "creatureVariant": {
+        "hidden": false,
+        "value": "",
+        "controls": [
+          {
+            "value": "1d4-gas-spores",
+            "label": "1–2 — 1d4 gas spores"
+          },
+          {
+            "value": "1d4-shriekers",
+            "label": "3–4 — 1d4 shriekers"
+          },
+          {
+            "value": "1d4-violet-fungi",
+            "label": "5–6 — 1d4 violet fungi"
+          }
+        ],
+        "ariaLabel": "Fungi (d6)"
+      },
+      "creatureReference": {
+        "value": "Roll a d6 and consult the table to determine what kinds of fungi the characters encounter.\n\nThere's a 25 percent chance that a gas spore carries a memory fragment from a dead beholder in its spores (see the gas spore's description in the \"Fungi\" entry of Monster Manual). This memory can be of anything you wish, or you can roll a d4 and consult the Beholder Memories table.\n\nBeholder Memories (d4):\n1: A tense negotiation with drow, ending with the beholder agreeing to allow the drow safe passage through \"the Vast Oblivium\" in exchange for help ridding its lair of a deep gnome infestation\n2: Chasing svirfneblin thieves through the tunnels of its domain to recover stolen gemstones\n3: A fierce battle against a wizened drow archmage, ending with the beholder suffering a grievous injury\n4: Spying on a drow ranger with two gleaming scimitars and a black, quadrupedal animal companion",
+        "hidden": false
+      }
+    },
+    {
+      "id": "8",
+      "label": "8",
+      "creatureResult": "Giant fire beetles",
+      "creatureVariant": {
+        "hidden": true,
+        "value": "",
+        "controls": [],
+        "ariaLabel": "Creature variant"
+      },
+      "creatureReference": {
+        "value": "The characters encounter 3d6 giant fire beetles scouring tunnels and caves for food. Characters in need of light sources can harvest the glowing glands of slain beetles.",
+        "hidden": false
+      }
+    },
+    {
+      "id": "9",
+      "label": "9",
+      "creatureResult": "Giant fire beetles",
+      "creatureVariant": {
+        "hidden": true,
+        "value": "",
+        "controls": [],
+        "ariaLabel": "Creature variant"
+      },
+      "creatureReference": {
+        "value": "The characters encounter 3d6 giant fire beetles scouring tunnels and caves for food. Characters in need of light sources can harvest the glowing glands of slain beetles.",
+        "hidden": false
+      }
+    },
+    {
+      "id": "10",
+      "label": "10",
+      "creatureResult": "Giant \"rocktopus\"",
+      "creatureVariant": {
+        "hidden": true,
+        "value": "",
+        "controls": [],
+        "ariaLabel": "Creature variant"
+      },
+      "creatureReference": {
+        "value": "This creature is a giant octopus that has evolved to live and thrive on land. It can alter its coloration to appear as a rock formation, and it tends to lurk in crevices and fissures, attacking smaller creatures that wander near. It has a walking speed of 20 feet and a climbing speed of 10 feet, loses its Hold Breath feature, and replaces its Underwater Camouflage feature with the following feature:\n\nCamouflage: The octopus has advantage on Dexterity (Stealth) checks.",
+        "hidden": false
+      }
+    },
+    {
+      "id": "11",
+      "label": "11",
+      "creatureResult": "Giant \"rocktopus\"",
+      "creatureVariant": {
+        "hidden": true,
+        "value": "",
+        "controls": [],
+        "ariaLabel": "Creature variant"
+      },
+      "creatureReference": {
+        "value": "This creature is a giant octopus that has evolved to live and thrive on land. It can alter its coloration to appear as a rock formation, and it tends to lurk in crevices and fissures, attacking smaller creatures that wander near. It has a walking speed of 20 feet and a climbing speed of 10 feet, loses its Hold Breath feature, and replaces its Underwater Camouflage feature with the following feature:\n\nCamouflage: The octopus has advantage on Dexterity (Stealth) checks.",
+        "hidden": false
+      }
+    },
+    {
+      "id": "12",
+      "label": "12",
+      "creatureResult": "Mad creature",
+      "creatureVariant": {
+        "hidden": false,
+        "value": "",
+        "controls": [
+          {
+            "value": "1-deep-gnome",
+            "label": "1 — 1 deep gnome"
+          },
+          {
+            "value": "1-drow",
+            "label": "2 — 1 drow"
+          },
+          {
+            "value": "1-duergar",
+            "label": "3 — 1 duergar"
+          },
+          {
+            "value": "1-stone-giant",
+            "label": "4 — 1 stone giant"
+          }
+        ],
+        "ariaLabel": "Mad creature (d4)"
+      },
+      "creatureReference": {
+        "value": "The party encounters a creature driven insane by the influence of the demon lords. Roll a d4 and consult the table to determine what appears. Then roll on the Indefinite Madness table in chapter 8 of the Dungeon Master's Guide to determine the nature of the creature's madness. If cured of its madness, the creature behaves in accordance with its alignment.\n\nThere is a chance that the mad creature has something of interest or value in its possession. Roll a d20 and consult the table below to see what, if anything, it has. The creature doesn't part with the item willingly.\n\nMad Creature Possessions (d20):\n1–10: None\n11–13: A 10 gp gem\n14–15: A gold ring worth 25 gp\n16–17: An obsidian statuette of Lolth worth 100 gp\n18–19: A random magic item (roll once on Magic Item Table A in chapter 7 of the Dungeon Master's Guide)\n20: A random magic item (roll once on Magic Item Table B in chapter 7 of the Dungeon Master's Guide)",
+        "hidden": false
+      }
+    },
+    {
+      "id": "13",
+      "label": "13",
+      "creatureResult": "Ochre jelly",
+      "creatureVariant": {
+        "hidden": true,
+        "value": "",
+        "controls": [],
+        "ariaLabel": "Creature variant"
+      },
+      "creatureReference": {
+        "value": "As the characters move through a series of caves, they attract the attention of a ochre jelly. The ooze follows the characters, attacking when they stop to take their next rest. Characters in the back rank of the marching order who have a passive Wisdom (Perception) score of 14 or higher spot the ooze following them.",
+        "hidden": false
+      }
+    },
+    {
+      "id": "14",
+      "label": "14",
+      "creatureResult": "Raiders",
+      "creatureVariant": {
+        "hidden": false,
+        "value": "",
+        "controls": [
+          {
+            "value": "1d6-human-bandits-and-1-human-bandit-captain",
+            "label": "1–2 — 1d6 human bandits and 1 human bandit captain"
+          },
+          {
+            "value": "2d4-goblins-and-1-goblin-boss",
+            "label": "3–4 — 2d4 goblins and 1 goblin boss"
+          },
+          {
+            "value": "1d6-orcs-and-1-orc-eye-of-gruumsh",
+            "label": "5–6 — 1d6 orcs and 1 orc Eye of Gruumsh"
+          }
+        ],
+        "ariaLabel": "Raiders (d6)"
+      },
+      "creatureReference": {
+        "value": "This group of raiders from the surface ventured into the Underdark looking for riches and got lost. Roll a d6 and consult the table to determine what appears. The raiders are initially hostile toward the party, though clever characters might try bribing them for safe passage or information.\n\nThere is a chance that the leader of the group has something of interest or value. Roll a d20 and consult the table below to see what, if anything, the leader of the raiders has in its possession.\n\nRaider Leader Possessions (d20):\n1–5: None\n6–10: 2d6 10 gp gemstones in a pouch\n11–14: 2d6 50 gp gemstones in a pouch\n15–17: 1d4 torchstalks (see \"Fungi of the Underdark\")\n18–19: 1d4 waterorbs (see \"Fungi of the Underdark\")\n20: A random magic item (roll on Magic Item Table B in chapter 7 of the Dungeon Master's Guide)",
+        "hidden": false
+      }
+    },
+    {
+      "id": "15",
+      "label": "15",
+      "creatureResult": "Raiders",
+      "creatureVariant": {
+        "hidden": false,
+        "value": "",
+        "controls": [
+          {
+            "value": "1d6-human-bandits-and-1-human-bandit-captain",
+            "label": "1–2 — 1d6 human bandits and 1 human bandit captain"
+          },
+          {
+            "value": "2d4-goblins-and-1-goblin-boss",
+            "label": "3–4 — 2d4 goblins and 1 goblin boss"
+          },
+          {
+            "value": "1d6-orcs-and-1-orc-eye-of-gruumsh",
+            "label": "5–6 — 1d6 orcs and 1 orc Eye of Gruumsh"
+          }
+        ],
+        "ariaLabel": "Raiders (d6)"
+      },
+      "creatureReference": {
+        "value": "This group of raiders from the surface ventured into the Underdark looking for riches and got lost. Roll a d6 and consult the table to determine what appears. The raiders are initially hostile toward the party, though clever characters might try bribing them for safe passage or information.\n\nThere is a chance that the leader of the group has something of interest or value. Roll a d20 and consult the table below to see what, if anything, the leader of the raiders has in its possession.\n\nRaider Leader Possessions (d20):\n1–5: None\n6–10: 2d6 10 gp gemstones in a pouch\n11–14: 2d6 50 gp gemstones in a pouch\n15–17: 1d4 torchstalks (see \"Fungi of the Underdark\")\n18–19: 1d4 waterorbs (see \"Fungi of the Underdark\")\n20: A random magic item (roll on Magic Item Table B in chapter 7 of the Dungeon Master's Guide)",
+        "hidden": false
+      }
+    },
+    {
+      "id": "16",
+      "label": "16",
+      "creatureResult": "Scouts",
+      "creatureVariant": {
+        "hidden": false,
+        "value": "",
+        "controls": [
+          {
+            "value": "1-drow",
+            "label": "1–2 — 1 drow"
+          },
+          {
+            "value": "1d4-myconid-adults",
+            "label": "3–4 — 1d4 myconid adults"
+          },
+          {
+            "value": "1d6-shield-dwarf-scouts",
+            "label": "5–6 — 1d6 shield dwarf scouts"
+          }
+        ],
+        "ariaLabel": "Scouts (d6)"
+      },
+      "creatureReference": {
+        "value": "Each of these groups is in the Underdark on a secret mission. Roll a d6 and consult the table to determine what appears.\n\nThe drow scout is searching for escaped slaves. If he spots the party, he'll attempt to avoid notice and take away information regarding the group's location (see \"Drow Pursuit\").\n\nThe myconid scouts are indifferent toward the party and unwilling to discuss their mission or their travels with the adventurers.\n\nShield dwarf scouts are friendly if the party includes one or more surface dwellers. They are willing to give the party a day or two's worth of food and water rations.",
+        "hidden": false
+      }
+    },
+    {
+      "id": "17",
+      "label": "17",
+      "creatureResult": "Society of Brilliance",
+      "creatureVariant": {
+        "hidden": false,
+        "value": "",
+        "controls": [
+          {
+            "value": "y-the-derro-savant-see-appendix-c",
+            "label": "1–2 — Y the derro savant (see appendix C)"
+          },
+          {
+            "value": "blurg-the-orog",
+            "label": "3–4 — Blurg the orog"
+          },
+          {
+            "value": "grazilaxx-the-mind-flayer",
+            "label": "5–6 — Grazilaxx the mind flayer"
+          },
+          {
+            "value": "skriss-the-troglodyte",
+            "label": "7–8 — Skriss the troglodyte"
+          },
+          {
+            "value": "sloopidoop-the-kuo-toa-archpriest",
+            "label": "9–10 — Sloopidoop the kuo-toa archpriest"
+          }
+        ],
+        "ariaLabel": "Society of Brilliance (d10)"
+      },
+      "creatureReference": {
+        "value": "The characters stumble upon a member of the Society of Brilliance, a sect of highly intelligent monsters that have banded together to solve all of the Underdark's problems. The society is investigating areas suffused with faerzress to ascertain whether it has something to do with what the society fears is some kind of \"demonic incursion.\" Roll a d10 to determine which society member the characters encounter.\n\nEvery member of the Society of Brilliance has an alignment of neutral, an Intelligence of 18 (+4), and fluency in multiple languages including Dwarvish, Elvish, and Undercommon (although Grazilaxx prefers to communicate using telepathy). Its statistics are unchanged otherwise. Members are erudite and talkative, preferring diplomacy and debate over violence (though they defend themselves if attacked).\n\nEach society member can cast the teleport spell once per day, but the intended destination must be within 30 feet of another society member. This teleport effect can be disrupted (see \"Faerzress\" earlier in the chapter), which is how society members sometimes end up in far corners of the Underdark, separated from their fellows.\n\nMembers of the Society of Brilliance are aware that paths to the surface world exist but haven't explored any of them (their concerns are with the Underdark, after all). If the characters seem intent on reaching the surface, a society member might suggest they look for a guide in one of the Underdark's larger settlements, such as Blingdenstone or Gracklstugh. The society member can provide detailed verbal directions that characters can follow to reach whichever Underdark settlement they desire. However, the society member can't guarantee that the route is safe. If characters are searching for something else, the society member provides whatever assistance it can.",
+        "hidden": false
+      }
+    },
+    {
+      "id": "18",
+      "label": "18",
+      "creatureResult": "Spore servants",
+      "creatureVariant": {
+        "hidden": false,
+        "value": "",
+        "controls": [
+          {
+            "value": "1d4-drow-spore-servants-see-appendix-c",
+            "label": "1–3 — 1d4 drow spore servants (see appendix C)"
+          },
+          {
+            "value": "1d6-duergar-spore-servants-see-appendix-c",
+            "label": "4–6 — 1d6 duergar spore servants (see appendix C)"
+          },
+          {
+            "value": "1d4-hook-horror-spore-servants-see-appendix-c",
+            "label": "7–8 — 1d4 hook horror spore servants (see appendix C)"
+          },
+          {
+            "value": "1d8-quaggoth-spore-servants",
+            "label": "9–10 — 1d8 quaggoth spore servants"
+          }
+        ],
+        "ariaLabel": "Spore servants (d10)"
+      },
+      "creatureReference": {
+        "value": "One or more creatures killed and reanimated by Zuggtmoy's spores observe the characters as they pass by. The spore servants don't communicate and don't attack except in self-defense. Roll a d10 and consult the table to determine what the characters encounter.",
+        "hidden": false
+      }
+    },
+    {
+      "id": "19",
+      "label": "19",
+      "creatureResult": "Traders",
+      "creatureVariant": {
+        "hidden": false,
+        "value": "",
+        "controls": [
+          {
+            "value": "2d4-deep-gnomes",
+            "label": "1 — 2d4 deep gnomes"
+          },
+          {
+            "value": "2d4-drow",
+            "label": "2 — 2d4 drow"
+          },
+          {
+            "value": "2d4-duergar",
+            "label": "3 — 2d4 duergar"
+          },
+          {
+            "value": "2d4-kuo-toa",
+            "label": "4 — 2d4 kuo-toa"
+          }
+        ],
+        "ariaLabel": "Traders (d4)"
+      },
+      "creatureReference": {
+        "value": "These traders ply the tunnels of the Underdark, traveling from settlement to settlement. Roll a d4 and consult the table to determine what appears.\n\nDeep gnome and drow traders have a 50 percent chance of having half their number in giant lizards as mounts and pack animals. Duergar traders have a 50 percent chance of having half their number in male steeders (see appendix C) as pack animals. If there are male steeders present, there is a 50 percent chance that the traders are escorted by a duergar kavalrachni astride a female steeder (see appendix C for both).\n\nThe traders carry goods worth 5d4 × 10 gp plus ten days of provisions per member of their party; they are willing to sell up to 20 percent of either. If drow traders see the adventurers and have the opportunity to report it, increase the drow pursuit level by 1.",
+        "hidden": false
+      }
+    },
+    {
+      "id": "20",
+      "label": "20",
+      "creatureResult": "Traders",
+      "creatureVariant": {
+        "hidden": false,
+        "value": "",
+        "controls": [
+          {
+            "value": "2d4-deep-gnomes",
+            "label": "1 — 2d4 deep gnomes"
+          },
+          {
+            "value": "2d4-drow",
+            "label": "2 — 2d4 drow"
+          },
+          {
+            "value": "2d4-duergar",
+            "label": "3 — 2d4 duergar"
+          },
+          {
+            "value": "2d4-kuo-toa",
+            "label": "4 — 2d4 kuo-toa"
+          }
+        ],
+        "ariaLabel": "Traders (d4)"
+      },
+      "creatureReference": {
+        "value": "These traders ply the tunnels of the Underdark, traveling from settlement to settlement. Roll a d4 and consult the table to determine what appears.\n\nDeep gnome and drow traders have a 50 percent chance of having half their number in giant lizards as mounts and pack animals. Duergar traders have a 50 percent chance of having half their number in male steeders (see appendix C) as pack animals. If there are male steeders present, there is a 50 percent chance that the traders are escorted by a duergar kavalrachni astride a female steeder (see appendix C for both).\n\nThe traders carry goods worth 5d4 × 10 gp plus ten days of provisions per member of their party; they are willing to sell up to 20 percent of either. If drow traders see the adventurers and have the opportunity to report it, increase the drow pursuit level by 1.",
+        "hidden": false
+      }
+    }
+  ]
+}
