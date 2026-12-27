@@ -1,7 +1,7 @@
 {
   "formId": "b61ec5ff-a7fb-4d4a-97e2-5a199662bf13",
   "label": "OotA - Chapter 2: Into Darkness",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "displayParam": [
     "sessionDate",
     "playersPresent"
@@ -56,6 +56,12 @@
           "param": "tabEncounter1",
           "label": "Encounter 1",
           "controls": [
+            {
+              "type": "textarea",
+              "param": "d1Progress",
+              "label": "Summary",
+              "rows": 2
+            },
             {
               "type": "label",
               "param": "encounterChecks1Heading",
@@ -141,7 +147,8 @@
                   "label": "",
                   "hidden": true
                 }
-              ]
+              ],
+              "cellClassName": "border-bottom pb-2 mb-4"
             },
             {
               "type": "label",
@@ -190,6 +197,12 @@
                   "param": "creatureReference",
                   "label": "",
                   "hidden": true
+                },
+                {
+                  "type": "textarea",
+                  "param": "dmNotes",
+                  "label": "DM Notes",
+                  "rows": 3
                 },
                 {
                   "type": "model",
@@ -247,26 +260,9 @@
                       ]
                     }
                   ]
-                },
-                {
-                  "type": "textarea",
-                  "param": "dmNotes",
-                  "label": "DM Notes",
-                  "rows": 3
                 }
-              ]
-            },
-            {
-              "type": "textarea",
-              "param": "d1Progress",
-              "label": "Summary",
-              "rows": 2
-            },
-            {
-              "type": "textarea",
-              "param": "d1Notes",
-              "label": "DM Notes",
-              "rows": 4
+              ],
+              "cellClassName": "border-bottom pb-2 mb-4"
             }
           ]
         },
@@ -275,6 +271,12 @@
           "param": "tabEncounter2",
           "label": "Encounter 2",
           "controls": [
+            {
+              "type": "textarea",
+              "param": "encounter2Summary",
+              "label": "Summary",
+              "rows": 2
+            },
             {
               "type": "label",
               "param": "encounterChecks2Heading",
@@ -360,7 +362,8 @@
                   "label": "",
                   "hidden": true
                 }
-              ]
+              ],
+              "cellClassName": "border-bottom pb-2 mb-4"
             },
             {
               "type": "label",
@@ -409,6 +412,12 @@
                   "param": "creatureReference",
                   "label": "",
                   "hidden": true
+                },
+                {
+                  "type": "textarea",
+                  "param": "dmNotes",
+                  "label": "DM Notes",
+                  "rows": 3
                 },
                 {
                   "type": "model",
@@ -466,26 +475,9 @@
                       ]
                     }
                   ]
-                },
-                {
-                  "type": "textarea",
-                  "param": "dmNotes",
-                  "label": "DM Notes",
-                  "rows": 3
                 }
-              ]
-            },
-            {
-              "type": "textarea",
-              "param": "encounter2Summary",
-              "label": "Summary",
-              "rows": 2
-            },
-            {
-              "type": "textarea",
-              "param": "encounter2Notes",
-              "label": "DM Notes",
-              "rows": 4
+              ],
+              "cellClassName": "border-bottom pb-2 mb-4"
             }
           ]
         },
@@ -494,6 +486,12 @@
           "param": "tabEncounter3",
           "label": "Encounter 3",
           "controls": [
+            {
+              "type": "textarea",
+              "param": "encounter3Summary",
+              "label": "Summary",
+              "rows": 2
+            },
             {
               "type": "label",
               "param": "encounterChecks3Heading",
@@ -579,7 +577,8 @@
                   "label": "",
                   "hidden": true
                 }
-              ]
+              ],
+              "cellClassName": "border-bottom pb-2 mb-4"
             },
             {
               "type": "label",
@@ -628,6 +627,12 @@
                   "param": "creatureReference",
                   "label": "",
                   "hidden": true
+                },
+                {
+                  "type": "textarea",
+                  "param": "dmNotes",
+                  "label": "DM Notes",
+                  "rows": 3
                 },
                 {
                   "type": "model",
@@ -685,26 +690,9 @@
                       ]
                     }
                   ]
-                },
-                {
-                  "type": "textarea",
-                  "param": "dmNotes",
-                  "label": "DM Notes",
-                  "rows": 3
                 }
-              ]
-            },
-            {
-              "type": "textarea",
-              "param": "encounter3Summary",
-              "label": "Summary",
-              "rows": 2
-            },
-            {
-              "type": "textarea",
-              "param": "encounter3Notes",
-              "label": "DM Notes",
-              "rows": 4
+              ],
+              "cellClassName": "border-bottom pb-2 mb-4"
             }
           ]
         }
@@ -720,6 +708,152 @@
           "param": "statblockNote",
           "label": "Session Roster",
           "rows": 2
+        },
+        {
+          "type": "tab",
+          "param": "tabStatblockCreatures",
+          "label": "Creatures",
+          "controls": [
+            {
+              "type": "looper",
+              "param": "creatureStatblocks",
+              "addRows": true,
+              "controls": [
+                {
+                  "type": "model",
+                  "param": "statblock",
+                  "src": "dnd5e.statblock",
+                  "controls": [
+                    {
+                      "type": "dropdown",
+                      "param": "monster",
+                      "stacked": true,
+                      "label": "Statblock",
+                      "dbOptions": {
+                        "table": "Monster",
+                        "valueParam": "monster",
+                        "labelParam": "name",
+                        "fill": "live"
+                      }
+                    },
+                    {
+                      "type": "image",
+                      "param": "image",
+                      "label": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              ],
+              "value": [
+                {
+                  "controls": [
+                    {
+                      "param": "statblock",
+                      "value": {
+                        "controls": [
+                          {
+                            "param": "monster",
+                            "value": "Violet Fungus"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "controls": [
+                    {
+                      "param": "statblock",
+                      "value": {
+                        "controls": [
+                          {
+                            "param": "monster",
+                            "value": "Gas Spore"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "controls": [
+                    {
+                      "param": "statblock",
+                      "value": {
+                        "controls": [
+                          {
+                            "param": "monster",
+                            "value": "Carrion Crawler"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "controls": [
+                    {
+                      "param": "statblock",
+                      "value": {
+                        "controls": [
+                          {
+                            "param": "monster",
+                            "value": "Duergar"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "controls": [
+                    {
+                      "param": "statblock",
+                      "value": {
+                        "controls": [
+                          {
+                            "param": "monster",
+                            "value": "Duergar Kavalrachni"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "controls": [
+                    {
+                      "param": "statblock",
+                      "value": {
+                        "controls": [
+                          {
+                            "param": "monster",
+                            "value": "Male Steeder"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "controls": [
+                    {
+                      "param": "statblock",
+                      "value": {
+                        "controls": [
+                          {
+                            "param": "monster",
+                            "value": "Female Steeder"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "type": "tab",

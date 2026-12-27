@@ -67,6 +67,26 @@
                   }
                 ]
               }
+            },
+            {
+              "param": "extraStatblocks",
+              "value": [
+                {
+                  "controls": [
+                    {
+                      "param": "statblock",
+                      "value": {
+                        "controls": [
+                          {
+                            "param": "monster",
+                            "value": "Gas Spore"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
