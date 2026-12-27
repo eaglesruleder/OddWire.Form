@@ -1,7 +1,7 @@
 {
   "formId": "5e550001-0001-4001-8001-000000000001",
-  "label": "OotA - Session 1: Five Days in Velkynvelve",
-  "version": "1.10.0",
+  "label": "OotA - Chapter 1: Five Days in Velkynvelve",
+  "version": "1.11.0",
   "displayParam": [
     "sessionDate",
     "playersPresent"
@@ -17,19 +17,21 @@
           "param": "sessionDate",
           "label": "Session Date",
           "stacked": true,
-          "cellClassName": "sm-col-12 lg-col-6"
+          "cellClassName": "sm-col-12 lg-col-6",
+          "value": "01/08/2026"
         },
         {
           "type": "text",
           "param": "playersPresent",
           "label": "Players Present",
           "stacked": true,
-          "cellClassName": "sm-col-12 lg-col-6"
+          "cellClassName": "sm-col-12 lg-col-6",
+          "value": "Javert, Gregory, Victor, Leandros"
         },
         {
           "type": "textarea",
           "param": "overview",
-          "label": "OotA - Session 1",
+          "label": "OotA - Chapter 1",
           "rows": 8,
           "value": "Property of Velkynvelve → Last Chance. Five days in the drow slave pen at Velkynvelve: learn the routine, win allies, find the openings, and break out before the transfer to Menzoberranzan.\n\nThe five-day arc: Day 1 establishes the routine and the initial prisoners. Day 2 stages the Jorlan/Shoor rivalry. Day 3 lands new prisoners and reveals the lift. Day 4 has Asha probe for divisions while Jorlan quietly manufactures an opening. Day 5 forces the break before the transfer."
         },
@@ -93,6 +95,10 @@
                         {
                           "param": "info",
                           "value": "Jorlan assigns chores by perceived usefulness"
+                        },
+                        {
+                          "param": "seen",
+                          "value": true
                         }
                       ]
                     },
@@ -101,6 +107,10 @@
                         {
                           "param": "info",
                           "value": "Work parties leave under guard"
+                        },
+                        {
+                          "param": "seen",
+                          "value": true
                         }
                       ]
                     },
@@ -109,6 +119,10 @@
                         {
                           "param": "info",
                           "value": "Ilvara is the leader in a Matriarchy"
+                        },
+                        {
+                          "param": "seen",
+                          "value": true
                         }
                       ]
                     },
@@ -117,6 +131,10 @@
                         {
                           "param": "info",
                           "value": "Guards catalogue prisoners"
+                        },
+                        {
+                          "param": "seen",
+                          "value": true
                         }
                       ]
                     },
@@ -125,6 +143,10 @@
                         {
                           "param": "info",
                           "value": "Daily Skill-roll reward structure"
+                        },
+                        {
+                          "param": "seen",
+                          "value": true
                         }
                       ]
                     }
@@ -399,7 +421,8 @@
               "type": "textarea",
               "param": "d1Notes",
               "label": "DM Notes — Day 1",
-              "rows": 4
+              "rows": 4,
+              "value": "Buppido failed Poison, Ront saved, Eldith got File\nGregory Pers Greatpan, Javert SoH knife, Leandros Perc POI in quarters, Victor Inv Shiv"
             }
           ]
         },
@@ -443,6 +466,10 @@
                         {
                           "param": "info",
                           "value": "Shoor values spectacle and status over operational security."
+                        },
+                        {
+                          "param": "seen",
+                          "value": true
                         }
                       ]
                     },
@@ -451,6 +478,10 @@
                         {
                           "param": "info",
                           "value": "Jorlan obeys Shoor publicly but resents it."
+                        },
+                        {
+                          "param": "seen",
+                          "value": true
                         }
                       ]
                     },
@@ -459,6 +490,10 @@
                         {
                           "param": "info",
                           "value": "Shoor carries a wand that can restrain prisoners."
+                        },
+                        {
+                          "param": "seen",
+                          "value": true
                         }
                       ]
                     },
@@ -467,6 +502,10 @@
                         {
                           "param": "info",
                           "value": "Guards uncoordinated when Shoor commands (extra skill roll)"
+                        },
+                        {
+                          "param": "seen",
+                          "value": true
                         }
                       ]
                     }
@@ -618,6 +657,38 @@
                       ]
                     }
                   ]
+                },
+                {
+                  "type": "label",
+                  "param": "d2ChoresHead",
+                  "label": "Chores",
+                  "labelHeading": "h3"
+                },
+                {
+                  "type": "looper",
+                  "param": "d2Chores",
+                  "addRows": true,
+                  "controls": [
+                    {
+                      "type": "text",
+                      "param": "character",
+                      "label": "Character",
+                      "stacked": true,
+                      "cellClassName": "sm-col-5"
+                    },
+                    {
+                      "type": "dropdown",
+                      "param": "task",
+                      "label": "Task",
+                      "stacked": true,
+                      "cellClassName": "sm-col-7",
+                      "dbOptions": {
+                        "table": "Chore",
+                        "valueParam": "d20",
+                        "labelParam": "label"
+                      }
+                    }
+                  ]
                 }
               ],
               "labelHeading": "h4"
@@ -725,7 +796,8 @@
               "type": "textarea",
               "param": "d2Notes",
               "label": "DM Notes — Day 2",
-              "rows": 4
+              "rows": 4,
+              "value": "Ront STR&CON saved, Buppido failed SoH\nGregory (20) Kitchen prep - Dedicated to cooking (creates distraction)\nJavert (14) Storeroom - Finds belongings, takes 2x Holy Symbols & Theives Tools\nVictor (3) Web clearing - Harvests 50ft Spider Silk Rope (Immune B&P, 8tonne capacity)\nLeandros (11) Barracks Cleaning - Pers Sarith for buddies, Perc overhears south path\nThen Gregory fails Acrobatics, falls in Web saved by Victor"
             }
           ]
         },
@@ -769,6 +841,10 @@
                         {
                           "param": "info",
                           "value": "Lift operation"
+                        },
+                        {
+                          "param": "seen",
+                          "value": true
                         }
                       ]
                     },
@@ -777,6 +853,10 @@
                         {
                           "param": "info",
                           "value": "Ilvara/Asha personally assesses prisoners."
+                        },
+                        {
+                          "param": "seen",
+                          "value": true
                         }
                       ]
                     },
@@ -785,6 +865,10 @@
                         {
                           "param": "info",
                           "value": "Lift arrival disrupts guard assignments."
+                        },
+                        {
+                          "param": "seen",
+                          "value": true
                         }
                       ]
                     }
@@ -992,7 +1076,8 @@
               "type": "textarea",
               "param": "d3Notes",
               "label": "DM Notes — Day 3",
-              "rows": 4
+              "rows": 4,
+              "value": "Buppido fails Perc knife\nGregory, Patdown - Pers to go clean web-slime, befriends gaurd, fails Pers get-weapon roll\nLeandros, Onboarding - Fails Pers Derendil. Jimjar owes 1gp\nVictor, Quaggoth Mgmt - Insights Quaggoth to coord well.\nJavert, Freight - Finds GP chest and prisoner-transport chest"
             }
           ]
         },
@@ -1044,6 +1129,10 @@
                         {
                           "param": "info",
                           "value": "Jorlan may be willing to undermine Shoor."
+                        },
+                        {
+                          "param": "seen",
+                          "value": true
                         }
                       ]
                     },
@@ -1068,6 +1157,10 @@
                         {
                           "param": "info",
                           "value": "A tool, key or route may surface through deliberate negligence."
+                        },
+                        {
+                          "param": "seen",
+                          "value": true
                         }
                       ]
                     },
@@ -1076,6 +1169,10 @@
                         {
                           "param": "info",
                           "value": "Jorlan's help is motivated by revenge, not sympathy."
+                        },
+                        {
+                          "param": "seen",
+                          "value": true
                         }
                       ]
                     }
@@ -1094,7 +1191,7 @@
                   "param": "d4MorningScene",
                   "label": "Scene",
                   "rows": 6,
-                  "value": "Asha has the prisoners inspected under a pretext — health, religious contamination, inventory — asking questions built to expose alliances and weaknesses, framing cooperation as a way for one prisoner to gain at another's expense. She avoids open threats.\n\nHer questions: Who leads? Who'll betray the others? Who's discussed escape? Who's dangerous? Who's hiding something?"
+                  "value": "Jorlan and Asha enter the prisoner pen at start of day.\nAsha inspects prisoners for their value as slaves with malice behind her chipper words.\nJorlan \"Cant remember\" anyone's assignment and asks them what they do."
                 },
                 {
                   "type": "label",
@@ -1138,87 +1235,11 @@
                         },
                         {
                           "param": "interactee",
-                          "value": "Sarith"
-                        },
-                        {
-                          "param": "interaction",
-                          "value": "questions Sarith about his disgrace, memory and condition."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "npc",
-                          "value": "Asha"
-                        },
-                        {
-                          "param": "interactee",
-                          "value": "Ranger"
-                        },
-                        {
-                          "param": "interaction",
-                          "value": "asks the Ranger to name the most suspicious prisoner, testing evidence vs accusation."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "npc",
-                          "value": "Asha"
-                        },
-                        {
-                          "param": "interactee",
-                          "value": "Cleric"
-                        },
-                        {
-                          "param": "interaction",
-                          "value": "questions the Cleric about their god, undeath and lost identity."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "npc",
-                          "value": "Asha"
-                        },
-                        {
-                          "param": "interactee",
-                          "value": "Paladin"
-                        },
-                        {
-                          "param": "interaction",
-                          "value": "tries to make the Paladin privately contradict a public statement."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "npc",
-                          "value": "Asha"
-                        },
-                        {
-                          "param": "interactee",
-                          "value": "Stool"
-                        },
-                        {
-                          "param": "interaction",
-                          "value": "treats Stool as a biological specimen."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "npc",
                           "value": "Buppido"
                         },
                         {
                           "param": "interaction",
-                          "value": "plays cooperative and harmless; may offer plausible-sounding accusations."
+                          "value": "Buppido cooperative and enthusiastic; May offer plausible-sounding accusations.\nAsha thinks they're adorable."
                         }
                       ]
                     },
@@ -1226,11 +1247,15 @@
                       "controls": [
                         {
                           "param": "npc",
-                          "value": "Topsy & Turvy"
+                          "value": "Asha"
+                        },
+                        {
+                          "param": "interactee",
+                          "value": "Sarith "
                         },
                         {
                           "param": "interaction",
-                          "value": "become visibly tense if separated or examined."
+                          "value": "Asha grills Sarith's disgrace and condition.\nSarith grunts in silence."
                         }
                       ]
                     },
@@ -1238,11 +1263,15 @@
                       "controls": [
                         {
                           "param": "npc",
-                          "value": "Shuushar"
+                          "value": "Asha"
+                        },
+                        {
+                          "param": "interactee",
+                          "value": "Gregory"
                         },
                         {
                           "param": "interaction",
-                          "value": "refuses to condemn another prisoner."
+                          "value": "Thinks a goblin that can cook is absurd. Results speak for themselves though."
                         }
                       ]
                     },
@@ -1250,13 +1279,97 @@
                       "controls": [
                         {
                           "param": "npc",
-                          "value": "Eldeth"
+                          "value": "Asha"
+                        },
+                        {
+                          "param": "interactee",
+                          "value": "Edith"
                         },
                         {
                           "param": "interaction",
-                          "value": "warns the PCs not to show divisions in front of Asha."
+                          "value": "Pokes and prods the honor and pride of a prisoner at their wits end."
                         }
                       ]
+                    },
+                    {
+                      "controls": [
+                        {
+                          "param": "npc",
+                          "value": "Asha"
+                        },
+                        {
+                          "param": "interactee",
+                          "value": "Javert"
+                        },
+                        {
+                          "param": "interaction",
+                          "value": "The irony of a manhunter bird in an underground cage."
+                        }
+                      ]
+                    },
+                    {
+                      "controls": [
+                        {
+                          "param": "npc",
+                          "value": "Asha"
+                        },
+                        {
+                          "param": "interaction",
+                          "value": "A skeleton that can't die is a marvel of magic."
+                        },
+                        {
+                          "param": "interactee",
+                          "value": "Victor"
+                        }
+                      ]
+                    },
+                    {
+                      "controls": [
+                        {
+                          "param": "npc",
+                          "value": "Asha"
+                        },
+                        {
+                          "param": "interaction",
+                          "value": "Oh! You are pretty! If a basic ass human!"
+                        },
+                        {
+                          "param": "interactee",
+                          "value": "Leandros"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "label",
+                  "param": "d4ChoresHead",
+                  "label": "Chores",
+                  "labelHeading": "h3"
+                },
+                {
+                  "type": "looper",
+                  "param": "d4Chores",
+                  "addRows": true,
+                  "controls": [
+                    {
+                      "type": "text",
+                      "param": "character",
+                      "label": "Character",
+                      "stacked": true,
+                      "cellClassName": "sm-col-5"
+                    },
+                    {
+                      "type": "dropdown",
+                      "param": "task",
+                      "label": "Task",
+                      "stacked": true,
+                      "cellClassName": "sm-col-7",
+                      "dbOptions": {
+                        "table": "Chore",
+                        "valueParam": "d20",
+                        "labelParam": "label"
+                      }
                     }
                   ]
                 }
@@ -1273,7 +1386,7 @@
                   "param": "d4MiddayScene",
                   "label": "Scene",
                   "rows": 4,
-                  "value": "Later, Jorlan oversees a work detail and creates an opening that looks accidental. He never admits he wants an escape — he only lets the prisoners see that Shoor's embarrassment would please him."
+                  "value": "Later, Jorlan oversees work detail and creates openings that looks accidental.\nHe never admits he wants an escape but let's prisoners see Shoor's embarrassment would please him."
                 },
                 {
                   "type": "label",
@@ -1303,6 +1416,10 @@
                         {
                           "param": "info",
                           "value": "Leaving a tool within reach."
+                        },
+                        {
+                          "param": "seen",
+                          "value": true
                         }
                       ]
                     },
@@ -1319,6 +1436,10 @@
                         {
                           "param": "info",
                           "value": "Assigning a reduced escort."
+                        },
+                        {
+                          "param": "seen",
+                          "value": true
                         }
                       ]
                     },
@@ -1327,6 +1448,10 @@
                         {
                           "param": "info",
                           "value": "Mentioning tomorrow's transport inspection."
+                        },
+                        {
+                          "param": "seen",
+                          "value": true
                         }
                       ]
                     },
@@ -1335,6 +1460,10 @@
                         {
                           "param": "info",
                           "value": "Failing to search a prisoner properly."
+                        },
+                        {
+                          "param": "seen",
+                          "value": true
                         }
                       ]
                     },
@@ -1343,6 +1472,10 @@
                         {
                           "param": "info",
                           "value": "Ordering a guard away at exactly the wrong moment."
+                        },
+                        {
+                          "param": "seen",
+                          "value": true
                         }
                       ]
                     },
@@ -1351,6 +1484,10 @@
                         {
                           "param": "info",
                           "value": "Correcting someone who misreads how the lift controls work."
+                        },
+                        {
+                          "param": "seen",
+                          "value": true
                         }
                       ]
                     }
@@ -1399,6 +1536,10 @@
                         {
                           "param": "info",
                           "value": "Eldeth — use the opening, but cautiously."
+                        },
+                        {
+                          "param": "seen",
+                          "value": false
                         }
                       ]
                     },
@@ -1415,6 +1556,10 @@
                         {
                           "param": "info",
                           "value": "Shuushar — hating Shoor doesn't make Jorlan an ally."
+                        },
+                        {
+                          "param": "seen",
+                          "value": true
                         }
                       ]
                     },
@@ -1423,6 +1568,10 @@
                         {
                           "param": "info",
                           "value": "Jimjar — bets Jorlan expects them to try something."
+                        },
+                        {
+                          "param": "seen",
+                          "value": true
                         }
                       ]
                     },
@@ -1431,6 +1580,10 @@
                         {
                           "param": "info",
                           "value": "Sarith — knows enough Drow politics to confirm Jorlan has motive."
+                        },
+                        {
+                          "param": "seen",
+                          "value": true
                         }
                       ]
                     },
@@ -1456,86 +1609,25 @@
               "labelHeading": "h4"
             },
             {
-              "type": "collapsible",
-              "param": "d4ReqsSec",
-              "label": "Plan Requirements",
-              "subtitle": "Tick each as the party secures it",
-              "controls": [
-                {
-                  "type": "looper",
-                  "param": "d4Reqs",
-                  "addRows": true,
-                  "controls": [
-                    {
-                      "type": "text",
-                      "param": "info",
-                      "cellClassName": "sm-col-11"
-                    },
-                    {
-                      "type": "checkbox",
-                      "param": "seen",
-                      "cellClassName": "sm-col-1"
-                    }
-                  ],
-                  "value": [
-                    {
-                      "controls": [
-                        {
-                          "param": "info",
-                          "value": "A weapon."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "info",
-                          "value": "A key or way through the pen gate."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "info",
-                          "value": "Knowledge of the lift."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "info",
-                          "value": "A distraction."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "info",
-                          "value": "Agreement on whether to free every prisoner."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "info",
-                          "value": "A route to the confiscated equipment."
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ],
-              "labelHeading": "h4"
-            },
-            {
               "type": "textarea",
               "param": "d4Notes",
               "label": "DM Notes — Day 4",
-              "rows": 4
+              "rows": 4,
+              "value": "Gregory - Cooks successfully, creates distraction\nEldith (player standin) - Identifies safe vs poisonous mushrooms, poisons days food\nVictor, Javert, Leandos - Work together to collect starting equipment\nLeandros - Sees Jorlan walk around Shoor to make them look away from chars"
+            },
+            {
+              "type": "collapsible",
+              "param": "d4GreatishEscapeSec",
+              "label": "The Greatish Escape",
+              "labelHeading": "h4",
+              "controls": [
+                {
+                  "type": "textarea",
+                  "param": "d4GreatishEscape",
+                  "label": "Scene",
+                  "rows": 6
+                }
+              ]
             }
           ]
         },
@@ -1549,13 +1641,15 @@
               "param": "d5Progress",
               "label": "Day 5 — Last Chance",
               "rows": 2,
-              "value": "Prison progression: announce the imminent transfer, tighten security, and force the group to act before their accumulated openings vanish."
+              "value": "Prison progression: Announce imminent transfer, tighten security, force the group to act"
             },
             {
               "type": "collapsible",
               "param": "d5EscapeSec",
               "label": "Escape Information",
               "subtitle": "Tick each as the party learns it",
+              "labelHeading": "h4",
+              "disabled": true,
               "controls": [
                 {
                   "type": "looper",
@@ -1572,72 +1666,22 @@
                       "param": "seen",
                       "cellClassName": "sm-col-1"
                     }
-                  ],
-                  "value": [
-                    {
-                      "controls": [
-                        {
-                          "param": "info",
-                          "value": "The prisoners will soon be transferred toward Menzoberranzan."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "info",
-                          "value": "Confiscated equipment is moved or prepped for transport."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "info",
-                          "value": "Guard routines change during departure prep."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "info",
-                          "value": "The lift, gate or outbound route must be opened during processing."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "info",
-                          "value": "Shoor's confidence creates a final security mistake."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "info",
-                          "value": "Jorlan provides the last opening but won't openly fight for them."
-                        }
-                      ]
-                    }
                   ]
                 }
-              ],
-              "labelHeading": "h4"
+              ]
             },
             {
               "type": "collapsible",
               "param": "d5MorningSec",
               "label": "Morning — Prepared for Transport",
+              "labelHeading": "h4",
+              "disabled": true,
               "controls": [
                 {
                   "type": "textarea",
                   "param": "d5MorningScene",
                   "label": "Scene",
-                  "rows": 5,
-                  "value": "Ilvara announces the transfer. Work details shorten or redirect to departure prep — packing supplies, moving confiscated goods, checking restraints, preparing the lift, sorting prisoners by value, loading food and water, clearing the route out. Security is tighter, but the outpost is busier and less orderly."
+                  "rows": 5
                 },
                 {
                   "type": "label",
@@ -1671,174 +1715,17 @@
                       "stacked": true,
                       "cellClassName": "sm-col-6"
                     }
-                  ],
-                  "value": [
-                    {
-                      "controls": [
-                        {
-                          "param": "npc",
-                          "value": "Ilvara"
-                        },
-                        {
-                          "param": "interactee",
-                          "value": "Paladin/leader"
-                        },
-                        {
-                          "param": "interaction",
-                          "value": "orders the Paladin/leader to keep the others compliant; implies cooperation may get some to the city alive."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "npc",
-                          "value": "Shoor"
-                        },
-                        {
-                          "param": "interaction",
-                          "value": "stages a public punishment or inspection, massing guards in one spot."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "npc",
-                          "value": "Shoor"
-                        },
-                        {
-                          "param": "interaction",
-                          "value": "pulls guards off routine posts to help with transport."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "npc",
-                          "value": "Asha"
-                        },
-                        {
-                          "param": "interaction",
-                          "value": "selects a prisoner for further examination, sacrifice or separate transport."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "npc",
-                          "value": "Jorlan"
-                        },
-                        {
-                          "param": "interaction",
-                          "value": "gives one precise piece of info, or deliberately leaves the final opening."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "interaction",
-                          "value": "The prisoners' confiscated gear becomes visible or briefly reachable."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "npc",
-                          "value": "Derendil"
-                        },
-                        {
-                          "param": "interaction",
-                          "value": "harder to control as transport becomes real."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "npc",
-                          "value": "Ront"
-                        },
-                        {
-                          "param": "interaction",
-                          "value": "demands immediate action."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "npc",
-                          "value": "Eldeth"
-                        },
-                        {
-                          "param": "interaction",
-                          "value": "pushes for a coordinated plan."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "npc",
-                          "value": "Jimjar"
-                        },
-                        {
-                          "param": "interaction",
-                          "value": "calls in or offers a final wager."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "npc",
-                          "value": "Shuushar"
-                        },
-                        {
-                          "param": "interaction",
-                          "value": "asks whether escape means killing every guard."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "npc",
-                          "value": "Topsy & Turvy"
-                        },
-                        {
-                          "param": "interaction",
-                          "value": "refuse to be separated."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "npc",
-                          "value": "Stool"
-                        },
-                        {
-                          "param": "interaction",
-                          "value": "frightened; seeks reassurance."
-                        }
-                      ]
-                    }
                   ]
                 }
-              ],
-              "labelHeading": "h4"
+              ]
             },
             {
               "type": "collapsible",
               "param": "d5OpeningsSec",
               "label": "Jorlan's Final Openings",
               "subtitle": "Pick the last opening he leaves",
+              "labelHeading": "h4",
+              "disabled": true,
               "controls": [
                 {
                   "type": "looper",
@@ -1855,72 +1742,22 @@
                       "param": "seen",
                       "cellClassName": "sm-col-1"
                     }
-                  ],
-                  "value": [
-                    {
-                      "controls": [
-                        {
-                          "param": "info",
-                          "value": "The cell door is left incompletely secured."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "info",
-                          "value": "A key is placed where a prisoner can reach it."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "info",
-                          "value": "A guard rotation is delayed."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "info",
-                          "value": "The way to the equipment room is identified."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "info",
-                          "value": "Guards are ordered away from the lift."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "info",
-                          "value": "Jorlan warns the next inspection is the last chance to act."
-                        }
-                      ]
-                    }
                   ]
                 }
-              ],
-              "labelHeading": "h4"
+              ]
             },
             {
               "type": "collapsible",
               "param": "d5EveningSec",
               "label": "Evening — The Escape Begins",
+              "labelHeading": "h4",
+              "disabled": true,
               "controls": [
                 {
                   "type": "textarea",
                   "param": "d5EveningScene",
                   "label": "Scene",
-                  "rows": 3,
-                  "value": "Ideally there is no peaceful evening on Day 5 — the 'evening' is the moment the prisoners gather, confirm the plan and commit. Let the players decide the specifics."
+                  "rows": 3
                 },
                 {
                   "type": "label",
@@ -1943,64 +1780,13 @@
                       "param": "seen",
                       "cellClassName": "sm-col-1"
                     }
-                  ],
-                  "value": [
-                    {
-                      "controls": [
-                        {
-                          "param": "info",
-                          "value": "Who is being freed."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "info",
-                          "value": "Who carries the limited equipment."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "info",
-                          "value": "Whether the lift is an objective, distraction or false route."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "info",
-                          "value": "How to handle prisoners who disagree."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "info",
-                          "value": "Whether to trust Jorlan's opening."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "info",
-                          "value": "What signal begins the escape."
-                        }
-                      ]
-                    }
                   ]
                 },
                 {
                   "type": "textarea",
                   "param": "d5Demon",
                   "label": "The Demon Attack",
-                  "rows": 3,
-                  "value": "The demon attack (or another major disruption) can land three ways — and must never solve the escape on its own; it removes Drow control, not the need for player decisions."
+                  "rows": 3
                 },
                 {
                   "type": "looper",
@@ -2017,42 +1803,16 @@
                       "param": "seen",
                       "cellClassName": "sm-col-1"
                     }
-                  ],
-                  "value": [
-                    {
-                      "controls": [
-                        {
-                          "param": "info",
-                          "value": "Player-created opportunity — the party already has a plan; the attack complicates it."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "info",
-                          "value": "Escalation — the escape starts, then the attack turns a controlled breakout into chaos."
-                        }
-                      ]
-                    },
-                    {
-                      "controls": [
-                        {
-                          "param": "info",
-                          "value": "Failure valve — the party is discovered or trapped, and the attack creates a second chance."
-                        }
-                      ]
-                    }
                   ]
                 }
-              ],
-              "labelHeading": "h4"
+              ]
             },
             {
               "type": "textarea",
               "param": "d5Notes",
               "label": "DM Notes — Day 5",
-              "rows": 4
+              "rows": 4,
+              "value": "Never occurred, players broke out night before."
             }
           ]
         }
@@ -2068,7 +1828,7 @@
           "param": "statblockNote",
           "label": "Session Roster",
           "rows": 2,
-          "value": "Every creature Session 1 can put on the table. Pick a Monster to pull its statblock in; rows without one need importing first."
+          "value": "Every creature Chapter 1 can put on the table. Pick a Monster to pull its statblock in; rows without one need importing first."
         },
         {
           "type": "tab",

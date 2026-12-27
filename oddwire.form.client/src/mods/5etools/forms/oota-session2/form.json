@@ -1,7 +1,7 @@
 {
   "formId": "b61ec5ff-a7fb-4d4a-97e2-5a199662bf13",
-  "label": "OotA - Session 2: Into Darkness",
-  "version": "1.1.4",
+  "label": "OotA - Chapter 2: Into Darkness",
+  "version": "1.2.0",
   "displayParam": [
     "sessionDate",
     "playersPresent"
@@ -29,7 +29,7 @@
         {
           "type": "textarea",
           "param": "overview",
-          "label": "OotA - Session 2",
+          "label": "OotA - Chapter 2",
           "rows": 8
         },
         {

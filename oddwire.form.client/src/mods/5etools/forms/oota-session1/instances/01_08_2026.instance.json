@@ -179,8 +179,372 @@
     {
       "param": "d3Notes",
       "value": "Buppido fails Perc knife\nGregory, Patdown - Pers to go clean web-slime, befriends gaurd, fails Pers get-weapon roll\nLeandros, Onboarding - Fails Pers Derendil. Jimjar owes 1gp\nVictor, Quaggoth Mgmt - Insights Quaggoth to coord well.\nJavert, Freight - Finds GP chest and prisoner-transport chest"
+    },
+    {
+      "param": "d4Escape",
+      "value": [
+        {
+          "controls": [
+            {
+              "param": "info",
+              "value": "Asha and Ilvara are not fully aligned."
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "info",
+              "value": "Jorlan may be willing to undermine Shoor."
+            },
+            {
+              "param": "seen",
+              "value": true
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "info",
+              "value": "Select chores give access to the shrine, officer areas or guard tower."
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "info",
+              "value": "The Drow are actively hunting for the prisoners' leader."
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "info",
+              "value": "A tool, key or route may surface through deliberate negligence."
+            },
+            {
+              "param": "seen",
+              "value": true
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "info",
+              "value": "Jorlan's help is motivated by revenge, not sympathy."
+            },
+            {
+              "param": "seen",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "param": "d4MorningScene",
+      "value": "Jorlan and Asha enter the prisoner pen at start of day.\nAsha inspects prisoners for their value as slaves with malice behind her chipper words.\nJorlan \"Cant remember\" anyone's assignment and asks them what they do."
+    },
+    {
+      "param": "d4MorningInt",
+      "value": [
+        {
+          "controls": [
+            {
+              "param": "npc",
+              "value": "Asha"
+            },
+            {
+              "param": "interactee",
+              "value": "Buppido"
+            },
+            {
+              "param": "interaction",
+              "value": "Buppido cooperative and enthusiastic; May offer plausible-sounding accusations.\nAsha thinks they're adorable."
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "npc",
+              "value": "Asha"
+            },
+            {
+              "param": "interactee",
+              "value": "Sarith "
+            },
+            {
+              "param": "interaction",
+              "value": "Asha grills Sarith's disgrace and condition.\nSarith grunts in silence."
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "npc",
+              "value": "Asha"
+            },
+            {
+              "param": "interactee",
+              "value": "Gregory"
+            },
+            {
+              "param": "interaction",
+              "value": "Thinks a goblin that can cook is absurd. Results speak for themselves though."
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "npc",
+              "value": "Asha"
+            },
+            {
+              "param": "interactee",
+              "value": "Edith"
+            },
+            {
+              "param": "interaction",
+              "value": "Pokes and prods the honor and pride of a prisoner at their wits end."
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "npc",
+              "value": "Asha"
+            },
+            {
+              "param": "interactee",
+              "value": "Javert"
+            },
+            {
+              "param": "interaction",
+              "value": "The irony of a manhunter bird in an underground cage."
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "npc",
+              "value": "Asha"
+            },
+            {
+              "param": "interaction",
+              "value": "A skeleton that can't die is a marvel of magic."
+            },
+            {
+              "param": "interactee",
+              "value": "Victor"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "npc",
+              "value": "Asha"
+            },
+            {
+              "param": "interaction",
+              "value": "Oh! You are pretty! If a basic ass human!"
+            },
+            {
+              "param": "interactee",
+              "value": "Leandros"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "param": "d4MiddayScene",
+      "value": "Later, Jorlan oversees work detail and creates openings that looks accidental.\nHe never admits he wants an escape but let's prisoners see Shoor's embarrassment would please him."
+    },
+    {
+      "param": "d4MiddayOpts",
+      "value": [
+        {
+          "controls": [
+            {
+              "param": "info",
+              "value": "Leaving a tool within reach."
+            },
+            {
+              "param": "seen",
+              "value": true
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "info",
+              "value": "Letting a prisoner see the guard tower interior."
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "info",
+              "value": "Assigning a reduced escort."
+            },
+            {
+              "param": "seen",
+              "value": true
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "info",
+              "value": "Mentioning tomorrow's transport inspection."
+            },
+            {
+              "param": "seen",
+              "value": true
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "info",
+              "value": "Failing to search a prisoner properly."
+            },
+            {
+              "param": "seen",
+              "value": true
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "info",
+              "value": "Ordering a guard away at exactly the wrong moment."
+            },
+            {
+              "param": "seen",
+              "value": true
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "info",
+              "value": "Correcting someone who misreads how the lift controls work."
+            },
+            {
+              "param": "seen",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "param": "d4EvePos",
+      "value": [
+        {
+          "controls": [
+            {
+              "param": "info",
+              "value": "Eldeth — use the opening, but cautiously."
+            },
+            {
+              "param": "seen",
+              "value": false
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "info",
+              "value": "Ront — act immediately."
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "info",
+              "value": "Shuushar — hating Shoor doesn't make Jorlan an ally."
+            },
+            {
+              "param": "seen",
+              "value": true
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "info",
+              "value": "Jimjar — bets Jorlan expects them to try something."
+            },
+            {
+              "param": "seen",
+              "value": true
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "info",
+              "value": "Sarith — knows enough Drow politics to confirm Jorlan has motive."
+            },
+            {
+              "param": "seen",
+              "value": true
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "info",
+              "value": "Buppido — use it, but plan to abandon any liability."
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "info",
+              "value": "Topsy & Turvy — quietly prepare their own contingency."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "param": "d4Notes",
+      "value": "Gregory - Cooks successfully, creates distraction\nEldith (player standin) - Identifies safe vs poisonous mushrooms, poisons days food\nVictor, Javert, Leandos - Work together to collect starting equipment\nLeandros - Sees Jorlan walk around Shoor to make them look away from chars"
+    },
+    {
+      "param": "d5Progress",
+      "value": "Prison progression: Announce imminent transfer, tighten security, force the group to act"
+    },
+    {
+      "param": "d5Notes",
+      "value": "Never occurred, players broke out night before."
     }
   ],
   "instanceId": "bc56770a-d33b-4067-b5a1-e7decbfc105a",
-  "dateModified": "2026-08-05T02:05:55.016Z"
+  "dateModified": "2026-12-27T11:24:24.382Z"
 }

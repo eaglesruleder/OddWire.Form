@@ -1,4 +1,4 @@
-# OotA - Session 2: Into Darkness
+# OotA - Chapter 2: Into Darkness
 
 Place the local lookup files `terrain-or-creature.json`, `terrain.json`, and `creature.json` in this directory's `db/` folder. From the client directory, run:
 

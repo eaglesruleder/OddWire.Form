@@ -16,6 +16,7 @@ type ControlCollapsibleProps = {
     subtitle?: string;
     icon?: ResolvedIcon;
     hidden?: boolean;
+    disabled?: boolean;   // header stays visible but cannot be opened
     controls: ControlDef[];
     instance: InstanceEntity;
     onChange: InstanceChange;
@@ -31,6 +32,7 @@ export function ControlCollapsible(props: ControlCollapsibleProps)
         return null;
 
     const depth = props.depth ?? 0;
+    const open = expanded && !props.disabled;
 
     return (
         <div className="collapsible mb-3">
@@ -38,9 +40,11 @@ export function ControlCollapsible(props: ControlCollapsibleProps)
                 type="button"
                 className="collapsible-header flex items-center gap"
                 style={{ top: stickyTop(depth) }}
-                onClick={() => setExpanded(open => !open)}
+                aria-expanded={open}
+                disabled={props.disabled}
+                onClick={() => setExpanded(value => !value)}
             >
-                <span className="collapsible-chevron">{expanded ? '▾' : '▸'}</span>
+                <span className="collapsible-chevron">{open ? '▾' : '▸'}</span>
                 <span className="collapsible-title fill">
                     <span className={labelHeadingClass(props.labelHeading, 'h5')}>{props.label ?? props.param}</span>
                 </span>
@@ -50,7 +54,7 @@ export function ControlCollapsible(props: ControlCollapsibleProps)
                 :   <span className="collapsible-icon" aria-hidden="true">{props.icon.text}</span>
                 )}
             </button>
-            {expanded &&
+            {open &&
             <div className="collapsible-body">
                 <ControlList controls={props.controls} instance={props.instance} onChange={props.onChange} depth={depth + 1} readonly={props.readonly} />
             </div>

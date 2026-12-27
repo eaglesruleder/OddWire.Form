@@ -20,6 +20,8 @@
   text-align: left;
   cursor: pointer;
 }
+.collapsible-header:disabled { cursor: not-allowed; }
+.collapsible-header:disabled > * { opacity: 0.5; }
 .collapsible-chevron { flex: 0 0 auto; }
 .collapsible-title {
   display: flex;
