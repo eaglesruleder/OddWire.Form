@@ -60,6 +60,7 @@ export type FormIndexEntry = {
     filterParam?: string[];
     orderParam?: ParamList;
     projectionLabels?: Record<string, string>;
+    projectionDefaults?: Record<string, unknown>;   // form's default values for projected params — shown until a sheet stores its own
     dateModified?: string;
     };
 

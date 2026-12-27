@@ -1,7 +1,7 @@
 {
   "formId": "b61ec5ff-a7fb-4d4a-97e2-5a199662bf13",
   "label": "OotA - Chapter 2: Into Darkness",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "displayParam": [
     "sessionDate",
     "playersPresent"
@@ -17,30 +17,26 @@
           "param": "sessionDate",
           "label": "Session Date",
           "stacked": true,
-          "cellClassName": "sm-col-12 lg-col-6",
-          "value": "16/01/2027"
+          "cellClassName": "sm-col-12 lg-col-6"
         },
         {
           "type": "text",
           "param": "playersPresent",
           "label": "Players Present",
           "stacked": true,
-          "cellClassName": "sm-col-12 lg-col-6",
-          "value": "Javert, Gregory, Victor, Leandros"
+          "cellClassName": "sm-col-12 lg-col-6"
         },
         {
           "type": "textarea",
           "param": "overview",
           "label": "OotA - Chapter 2",
-          "rows": 8,
-          "value": "Velkynvelve → Into Darkness. Free of the slave pen but miles below the surface: find food and water, stay ahead of Ilvara's hunting party, and work out where to go with only fellow escapees for guides.\n\nThe three-leg arc: Leg 1 crosses the fungi caverns, where rations start to matter, a carrion crawler stalks the party and Topsy & Turvy's secret comes out at camp. Leg 2 brings down a rockfall that drops everyone into the Oozing Temple. Leg 3 meets duergar traders, one of them laughing at all the wrong moments, before a lava swell threatens the lot."
+          "rows": 8
         },
         {
           "type": "textarea",
           "param": "sessionGoal",
           "label": "Session Goal",
-          "rows": 3,
-          "value": "Define what travel and survival in the Underdark looks like."
+          "rows": 3
         },
         {
           "type": "textarea",
@@ -64,8 +60,7 @@
               "type": "textarea",
               "param": "d1Progress",
               "label": "Summary",
-              "rows": 6,
-              "value": "Navigate the Fungi caverns of the Underdark and identify rations are important to survival.\nA Carrion Crawler lurks in the roof, walls and shadows.\nCamping triggers Topsy & Turvy into Wererats who scurry through everyone's possessions to steal food.\nAs they escape they navigate past Violet Fungi and Shriekers that call in a Gas Spore."
+              "rows": 6
             },
             {
               "type": "model",
@@ -90,15 +85,7 @@
                   "label": "",
                   "disabled": true
                 }
-              ],
-              "value": {
-                "controls": [
-                  {
-                    "param": "monster",
-                    "value": "Wererat"
-                  }
-                ]
-              }
+              ]
             },
             {
               "type": "label",
@@ -313,8 +300,7 @@
               "type": "textarea",
               "param": "encounter2Summary",
               "label": "Summary",
-              "rows": 3,
-              "value": "A rockfall leads the players into the Oozing Temple"
+              "rows": 3
             },
             {
               "type": "label",
@@ -529,8 +515,7 @@
               "type": "textarea",
               "param": "encounter3Summary",
               "label": "Summary",
-              "rows": 4,
-              "value": "Players encounter traders on their travels. One is affected by madness and can't take anything seriously; a trait VERY unusual for a Duergar.\nBy requirement or after camping, a Lava Swell erupts threatening the players, NPCs and/or Traders"
+              "rows": 4
             },
             {
               "type": "label",
@@ -778,83 +763,6 @@
                     }
                   ]
                 }
-              ],
-              "value": [
-                {
-                  "controls": [
-                    {
-                      "param": "statblock",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "monster",
-                            "value": "Violet Fungus"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "controls": [
-                    {
-                      "param": "statblock",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "monster",
-                            "value": "Gas Spore"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "controls": [
-                    {
-                      "param": "statblock",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "monster",
-                            "value": "Shrieker"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "controls": [
-                    {
-                      "param": "statblock",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "monster",
-                            "value": "Carrion Crawler"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "controls": [
-                    {
-                      "param": "statblock",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "monster",
-                            "value": "Wererat"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                }
               ]
             }
           ]
@@ -891,68 +799,6 @@
                       "param": "image",
                       "label": "",
                       "disabled": true
-                    }
-                  ]
-                }
-              ],
-              "value": [
-                {
-                  "controls": [
-                    {
-                      "param": "statblock",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "monster",
-                            "value": "Duergar"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "controls": [
-                    {
-                      "param": "statblock",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "monster",
-                            "value": "Duergar Kavalrachni"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "controls": [
-                    {
-                      "param": "statblock",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "monster",
-                            "value": "Male Steeder"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "controls": [
-                    {
-                      "param": "statblock",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "monster",
-                            "value": "Female Steeder"
-                          }
-                        ]
-                      }
                     }
                   ]
                 }

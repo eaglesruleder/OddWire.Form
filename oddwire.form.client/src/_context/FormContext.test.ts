@@ -94,6 +94,24 @@ describe('FormStore.getProjectionParams', () =>
     });
 });
 
+describe('instance display', () =>
+{
+    const dated = (value?: string) => form([control({ type: 'tab', param: 'brief', controls: [control({ type: 'text', param: 'date', value })] })], { displayParam: ['date'] });
+    const shown = () => Object.fromEntries(instanceStore.list('f1').map(entry => [entry.instanceId, (entry.display.date as { value?: unknown }).value]));
+
+    it('shows the form default until a sheet stores its own value, and follows a changed default', async () =>
+    {
+        await formStore.saveForm(dated());
+        await instanceStore.save({ formId: 'f1', instanceId: 'fresh', controls: [] });
+        await instanceStore.save({ formId: 'f1', instanceId: 'own', controls: [{ param: 'date', value: 'mine' }] });
+        await instanceStore.save({ formId: 'f1', instanceId: 'cleared', controls: [{ param: 'date', value: '' }] });
+        expect(shown()).toEqual({ fresh: undefined, own: 'mine', cleared: '' });
+
+        await formStore.saveForm(dated('16/01/2027'));
+        expect(shown()).toEqual({ fresh: '16/01/2027', own: 'mine', cleared: '' });
+    });
+});
+
 describe('FormStore.deleteForm', () =>
 {
     it('keeps lookup data when deleting instances and rejects global form deletion', async () =>

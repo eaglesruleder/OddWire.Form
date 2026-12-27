@@ -75,6 +75,14 @@ function sameLabels(a: Record<string, string> | undefined, b: Record<string, str
     return params.every(param => a?.[param] === b[param]);
 }
 
+// Intent: the thumbnail has its own shared copy (thumbnailDefault), so its image data is not repeated here
+function projectionDefaults(form: FormDefinition): Record<string, unknown>
+{
+    return Object.fromEntries(projectionParams({ ...form, thumbnailParam: undefined })
+        .map(param => [param, controlDefault(form.controls, param)])
+        .filter(([, value]) => value !== undefined));
+}
+
 export type FormContextValue = {
     getForm: (formId: string) => Promise<FormDefinition | undefined>;
     list: () => FormIndexEntry[];
@@ -136,7 +144,7 @@ class FormStore implements FormContextValue
     getDisplayParam = (formId: string): DisplayParam[] =>
         this.index.find(entry => entry.formId === formId)?.displayParam ?? [];
 
-    getProjectionParams = (formId: string): Pick<FormIndexEntry, 'displayParam' | 'thumbnailParam' | 'groupParam' | 'filterParam' | 'orderParam' | 'projectionLabels'> =>
+    getProjectionParams = (formId: string): Pick<FormIndexEntry, 'displayParam' | 'thumbnailParam' | 'groupParam' | 'filterParam' | 'orderParam' | 'projectionLabels' | 'projectionDefaults'> =>
     {
         const entry = this.index.find(entry => entry.formId === formId);
         return {
@@ -145,7 +153,8 @@ class FormStore implements FormContextValue
             groupParam: entry?.groupParam,
             filterParam: entry?.filterParam,
             orderParam: entry?.orderParam,
-            projectionLabels: entry?.projectionLabels
+            projectionLabels: entry?.projectionLabels,
+            projectionDefaults: entry?.projectionDefaults
         };
     };
 
@@ -160,12 +169,13 @@ class FormStore implements FormContextValue
         const projectedParams = projectionParams(form);
         const labels = controlLabels(form.controls);
         const projectionParamChanged = prior !== undefined
-            && (!sameParams(projectionParams(prior), projectedParams) || !sameLabels(prior.projectionLabels, labels, projectedParams));
+            && (!sameParams(projectionParams(prior), projectedParams) || !sameLabels(prior.projectionLabels, labels, projectedParams)
+                || JSON.stringify(prior.projectionDefaults ?? {}) !== JSON.stringify(projectionDefaults(form)));
 
         await storage.setItem(form.formId, form);
         await this.refreshIndex(form, labels);
 
-        // Intent: a changed displayParam invalidates every existing instance's cached display projection
+        // Intent: a changed displayParam, label or default invalidates every existing instance's cached display projection
         if (projectionParamChanged && instanceStore.list(form.formId).length > 0)
             await instanceStore.reindexForm(form.formId);
 
@@ -271,6 +281,7 @@ class FormStore implements FormContextValue
             ,filterParam: form.filterParam
             ,orderParam: form.orderParam
             ,projectionLabels: labels
+            ,projectionDefaults: projectionDefaults(form)
             ,dateModified: form.dateModified
             };
 
