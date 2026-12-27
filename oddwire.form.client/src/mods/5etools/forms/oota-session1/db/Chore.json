@@ -1,0 +1,148 @@
+{
+  "tableName": "Chore",
+  "primaryKey": "d20",
+  "schema": [
+    {
+      "type": "text",
+      "param": "d20",
+      "label": "d20"
+    },
+    {
+      "type": "text",
+      "param": "label",
+      "label": "Label"
+    },
+    {
+      "type": "text",
+      "param": "chore",
+      "label": "Chore"
+    },
+    {
+      "type": "text",
+      "param": "description",
+      "label": "Description"
+    }
+  ],
+  "rows": [
+    {
+      "d20": "1",
+      "label": "1 — Waste-Cistern Duty",
+      "chore": "Waste-Cistern Duty",
+      "description": "Scrape out the communal waste pits and carry leaking buckets to the cavern edge under constant guard."
+    },
+    {
+      "d20": "2",
+      "label": "2 — Spider-Carrion Disposal",
+      "chore": "Spider-Carrion Disposal",
+      "description": "Cut rotting meat from giant-spider remains and throw unusable pieces into the webs below."
+    },
+    {
+      "d20": "3",
+      "label": "3 — Web Clearing",
+      "chore": "Web Clearing",
+      "description": "Remove thick, sticky webbing from walkways while live spiders remain uncomfortably close."
+    },
+    {
+      "d20": "4",
+      "label": "4 — Quaggoth Pen Scrubbing",
+      "chore": "Quaggoth Pen Scrubbing",
+      "description": "Clean blood, fur and filth from the quaggoth sleeping quarters while its occupants watch."
+    },
+    {
+      "d20": "5",
+      "label": "5 — Corpse Retrieval",
+      "chore": "Corpse Retrieval",
+      "description": "Recover a dead prisoner, guard or animal from a dangerous ledge and strip anything the Drow consider valuable."
+    },
+    {
+      "d20": "6",
+      "label": "6 — Water Hauling",
+      "chore": "Water Hauling",
+      "description": "Carry heavy containers from the waterfall or cistern across narrow, slippery bridges."
+    },
+    {
+      "d20": "7",
+      "label": "7 — Refuse Sorting",
+      "chore": "Refuse Sorting",
+      "description": "Separate spoiled food, broken equipment, bones, cloth and metal scraps for reuse or disposal."
+    },
+    {
+      "d20": "8",
+      "label": "8 — Fungus Harvesting",
+      "chore": "Fungus Harvesting",
+      "description": "Gather edible mushrooms from damp shelves where poisonous and useful varieties grow together."
+    },
+    {
+      "d20": "9",
+      "label": "9 — Fire Beetle Tending",
+      "chore": "Fire Beetle Tending",
+      "description": "Feed, clean and relocate the glowing beetles used to illuminate the outpost."
+    },
+    {
+      "d20": "10",
+      "label": "10 — Rope and Web Spinning",
+      "chore": "Rope and Web Spinning",
+      "description": "Twist spider silk and fungal fibres into cords, bindings and repair material."
+    },
+    {
+      "d20": "11",
+      "label": "11 — Barracks Cleaning",
+      "chore": "Barracks Cleaning",
+      "description": "Sweep floors, polish equipment and clean beneath bunks while guards supervise intermittently."
+    },
+    {
+      "d20": "12",
+      "label": "12 — Armour Maintenance",
+      "chore": "Armour Maintenance",
+      "description": "Remove rust, blood and webbing from armour, shields and weapon fittings without being trusted with complete weapons."
+    },
+    {
+      "d20": "13",
+      "label": "13 — Kitchen Preparation",
+      "chore": "Kitchen Preparation",
+      "description": "Chop fungus, clean utensils, portion rations and prepare basic meals for prisoners or guards."
+    },
+    {
+      "d20": "14",
+      "label": "14 — Storeroom Inventory",
+      "chore": "Storeroom Inventory",
+      "description": "Move, count and stack crates, food, tools and confiscated prisoner possessions."
+    },
+    {
+      "d20": "15",
+      "label": "15 — Bridge Maintenance",
+      "chore": "Bridge Maintenance",
+      "description": "Replace boards, tighten ropes and inspect supports along the suspended walkways."
+    },
+    {
+      "d20": "16",
+      "label": "16 — Lift-Cable Maintenance",
+      "chore": "Lift-Cable Maintenance",
+      "description": "Oil the hoist, inspect ropes, clear the shaft and help test the freight platform."
+    },
+    {
+      "d20": "17",
+      "label": "17 — Receiving Cargo",
+      "chore": "Receiving Cargo",
+      "description": "Unload supplies from the lift while guards are distracted by manifests, animals and arguments."
+    },
+    {
+      "d20": "18",
+      "label": "18 — Officer-Quarters Service",
+      "chore": "Officer-Quarters Service",
+      "description": "Carry food, water or cleaned clothing into areas normally inaccessible to prisoners."
+    },
+    {
+      "d20": "19",
+      "label": "19 — Skilled Workshop Duty",
+      "chore": "Skilled Workshop Duty",
+      "description": "Repair tools, sharpen kitchen implements, patch leather or construct simple equipment under loose supervision."
+    },
+    {
+      "d20": "20",
+      "label": "20 — Kitchen Cook",
+      "chore": "Kitchen Cook",
+      "description": "Prepare the main meal in relative warmth, with access to knives, fire, food, containers and guard gossip."
+    }
+  ]
+}
