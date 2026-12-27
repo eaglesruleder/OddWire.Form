@@ -1,7 +1,7 @@
 {
   "formId": "5e550001-0001-4001-8001-000000000001",
   "label": "OotA - Chapter 1: Five Days in Velkynvelve",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "displayParam": [
     "sessionDate",
     "playersPresent"
@@ -657,38 +657,6 @@
                       ]
                     }
                   ]
-                },
-                {
-                  "type": "label",
-                  "param": "d2ChoresHead",
-                  "label": "Chores",
-                  "labelHeading": "h3"
-                },
-                {
-                  "type": "looper",
-                  "param": "d2Chores",
-                  "addRows": true,
-                  "controls": [
-                    {
-                      "type": "text",
-                      "param": "character",
-                      "label": "Character",
-                      "stacked": true,
-                      "cellClassName": "sm-col-5"
-                    },
-                    {
-                      "type": "dropdown",
-                      "param": "task",
-                      "label": "Task",
-                      "stacked": true,
-                      "cellClassName": "sm-col-7",
-                      "dbOptions": {
-                        "table": "Chore",
-                        "valueParam": "d20",
-                        "labelParam": "label"
-                      }
-                    }
-                  ]
                 }
               ],
               "labelHeading": "h4"
@@ -793,11 +761,89 @@
               "labelHeading": "h4"
             },
             {
+              "type": "label",
+              "param": "d2ChoresHead",
+              "label": "Character Chores",
+              "labelHeading": "h4"
+            },
+            {
+              "type": "looper",
+              "param": "d2Chores",
+              "addRows": true,
+              "controls": [
+                {
+                  "type": "text",
+                  "param": "character",
+                  "cellClassName": "sm-col-5"
+                },
+                {
+                  "type": "dropdown",
+                  "param": "task",
+                  "cellClassName": "sm-col-7",
+                  "dbOptions": {
+                    "table": "Chore",
+                    "valueParam": "d20",
+                    "labelParam": "label"
+                  }
+                }
+              ],
+              "value": [
+                {
+                  "controls": [
+                    {
+                      "param": "character",
+                      "value": "Gregory"
+                    },
+                    {
+                      "param": "task",
+                      "value": "20"
+                    }
+                  ]
+                },
+                {
+                  "controls": [
+                    {
+                      "param": "character",
+                      "value": "Javert"
+                    },
+                    {
+                      "param": "task",
+                      "value": "14"
+                    }
+                  ]
+                },
+                {
+                  "controls": [
+                    {
+                      "param": "character",
+                      "value": "Victor"
+                    },
+                    {
+                      "param": "task",
+                      "value": "3"
+                    }
+                  ]
+                },
+                {
+                  "controls": [
+                    {
+                      "param": "character",
+                      "value": "Leandros"
+                    },
+                    {
+                      "param": "task",
+                      "value": "11"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "type": "textarea",
               "param": "d2Notes",
               "label": "DM Notes — Day 2",
               "rows": 4,
-              "value": "Ront STR&CON saved, Buppido failed SoH\nGregory (20) Kitchen prep - Dedicated to cooking (creates distraction)\nJavert (14) Storeroom - Finds belongings, takes 2x Holy Symbols & Theives Tools\nVictor (3) Web clearing - Harvests 50ft Spider Silk Rope (Immune B&P, 8tonne capacity)\nLeandros (11) Barracks Cleaning - Pers Sarith for buddies, Perc overhears south path\nThen Gregory fails Acrobatics, falls in Web saved by Victor"
+              "value": "Ront STR&CON saved, Buppido failed SoH\nGregory - Dedicated to cooking (creates distraction)\nJavert - Finds belongings, takes 2x Holy Symbols & Theives Tools\nVictor - Harvests 50ft Spider Silk Rope (Immune B&P, 8tonne capacity)\nLeandros - Pers Sarith for buddies, Perc overhears south path\nThen Gregory fails Acrobatics, falls in Web saved by Victor"
             }
           ]
         },
@@ -1340,38 +1386,6 @@
                       ]
                     }
                   ]
-                },
-                {
-                  "type": "label",
-                  "param": "d4ChoresHead",
-                  "label": "Chores",
-                  "labelHeading": "h3"
-                },
-                {
-                  "type": "looper",
-                  "param": "d4Chores",
-                  "addRows": true,
-                  "controls": [
-                    {
-                      "type": "text",
-                      "param": "character",
-                      "label": "Character",
-                      "stacked": true,
-                      "cellClassName": "sm-col-5"
-                    },
-                    {
-                      "type": "dropdown",
-                      "param": "task",
-                      "label": "Task",
-                      "stacked": true,
-                      "cellClassName": "sm-col-7",
-                      "dbOptions": {
-                        "table": "Chore",
-                        "valueParam": "d20",
-                        "labelParam": "label"
-                      }
-                    }
-                  ]
                 }
               ],
               "labelHeading": "h4"
@@ -1609,25 +1623,108 @@
               "labelHeading": "h4"
             },
             {
+              "type": "label",
+              "param": "d4ChoresHead",
+              "label": "Character Chores",
+              "labelHeading": "h4"
+            },
+            {
+              "type": "looper",
+              "param": "d4Chores",
+              "addRows": true,
+              "controls": [
+                {
+                  "type": "text",
+                  "param": "character",
+                  "cellClassName": "sm-col-5"
+                },
+                {
+                  "type": "dropdown",
+                  "param": "task",
+                  "cellClassName": "sm-col-7",
+                  "dbOptions": {
+                    "table": "Chore",
+                    "valueParam": "d20",
+                    "labelParam": "label"
+                  }
+                }
+              ],
+              "value": [
+                {
+                  "controls": [
+                    {
+                      "param": "character",
+                      "value": "Gregory"
+                    },
+                    {
+                      "param": "task",
+                      "value": "20"
+                    }
+                  ]
+                },
+                {
+                  "controls": [
+                    {
+                      "param": "character",
+                      "value": "Edith"
+                    },
+                    {
+                      "param": "task",
+                      "value": "8"
+                    }
+                  ]
+                },
+                {
+                  "controls": [
+                    {
+                      "param": "character",
+                      "value": "Javert"
+                    },
+                    {
+                      "param": "task",
+                      "value": "12"
+                    }
+                  ]
+                },
+                {
+                  "controls": [
+                    {
+                      "param": "character",
+                      "value": "Victor"
+                    },
+                    {
+                      "param": "task",
+                      "value": "11"
+                    }
+                  ]
+                },
+                {
+                  "controls": [
+                    {
+                      "param": "character",
+                      "value": "Leandros"
+                    },
+                    {
+                      "param": "task",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "type": "textarea",
               "param": "d4Notes",
               "label": "DM Notes — Day 4",
               "rows": 4,
-              "value": "Gregory - Cooks successfully, creates distraction\nEldith (player standin) - Identifies safe vs poisonous mushrooms, poisons days food\nVictor, Javert, Leandos - Work together to collect starting equipment\nLeandros - Sees Jorlan walk around Shoor to make them look away from chars"
+              "value": "Gregory - Cooks successfully, creates distraction\nEldith (player standin) - Identifies safe vs poisonous mushrooms, poisons days food\nVictor, Javert, Leandos - Work together to collect starting equipment\nLeandros - Sees Jorlan walk around Shoor to make them look away from chars\nJarvin - IRL notices the Chasme drone bg noise."
             },
             {
-              "type": "collapsible",
-              "param": "d4GreatishEscapeSec",
+              "type": "textarea",
+              "param": "d4GreatishEscape",
               "label": "The Greatish Escape",
-              "labelHeading": "h4",
-              "controls": [
-                {
-                  "type": "textarea",
-                  "param": "d4GreatishEscape",
-                  "label": "Scene",
-                  "rows": 6
-                }
-              ]
+              "rows": 6,
+              "value": "Eldith breaks into the kitchen to get spices. On the way back, she trips on the rickety bridge alerting Ilvara, Shoor and Asha who approach the pen.\nAll regular guards fail DC and are poisoned / incapacitated. Ilvaras pissed.\nA Chasme and a Vrock arrive fighting, crashing into prisoner pen gate and pinning Ilvara.\nCombat starts. Ilvara eventually fails Chasme DC, falls unconscious. Asha commands Giant Spider to take her to safety. Remaining Chasme and Vrock enter the cave."
             }
           ]
         },

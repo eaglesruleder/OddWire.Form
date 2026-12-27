@@ -133,7 +133,7 @@
     },
     {
       "param": "d2Notes",
-      "value": "Ront STR&CON saved, Buppido failed SoH\nGregory (20) Kitchen prep - Dedicated to cooking (creates distraction)\nJavert (14) Storeroom - Finds belongings, takes 2x Holy Symbols & Theives Tools\nVictor (3) Web clearing - Harvests 50ft Spider Silk Rope (Immune B&P, 8tonne capacity)\nLeandros (11) Barracks Cleaning - Pers Sarith for buddies, Perc overhears south path\nThen Gregory fails Acrobatics, falls in Web saved by Victor"
+      "value": "Ront STR&CON saved, Buppido failed SoH\nGregory - Dedicated to cooking (creates distraction)\nJavert - Finds belongings, takes 2x Holy Symbols & Theives Tools\nVictor - Harvests 50ft Spider Silk Rope (Immune B&P, 8tonne capacity)\nLeandros - Pers Sarith for buddies, Perc overhears south path\nThen Gregory fails Acrobatics, falls in Web saved by Victor"
     },
     {
       "param": "d3Escape",
@@ -534,7 +534,7 @@
     },
     {
       "param": "d4Notes",
-      "value": "Gregory - Cooks successfully, creates distraction\nEldith (player standin) - Identifies safe vs poisonous mushrooms, poisons days food\nVictor, Javert, Leandos - Work together to collect starting equipment\nLeandros - Sees Jorlan walk around Shoor to make them look away from chars"
+      "value": "Gregory - Cooks successfully, creates distraction\nEldith (player standin) - Identifies safe vs poisonous mushrooms, poisons days food\nVictor, Javert, Leandos - Work together to collect starting equipment\nLeandros - Sees Jorlan walk around Shoor to make them look away from chars\nJarvin - IRL notices the Chasme drone bg noise."
     },
     {
       "param": "d5Progress",
@@ -543,6 +543,128 @@
     {
       "param": "d5Notes",
       "value": "Never occurred, players broke out night before."
+    },
+    {
+      "param": "d4Chores",
+      "value": [
+        {
+          "controls": [
+            {
+              "param": "character",
+              "value": "Gregory"
+            },
+            {
+              "param": "task",
+              "value": "20"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "character",
+              "value": "Edith"
+            },
+            {
+              "param": "task",
+              "value": "8"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "character",
+              "value": "Javert"
+            },
+            {
+              "param": "task",
+              "value": "12"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "character",
+              "value": "Victor"
+            },
+            {
+              "param": "task",
+              "value": "11"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "character",
+              "value": "Leandros"
+            },
+            {
+              "param": "task",
+              "value": "12"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "param": "d2Chores",
+      "value": [
+        {
+          "controls": [
+            {
+              "param": "character",
+              "value": "Gregory"
+            },
+            {
+              "param": "task",
+              "value": "20"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "character",
+              "value": "Javert"
+            },
+            {
+              "param": "task",
+              "value": "14"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "character",
+              "value": "Victor"
+            },
+            {
+              "param": "task",
+              "value": "3"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "character",
+              "value": "Leandros"
+            },
+            {
+              "param": "task",
+              "value": "11"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "param": "d4GreatishEscape",
+      "value": "Eldith breaks into the kitchen to get spices. On the way back, she trips on the rickety bridge alerting Ilvara, Shoor and Asha who approach the pen.\nAll regular guards fail DC and are poisoned / incapacitated. Ilvaras pissed.\nA Chasme and a Vrock arrive fighting, crashing into prisoner pen gate and pinning Ilvara.\nCombat starts. Ilvara eventually fails Chasme DC, falls unconscious. Asha commands Giant Spider to take her to safety. Remaining Chasme and Vrock enter the cave."
     }
   ],
   "instanceId": "bc56770a-d33b-4067-b5a1-e7decbfc105a",
