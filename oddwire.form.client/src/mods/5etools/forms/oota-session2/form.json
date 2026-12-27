@@ -1,7 +1,7 @@
 {
   "formId": "b61ec5ff-a7fb-4d4a-97e2-5a199662bf13",
   "label": "OotA - Chapter 2: Into Darkness",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "displayParam": [
     "sessionDate",
     "playersPresent"
@@ -704,19 +704,13 @@
       "label": "Statblocks",
       "controls": [
         {
-          "type": "textarea",
-          "param": "statblockNote",
-          "label": "Session Roster",
-          "rows": 2
-        },
-        {
           "type": "tab",
-          "param": "tabStatblockCreatures",
-          "label": "Creatures",
+          "param": "tabStatblockFungi",
+          "label": "Fungi Cavern",
           "controls": [
             {
               "type": "looper",
-              "param": "creatureStatblocks",
+              "param": "fungiStatblocks",
               "addRows": true,
               "controls": [
                 {
@@ -784,13 +778,69 @@
                         "controls": [
                           {
                             "param": "monster",
-                            "value": "Carrion Crawler"
+                            "value": "Shrieker"
                           }
                         ]
                       }
                     }
                   ]
                 },
+                {
+                  "controls": [
+                    {
+                      "param": "statblock",
+                      "value": {
+                        "controls": [
+                          {
+                            "param": "monster",
+                            "value": "Carrion Crawler"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tab",
+          "param": "tabStatblockTrader",
+          "label": "Traders",
+          "controls": [
+            {
+              "type": "looper",
+              "param": "traderStatblocks",
+              "addRows": true,
+              "controls": [
+                {
+                  "type": "model",
+                  "param": "statblock",
+                  "src": "dnd5e.statblock",
+                  "controls": [
+                    {
+                      "type": "dropdown",
+                      "param": "monster",
+                      "stacked": true,
+                      "label": "Statblock",
+                      "dbOptions": {
+                        "table": "Monster",
+                        "valueParam": "monster",
+                        "labelParam": "name",
+                        "fill": "live"
+                      }
+                    },
+                    {
+                      "type": "image",
+                      "param": "image",
+                      "label": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              ],
+              "value": [
                 {
                   "controls": [
                     {
@@ -850,131 +900,6 @@
                       }
                     }
                   ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "tab",
-          "param": "tabStatblockNpcs",
-          "label": "NPCs",
-          "controls": [
-            {
-              "type": "looper",
-              "param": "npcStatblocks",
-              "addRows": true,
-              "controls": [
-                {
-                  "type": "model",
-                  "param": "statblock",
-                  "src": "dnd5e.statblock",
-                  "controls": [
-                    {
-                      "type": "dropdown",
-                      "param": "monster",
-                      "stacked": true,
-                      "label": "Statblock",
-                      "dbOptions": {
-                        "table": "Monster",
-                        "valueParam": "monster",
-                        "labelParam": "name",
-                        "fill": "live"
-                      }
-                    },
-                    {
-                      "type": "image",
-                      "param": "image",
-                      "label": "",
-                      "disabled": true
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "tab",
-          "param": "tabStatblockDrow",
-          "label": "The Drow",
-          "controls": [
-            {
-              "type": "looper",
-              "param": "drowStatblocks",
-              "addRows": true,
-              "controls": [
-                {
-                  "type": "model",
-                  "param": "statblock",
-                  "src": "dnd5e.statblock",
-                  "controls": [
-                    {
-                      "type": "dropdown",
-                      "param": "monster",
-                      "stacked": true,
-                      "label": "Statblock",
-                      "dbOptions": {
-                        "table": "Monster",
-                        "valueParam": "monster",
-                        "labelParam": "name",
-                        "fill": "live"
-                      }
-                    },
-                    {
-                      "type": "image",
-                      "param": "image",
-                      "label": "",
-                      "disabled": true
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "tab",
-          "param": "tabStatblockDemons",
-          "label": "The Demons",
-          "controls": [
-            {
-              "type": "looper",
-              "param": "demonStatblocks",
-              "addRows": true,
-              "controls": [
-                {
-                  "type": "model",
-                  "param": "statblock",
-                  "src": "dnd5e.statblock",
-                  "controls": [
-                    {
-                      "type": "dropdown",
-                      "param": "monster",
-                      "stacked": true,
-                      "label": "Statblock",
-                      "dbOptions": {
-                        "table": "Monster",
-                        "valueParam": "monster",
-                        "labelParam": "name",
-                        "fill": "live"
-                      }
-                    },
-                    {
-                      "type": "image",
-                      "param": "image",
-                      "label": "",
-                      "disabled": true
-                    }
-                  ],
-                  "value": {
-                    "controls": [
-                      {
-                        "param": "monster",
-                        "stacked": false
-                      }
-                    ]
-                  }
                 }
               ]
             }

@@ -85,6 +85,21 @@
                       }
                     }
                   ]
+                },
+                {
+                  "controls": [
+                    {
+                      "param": "statblock",
+                      "value": {
+                        "controls": [
+                          {
+                            "param": "monster",
+                            "value": "Shrieker"
+                          }
+                        ]
+                      }
+                    }
+                  ]
                 }
               ]
             }
