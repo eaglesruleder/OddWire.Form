@@ -38,7 +38,6 @@ export function ControlImage(props: ControlImageProps)
     const capturedId = captured?.id;
     const displayFullUrl = props.thumbfull && displayFull?.id === capturedId ? displayFull?.url : undefined;
     const src = captured ? displayFullUrl ?? captured.thumbnail : typeof value === 'string' ? value : undefined;
-    const zoomable = !!captured;
 
     const draw = normaliseDraw(props.draw);
     const showUpload = !draw || draw.allowUpload;
@@ -164,29 +163,19 @@ export function ControlImage(props: ControlImageProps)
 
     const onZoom = async () =>
     {
-        if (displayFullUrl)
-        {
-            setZoomUrl(displayFullUrl);
-            return;
-        }
-
-        if (captured)
-            setZoomUrl(await images.getObjectUrl(captured.id) ?? captured.thumbnail);
+        // a plain url is already the full image; a captured one may only be showing its thumbnail
+        setZoomUrl(captured && !displayFullUrl ? await images.getObjectUrl(captured.id) ?? captured.thumbnail : src);
     };
 
     return (
         <ControlBase {...props} readonly={undefined} stacked>
             {src
-            ?   zoomable
-                ?   <span className="image-display image-display-zoom">
-                        <img src={src} alt={props.label ?? props.param} className="image-display-img" onClick={() => void onZoom()} />
-                        <button type="button" className="image-zoom-badge" onClick={() => void onZoom()} aria-label={`Open full image ${props.label ?? props.param}`}>
-                            <ZoomInIcon />
-                        </button>
-                    </span>
-                :   <span className="image-display">
-                        <img src={src} alt={props.label ?? props.param} className="image-display-img" />
-                    </span>
+            ?   <span className="image-display image-display-zoom">
+                    <img src={src} alt={props.label ?? props.param} className="image-display-img" onClick={() => void onZoom()} />
+                    <button type="button" className="image-zoom-badge" onClick={() => void onZoom()} aria-label={`Open full image ${props.label ?? props.param}`}>
+                        <ZoomInIcon />
+                    </button>
+                </span>
             :   <span className="text-muted">{props.placeholder ?? 'No image'}</span>
             }
 
