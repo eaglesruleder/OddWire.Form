@@ -30,7 +30,11 @@ export type BundledValue = { param: string; path: string; value: unknown; image?
 
 export async function loadFormPackage(url: string): Promise<BundledFormPackage>
 {
-    const bytes = await (await fetch(url)).arrayBuffer();
+    const response = await fetch(url);
+    if (response.ok === false)
+        throw new Error(`Could not download the form package (${response.status})`);
+
+    const bytes = await response.arrayBuffer();
     checkPackageAssetNames(bytes);
     const zip = await JSZip.loadAsync(bytes);
     const formEntry = zip.file('form.json');

@@ -14,6 +14,9 @@ export function ContextsProvider({ children }: { children: ReactNode })
 {
     const [initialised, setInitialised] = useState(formStore.initialised && instanceStore.initialised && packageResourceStore.initialised && lookupStore.initialised && modelStore.initialised && pdfTemplateStore.initialised && formImageStore.initialised);
 
+    const [failed, setFailed] = useState(false);
+    const [attempt, setAttempt] = useState(0);
+
     useEffect(() =>
     {
         let active = true;
@@ -31,15 +34,26 @@ export function ContextsProvider({ children }: { children: ReactNode })
 
             if (active)
                 setInitialised(true);
-        })();
+        })().catch(error =>
+        {
+            console.error('Could not open the saved data', error);
+            if (active)
+                setFailed(true);
+        });
 
         return () => { active = false; };
-    }, []);
+    }, [attempt]);
 
     if (!initialised)
         return (
             <StripLayout title="OddWire Forms">
-                <div className="center">Initialising…</div>
+                {failed
+                ?   <div className="center" role="alert">
+                        <p>Something went wrong while opening your saved data.</p>
+                        <button type="button" className="btn btn-outline-primary" onClick={() => { setFailed(false); setAttempt(value => value + 1); }}>Try again</button>
+                    </div>
+                :   <div className="center">Initialising…</div>
+                }
             </StripLayout>
             );
 

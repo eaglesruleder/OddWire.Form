@@ -21,6 +21,16 @@ import ootaSession1PackageUrl from '../mods/5etools/forms/oota-session1.zip?url'
 import spellCardPackageUrl from '../mods/5etools/forms/spell-card.zip?url';
 
 const INDEX_KEY = 'index';
+const PENDING_DEFAULTS_KEY = 'pending-defaults';
+
+// Intent: package urls carry a build hash, so a download still owed after an app update is remembered by name
+const defaultPackages: Record<string, string> =
+    {resume: resumePackageUrl
+    ,about: aboutPackageUrl
+    ,'monster-card': monsterCardPackageUrl
+    ,'oota-session1': ootaSession1PackageUrl
+    ,'spell-card': spellCardPackageUrl
+    };
 
 const storage = localforage.createInstance({ name: 'oddwire.form', storeName: 'forms' });
 
@@ -67,6 +77,7 @@ function sameLabels(a: Record<string, string> | undefined, b: Record<string, str
 export type FormContextValue = {
     getForm: (formId: string) => Promise<FormDefinition | undefined>;
     list: () => FormIndexEntry[];
+    pendingDefaults?: string[];   // starter forms that could not be installed yet
     saveForm: (form: FormDefinition) => Promise<string>;
     restoreForm?: (formId: string, previous?: FormDefinition) => Promise<void>;
     deleteForm: (formId: string) => Promise<void>;
@@ -76,6 +87,7 @@ class FormStore implements FormContextValue
 {
     initialised = false;
     index: FormIndexEntry[] = [];
+    pendingDefaults: string[] = [];
 
     private opening?: Promise<void>;
 
@@ -96,14 +108,8 @@ class FormStore implements FormContextValue
         this.index = await storage.getItem<FormIndexEntry[]>(INDEX_KEY) ?? [];
         await modelStore.migrateLegacy(new Set(this.index.map(entry => entry.formId)));
 
-        if (this.index.length === 0)
-        {
-            await this.installDefaultPackage(resumePackageUrl);
-            await this.installDefaultPackage(aboutPackageUrl);
-            await this.installDefaultPackage(monsterCardPackageUrl);
-            await this.installDefaultPackage(ootaSession1PackageUrl);
-            await this.installDefaultPackage(spellCardPackageUrl);
-        }
+        const pending = await storage.getItem<string[]>(PENDING_DEFAULTS_KEY) ?? [];
+        await this.installDefaults(this.index.length === 0 ? Object.keys(defaultPackages) : pending);
 
         this.initialised = true;
     }
@@ -194,6 +200,33 @@ class FormStore implements FormContextValue
                 : 'Form deletion failed; package registration was restored', { cause: error });
         }
     });
+
+    // Intent: a starter form that fails to download must not block the app or the other forms. Each gets a second try now,
+    // and whatever is still missing is retried on the next launch.
+    private installDefaults = async (names: string[]): Promise<void> =>
+    {
+        const known = names.filter(name => Object.hasOwn(defaultPackages, name));
+        this.pendingDefaults = known;
+        if (known.length > 0)
+            await storage.setItem(PENDING_DEFAULTS_KEY, known);
+
+        for (const name of [...known, ...known])
+        {
+            if (!this.pendingDefaults.includes(name))
+                continue;
+            try
+            {
+                await this.installDefaultPackage(defaultPackages[name]);
+            }
+            catch (error)
+            {
+                console.warn(`Could not install the starter form "${name}"`, error);
+                continue;
+            }
+            this.pendingDefaults = this.pendingDefaults.filter(entry => entry !== name);
+            await storage.setItem(PENDING_DEFAULTS_KEY, this.pendingDefaults);
+        }
+    };
 
     private installDefaultPackage = async (url: string): Promise<void> =>
     {

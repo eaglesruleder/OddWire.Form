@@ -16,7 +16,7 @@ import './landing.css';
 
 export function LandingPage()
 {
-    const { list: listForms, deleteForm } = useContext(FormContext);
+    const { list: listForms, deleteForm, pendingDefaults = [] } = useContext(FormContext);
     const { list: listInstances, deleteInstance, deleteFormInstances } = useContext(InstanceContext);
     const { deleteTemplate } = useContext(PdfTemplateContext);
     const images = useContext(FormImageContext);
@@ -139,6 +139,12 @@ export function LandingPage()
     return (
         <StripLayout left="⚙" leftLink="/settings" title="OddWire Forms">
             <div className="text-muted mb-3">Select a form</div>
+
+            {pendingDefaults.length > 0 &&
+            <div className="alert alert-warning" role="status">
+                Some starter forms couldn't be downloaded. Reload the page to try again.
+            </div>
+            }
 
             <div className="d-flex flex-column gap-2">
                 {forms.map(form =>

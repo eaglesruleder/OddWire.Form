@@ -5,7 +5,7 @@
     {
       "type": "collapsible",
       "param": "statblockItem",
-      "label": "{name}",
+      "label": "{name?\"{name}\":\"{monster}\"}",
       "icon": "{image}",
       "controls": [
         {
@@ -23,7 +23,7 @@
                 "table": "Monster",
                 "valueParam": "monster",
                 "labelParam": "name",
-                "fill": true
+                "fill": "live"
               }
             },
             {

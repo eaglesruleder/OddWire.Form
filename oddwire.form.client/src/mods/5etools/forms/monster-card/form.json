@@ -1,7 +1,7 @@
 {
   "formId": "44444444-4444-4444-8444-444444444444",
   "label": "Monster Reference Card",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "displayParam": [
     "name",
     "hp",

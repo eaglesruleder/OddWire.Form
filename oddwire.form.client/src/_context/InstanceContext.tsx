@@ -7,6 +7,8 @@ import { formStore, paramList } from './FormContext';
 import { upsert } from './storeUtils';
 import { migrateModelRows } from './migrateModelRows';
 import { modelStore } from './ModelContext';
+import { lookupStore } from './LookupContext';
+import { dropLiveCopies } from '../_components/controllist/lookup/dropLiveCopies';
 import { templateHasParam } from '../_components/controllist/models/templateHasParam';
 import { SPELL_GROUPS, upgradeSpellcasting } from '../mods/5etools/upgradeSpellcasting';
 import testInstance from './data/instances/testinstance.json';
@@ -71,14 +73,19 @@ class InstanceStore implements InstanceContextValue
         if (migration && migration.version === form?.version)
             current = await this.keepMigrated(instanceId, migration.version, current, migrateModelRows(current, migration));
 
-        const upgraded = upgradeSpellcasting(current);
-        if (upgraded !== current && form)
+        if (form)
         {
             await modelStore.resources.initialise();
             await modelStore.initialise();
+            await lookupStore.initialise();
+            const models = modelStore.get(form.formId);
+
             // Intent: a sheet's statblock template can update later than the app; regrouping before then would hide its spells
-            if (templateHasParam(form.controls, modelStore.get(form.formId), SPELL_GROUPS))
+            const upgraded = upgradeSpellcasting(current);
+            if (upgraded !== current && templateHasParam(form.controls, models, SPELL_GROUPS))
                 current = await this.keepMigrated(instanceId, SPELL_GROUPS, current, upgraded);
+
+            current = await this.keepMigrated(instanceId, 'liveCopies', current, dropLiveCopies(current, form.controls, models, lookupStore.get(form.formId)));
         }
         return compressDuplicates(current);
     };
