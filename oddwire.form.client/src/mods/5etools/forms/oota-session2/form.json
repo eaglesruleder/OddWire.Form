@@ -1,7 +1,7 @@
 {
   "formId": "b61ec5ff-a7fb-4d4a-97e2-5a199662bf13",
   "label": "OotA - Chapter 2: Into Darkness",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "displayParam": [
     "sessionDate",
     "playersPresent"
@@ -54,13 +54,47 @@
         {
           "type": "tab",
           "param": "tabEncounter1",
-          "label": "Encounter 1",
+          "label": "Leg 1",
           "controls": [
             {
               "type": "textarea",
               "param": "d1Progress",
               "label": "Summary",
-              "rows": 2
+              "rows": 6,
+              "value": "Navigate the Fungi caverns of the Underdark and identify rations are important to survival.\nA Carrion Crawler lurks in the roof, walls and shadows.\nCamping triggers Topsy & Turvy into Wererats who scurry through everyone's possessions to steal food.\nAs they escape they navigate past Violet Fungi and Shriekers that call in a Gas Spore."
+            },
+            {
+              "type": "model",
+              "param": "leg1Statblock",
+              "src": "dnd5e.statblock",
+              "controls": [
+                {
+                  "type": "dropdown",
+                  "param": "monster",
+                  "stacked": true,
+                  "label": "Statblock",
+                  "dbOptions": {
+                    "table": "Monster",
+                    "valueParam": "monster",
+                    "labelParam": "name",
+                    "fill": "live"
+                  }
+                },
+                {
+                  "type": "image",
+                  "param": "image",
+                  "label": "",
+                  "disabled": true
+                }
+              ],
+              "value": {
+                "controls": [
+                  {
+                    "param": "monster",
+                    "value": "Wererat"
+                  }
+                ]
+              }
             },
             {
               "type": "label",
@@ -269,13 +303,14 @@
         {
           "type": "tab",
           "param": "tabEncounter2",
-          "label": "Encounter 2",
+          "label": "Leg 2",
           "controls": [
             {
               "type": "textarea",
               "param": "encounter2Summary",
               "label": "Summary",
-              "rows": 2
+              "rows": 3,
+              "value": "A rockfall leads the players into the Oozing Temple"
             },
             {
               "type": "label",
@@ -484,13 +519,14 @@
         {
           "type": "tab",
           "param": "tabEncounter3",
-          "label": "Encounter 3",
+          "label": "Leg 3",
           "controls": [
             {
               "type": "textarea",
               "param": "encounter3Summary",
               "label": "Summary",
-              "rows": 2
+              "rows": 4,
+              "value": "Players encounter traders on their travels. One is affected by madness and can't take anything seriously; a trait VERY unusual for a Duergar.\nBy requirement or after camping, a Lava Swell erupts threatening the players, NPCs and/or Traders"
             },
             {
               "type": "label",

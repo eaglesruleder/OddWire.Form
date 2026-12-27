@@ -121,6 +121,10 @@
                   }
                 ]
               }
+            },
+            {
+              "param": "dmNotes",
+              "value": "Domesticated with saddle and open, empty saddle pack"
             }
           ]
         }
@@ -245,6 +249,10 @@
                   }
                 ]
               }
+            },
+            {
+              "param": "dmNotes",
+              "value": "Carrying (17): Statue of Lolth (100gp)\nMadness (86): I can't take anything seriously. The more serious the situation, the funnier I find it."
             }
           ]
         },
@@ -318,6 +326,10 @@
                   ]
                 }
               ]
+            },
+            {
+              "param": "dmNotes",
+              "value": "Goods: (12)x10gp, (15)x10gp, (11)x10gp\nTotal tradeable: 76gp of goods"
             }
           ]
         }
