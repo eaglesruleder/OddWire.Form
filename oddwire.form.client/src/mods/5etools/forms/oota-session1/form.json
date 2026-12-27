@@ -1,7 +1,7 @@
 {
   "formId": "5e550001-0001-4001-8001-000000000001",
   "label": "OotA - Chapter 1: Five Days in Velkynvelve",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "displayParam": [
     "sessionDate",
     "playersPresent"
@@ -662,6 +662,84 @@
               "labelHeading": "h4"
             },
             {
+              "type": "label",
+              "param": "d2ChoresHead",
+              "label": "Character Chores",
+              "labelHeading": "h4"
+            },
+            {
+              "type": "looper",
+              "param": "d2Chores",
+              "addRows": true,
+              "controls": [
+                {
+                  "type": "text",
+                  "param": "character",
+                  "cellClassName": "sm-col-5"
+                },
+                {
+                  "type": "dropdown",
+                  "param": "task",
+                  "cellClassName": "sm-col-7",
+                  "dbOptions": {
+                    "table": "Chore",
+                    "valueParam": "d20",
+                    "labelParam": "label"
+                  }
+                }
+              ],
+              "value": [
+                {
+                  "controls": [
+                    {
+                      "param": "character",
+                      "value": "Gregory"
+                    },
+                    {
+                      "param": "task",
+                      "value": "20"
+                    }
+                  ]
+                },
+                {
+                  "controls": [
+                    {
+                      "param": "character",
+                      "value": "Javert"
+                    },
+                    {
+                      "param": "task",
+                      "value": "14"
+                    }
+                  ]
+                },
+                {
+                  "controls": [
+                    {
+                      "param": "character",
+                      "value": "Victor"
+                    },
+                    {
+                      "param": "task",
+                      "value": "3"
+                    }
+                  ]
+                },
+                {
+                  "controls": [
+                    {
+                      "param": "character",
+                      "value": "Leandros"
+                    },
+                    {
+                      "param": "task",
+                      "value": "11"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "type": "collapsible",
               "param": "d2EveningSec",
               "label": "Evening — Strength, Submission and Leadership",
@@ -759,84 +837,6 @@
                 }
               ],
               "labelHeading": "h4"
-            },
-            {
-              "type": "label",
-              "param": "d2ChoresHead",
-              "label": "Character Chores",
-              "labelHeading": "h4"
-            },
-            {
-              "type": "looper",
-              "param": "d2Chores",
-              "addRows": true,
-              "controls": [
-                {
-                  "type": "text",
-                  "param": "character",
-                  "cellClassName": "sm-col-5"
-                },
-                {
-                  "type": "dropdown",
-                  "param": "task",
-                  "cellClassName": "sm-col-7",
-                  "dbOptions": {
-                    "table": "Chore",
-                    "valueParam": "d20",
-                    "labelParam": "label"
-                  }
-                }
-              ],
-              "value": [
-                {
-                  "controls": [
-                    {
-                      "param": "character",
-                      "value": "Gregory"
-                    },
-                    {
-                      "param": "task",
-                      "value": "20"
-                    }
-                  ]
-                },
-                {
-                  "controls": [
-                    {
-                      "param": "character",
-                      "value": "Javert"
-                    },
-                    {
-                      "param": "task",
-                      "value": "14"
-                    }
-                  ]
-                },
-                {
-                  "controls": [
-                    {
-                      "param": "character",
-                      "value": "Victor"
-                    },
-                    {
-                      "param": "task",
-                      "value": "3"
-                    }
-                  ]
-                },
-                {
-                  "controls": [
-                    {
-                      "param": "character",
-                      "value": "Leandros"
-                    },
-                    {
-                      "param": "task",
-                      "value": "11"
-                    }
-                  ]
-                }
-              ]
             },
             {
               "type": "textarea",
@@ -1391,6 +1391,96 @@
               "labelHeading": "h4"
             },
             {
+              "type": "label",
+              "param": "d4ChoresHead",
+              "label": "Character Chores",
+              "labelHeading": "h4"
+            },
+            {
+              "type": "looper",
+              "param": "d4Chores",
+              "addRows": true,
+              "controls": [
+                {
+                  "type": "text",
+                  "param": "character",
+                  "cellClassName": "sm-col-5"
+                },
+                {
+                  "type": "dropdown",
+                  "param": "task",
+                  "cellClassName": "sm-col-7",
+                  "dbOptions": {
+                    "table": "Chore",
+                    "valueParam": "d20",
+                    "labelParam": "label"
+                  }
+                }
+              ],
+              "value": [
+                {
+                  "controls": [
+                    {
+                      "param": "character",
+                      "value": "Gregory"
+                    },
+                    {
+                      "param": "task",
+                      "value": "20"
+                    }
+                  ]
+                },
+                {
+                  "controls": [
+                    {
+                      "param": "character",
+                      "value": "Edith"
+                    },
+                    {
+                      "param": "task",
+                      "value": "8"
+                    }
+                  ]
+                },
+                {
+                  "controls": [
+                    {
+                      "param": "character",
+                      "value": "Javert"
+                    },
+                    {
+                      "param": "task",
+                      "value": "12"
+                    }
+                  ]
+                },
+                {
+                  "controls": [
+                    {
+                      "param": "character",
+                      "value": "Victor"
+                    },
+                    {
+                      "param": "task",
+                      "value": "11"
+                    }
+                  ]
+                },
+                {
+                  "controls": [
+                    {
+                      "param": "character",
+                      "value": "Leandros"
+                    },
+                    {
+                      "param": "task",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "type": "collapsible",
               "param": "d4MiddaySec",
               "label": "Midday — Jorlan's Manufactured Opening",
@@ -1621,96 +1711,6 @@
                 }
               ],
               "labelHeading": "h4"
-            },
-            {
-              "type": "label",
-              "param": "d4ChoresHead",
-              "label": "Character Chores",
-              "labelHeading": "h4"
-            },
-            {
-              "type": "looper",
-              "param": "d4Chores",
-              "addRows": true,
-              "controls": [
-                {
-                  "type": "text",
-                  "param": "character",
-                  "cellClassName": "sm-col-5"
-                },
-                {
-                  "type": "dropdown",
-                  "param": "task",
-                  "cellClassName": "sm-col-7",
-                  "dbOptions": {
-                    "table": "Chore",
-                    "valueParam": "d20",
-                    "labelParam": "label"
-                  }
-                }
-              ],
-              "value": [
-                {
-                  "controls": [
-                    {
-                      "param": "character",
-                      "value": "Gregory"
-                    },
-                    {
-                      "param": "task",
-                      "value": "20"
-                    }
-                  ]
-                },
-                {
-                  "controls": [
-                    {
-                      "param": "character",
-                      "value": "Edith"
-                    },
-                    {
-                      "param": "task",
-                      "value": "8"
-                    }
-                  ]
-                },
-                {
-                  "controls": [
-                    {
-                      "param": "character",
-                      "value": "Javert"
-                    },
-                    {
-                      "param": "task",
-                      "value": "12"
-                    }
-                  ]
-                },
-                {
-                  "controls": [
-                    {
-                      "param": "character",
-                      "value": "Victor"
-                    },
-                    {
-                      "param": "task",
-                      "value": "11"
-                    }
-                  ]
-                },
-                {
-                  "controls": [
-                    {
-                      "param": "character",
-                      "value": "Leandros"
-                    },
-                    {
-                      "param": "task",
-                      "value": "12"
-                    }
-                  ]
-                }
-              ]
             },
             {
               "type": "textarea",
