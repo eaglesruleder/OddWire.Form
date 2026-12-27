@@ -32,7 +32,7 @@ const walk = controls => controls.forEach(c =>
             pageBoxes.forEach(b => boxes.push({ param: c.param, x: b.x, y: b.y, w: b.w, h: b.h, align: b.align, valign: b.valign, fontSize: b.fontSize > 0 ? b.fontSize : defaultSize }));
     }
 
-    if (c.controls && ['tab', 'collapsible', 'popup', 'looper'].includes(c.type))
+    if (c.controls && ['tab', 'collapsible', 'popup', 'layoutColumn', 'looper'].includes(c.type))
         walk(c.controls);
 });
 walk(form.controls);

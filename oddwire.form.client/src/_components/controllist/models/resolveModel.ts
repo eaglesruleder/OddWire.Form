@@ -8,7 +8,7 @@ export type ModelMap = Readonly<Record<string, ModelDefinition>>;
 export type ModelPath = ReadonlyArray<string | undefined>;
 
 const MAX_MODEL_DEPTH = 32;
-const layouts = new Set(['tab', 'collapsible', 'popup', 'looper']);
+const layouts = new Set(['tab', 'collapsible', 'popup', 'layoutColumn', 'looper']);
 const leaves = new Set(['label', 'text', 'textarea', 'checkbox', 'calc', 'image', 'signature', 'radio', 'dropdown']);
 
 export function validateModel(value: unknown): asserts value is PackagedModelDefinition

@@ -4,3 +4,8 @@ export { mapMonster, mapMonsters, MONSTER_SCHEMA, MONSTER_TABLE } from './monste
 export type { MonsterRow, RawMonster } from './monsterMapper';
 export { monsterSets } from './monsterSets';
 export type { MonsterSet } from './monsterSets';
+export { SpellImportPopup } from './SpellImportPopup';
+export { SpellSetCatalog } from './SpellSetCatalog';
+export { mapSpell, mapSpells, SPELL_SCHEMA, SPELL_TABLE } from './spellMapper';
+export type { RawSpell, SpellRow } from './spellMapper';
+export { spellSets } from './spellSets';

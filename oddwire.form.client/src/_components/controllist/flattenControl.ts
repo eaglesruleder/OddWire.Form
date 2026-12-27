@@ -11,6 +11,7 @@ export function flattenControl(resolved: ControlDef, ctx: FlattenCtx): FlattenRe
         case 'tab':
         case 'collapsible':
         case 'popup':
+        case 'layoutColumn':
             ctx.recurse(resolved.controls);
             return undefined;
 

@@ -78,6 +78,27 @@ describe('LandingPage read-only forms', () =>
     });
 });
 
+describe('LandingPage groups', () =>
+{
+    it('lists uncategorised instances flat after the category groups', () =>
+    {
+        const grouped = (id: string, title: string, collection: string) => ({ ...instance(id, title), group: { collection } });
+        renderLanding({
+            forms: [{ formId: 'guide', label: 'Guide', groupParam: 'collection' }],
+            instances: { guide: [grouped('a', 'Loose', ''), grouped('b', 'Zed spell', 'Zed'), grouped('c', 'Abe spell', 'Abe')] },
+        });
+
+        expect(screen.queryByText(/Ungrouped/)).not.toBeInTheDocument();
+        expect(screen.queryByText('Zed spell')).not.toBeInTheDocument();
+
+        const abe = screen.getByRole('button', { name: /Abe/ });
+        const zed = screen.getByRole('button', { name: /Zed/ });
+        const loose = screen.getByText('Loose');
+        expect(abe.compareDocumentPosition(zed)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+        expect(zed.compareDocumentPosition(loose)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    });
+});
+
 describe('LandingPage deletes', () =>
 {
     it('lets selected instances be checked and deleted from an expanded form', async () =>

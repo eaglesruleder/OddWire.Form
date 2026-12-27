@@ -7,7 +7,7 @@ import type { LookupTable } from '../../_context';
 import { LookupContext, GLOBAL_SCOPE } from '../../_context';
 import { ControlTab } from '../../_components/controllist';
 import { ControlDropdown } from '../../_components/controllist/controls';
-import { MonsterImportPopup } from '../../mods/5etools';
+import { MonsterImportPopup, SpellImportPopup } from '../../mods/5etools';
 import { MONSTER_TABLE } from '../../mods/5etools/monsterMapper';
 import { lookupKeyParam } from '../../_context/lookupOverlay';
 import { SettingsPane } from '../SettingsPane';
@@ -169,6 +169,7 @@ export function DbManager()
             }
             <ImportFromFileButton onImport={onImport} label="Import" className="btn btn-outline-primary" />
             <MonsterImportPopup />
+            <SpellImportPopup />
         </>;
 
     return (

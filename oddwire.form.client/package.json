@@ -14,7 +14,8 @@
     "pr": "npm run lint && npm run test && npm run build",
     "preview": "vite preview",
     "preview:boxes": "node tools/box-preview.mjs",
-    "template:monster-card": "node tools/build-card-pair-template.mjs"
+    "template:monster-card": "node tools/build-card-pair-template.mjs",
+    "form:spell-card": "node tools/build-spell-card.mjs"
   },
   "exports": {
     ".": {

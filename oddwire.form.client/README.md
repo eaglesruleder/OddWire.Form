@@ -26,7 +26,7 @@ All persistence is browser-local through `localforage`. The server does not prov
 - `src/settings/` - DB Manager and Form Manager
 - `src/_components/layout/` - strip shell
 - `src/_components/controllist/` - renderer, lookup resolver, controls
-- `src/mods/5etools/` - monster data mapper/importer
+- `src/mods/5etools/` - monster and spell data mappers/importers
 - `public/style/` - global keyword CSS
 
 ## Commands

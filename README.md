@@ -15,8 +15,8 @@ Current behaviour:
   - (autosave enables after first save)
 - Radio and dropdown controls resolve from lookup tables
   - On selected, the object loads all additional info 
-- Layout controls support collapsibles, inline/root tabs, popups, and loopers
-- Settings include a global DB Manager, form install/refresh list, and 5etools monster import
+- Layout controls support collapsibles, inline/root tabs, popups, stacked columns, and loopers
+- Settings include a global DB Manager, form install/refresh list, and 5etools monster/spell import
 
 The ASP.NET Core project hosts the client and keeps the template `WeatherForecast` endpoint; there are no form/instance/lookup server endpoints yet.
 
@@ -47,7 +47,7 @@ The ASP.NET Core project hosts the client and keeps the template `WeatherForecas
 - `oddwire.form.client/src/form/` - route-driven form page
 - `oddwire.form.client/src/_components/controllist/` - dynamic renderer, lookup option resolver, and controls
 - `oddwire.form.client/src/settings/` - DB Manager and Form Manager
-- `oddwire.form.client/src/mods/5etools/` - bundled monster data importer
+- `oddwire.form.client/src/mods/5etools/` - bundled monster and spell data importers
 - `oddwire.form.client/public/style/` - global keyword CSS
 
 ---

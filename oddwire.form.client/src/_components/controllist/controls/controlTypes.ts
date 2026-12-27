@@ -166,6 +166,10 @@ export type TabControlDef = ControlDefBase<'tab'> & {
 export type PopupControlDef = ControlDefBase<'popup'> & {
     controls: ControlDef[];
     };
+// Intent: layout-only — stacks its controls in one grid cell; children stay in the parent's value scope
+export type LayoutColumnControlDef = ControlDefBase<'layoutColumn'> & {
+    controls: ControlDef[];
+    };
 export type LooperControlDef = ControlDefBase<'looper', LooperRowInstance[]> & {
     controls: ControlDef[];
     addRows?: boolean;
@@ -188,6 +192,7 @@ export type ControlDef =
     | CollapsibleControlDef
     | TabControlDef
     | PopupControlDef
+    | LayoutColumnControlDef
     | LooperControlDef
     | ModelControlDef;
 

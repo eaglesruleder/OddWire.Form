@@ -3,6 +3,9 @@
   border-top: 1px solid var(--bs-border-color);
 }
 
+/* Intent: uncategorised rows sit level with the group headers, not indented under one */
+.instance-list-ungrouped { margin-left: 0; }
+
 .instance-row-wrap {
   border-bottom: 1px solid var(--bs-border-color);
 }

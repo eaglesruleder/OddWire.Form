@@ -83,6 +83,7 @@ function resolveSeedLookups(instance: FormInstance, controls: ControlDef[], tabl
                 case 'collapsible':
                 case 'tab':
                 case 'popup':
+                case 'layoutColumn':
                     walk(control.controls);
                     break;
                 case 'looper':

@@ -7,6 +7,10 @@
   border-bottom: 1px solid var(--border);
   background: var(--bg-panel);
 }
+@media (max-width: 575px) {
+  .settings-pane-header { flex-wrap: wrap; }
+}
+.settings-pane-header .btn { white-space: nowrap; }
 .settings-pane-toggle {
   padding: 4px 0;
   border: 0;

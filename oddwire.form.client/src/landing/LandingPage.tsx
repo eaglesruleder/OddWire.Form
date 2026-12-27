@@ -392,24 +392,24 @@ function InstanceList({
             </div>
             }
 
-            {groups.map(group =>
-                groupParams.length > 0
-                ?   <div key={group.label} className="d-flex flex-column gap-1">
+            {groups.map(({ label, instances: members }) =>
+                label !== undefined
+                ?   <div key={label} className="d-flex flex-column gap-1">
                         <Button
                             size="sm"
                             variant="outline-secondary"
                             className="d-flex justify-content-between align-items-center"
-                            onClick={() => toggleGroup(group.label)}
+                            onClick={() => toggleGroup(label)}
                         >
-                            <span>{isGroupOpen(group.label, groupOpen, routeGroupFilters) ? '▾' : '▸'} {group.label}</span>
-                            <span className="text-muted">{group.instances.length}</span>
+                            <span>{isGroupOpen(label, groupOpen, routeGroupFilters) ? '▾' : '▸'} {label}</span>
+                            <span className="text-muted">{members.length}</span>
                         </Button>
 
-                        {(selection || isGroupOpen(group.label, groupOpen, routeGroupFilters)) &&
-                        <InstanceLinks form={form} instances={group.instances} selection={selection} onDeleted={onDeleted} onToggleSelected={onToggleSelected} />
+                        {(selection || isGroupOpen(label, groupOpen, routeGroupFilters)) &&
+                        <InstanceLinks form={form} instances={members} selection={selection} onDeleted={onDeleted} onToggleSelected={onToggleSelected} />
                         }
                     </div>
-                :   <InstanceLinks key={group.label} form={form} instances={group.instances} selection={selection} onDeleted={onDeleted} onToggleSelected={onToggleSelected} />
+                :   <InstanceLinks key="ungrouped" className={groupParams.length > 0 ? 'instance-list-ungrouped' : undefined} form={form} instances={members} selection={selection} onDeleted={onDeleted} onToggleSelected={onToggleSelected} />
                 )}
 
             {ordered.length === 0 && instances.length > 0
@@ -454,10 +454,12 @@ function isGroupOpen(label: string, groupOpen: Record<string, boolean>, routeGro
 function InstanceLinks({
     form,
     instances,
+    className,
     selection,
     onDeleted,
     onToggleSelected,
 }: {
+    className?: string;
     form: FormIndexEntry;
     instances: InstanceIndexEntry[];
     selection?: { selectedIds: Set<string> };
@@ -495,7 +497,7 @@ function InstanceLinks({
     };
 
     return (
-        <SwipeableList className="instance-list" fullSwipe threshold={0.35} type={SwipeableListType.IOS}>
+        <SwipeableList className={['instance-list', className].filter(Boolean).join(' ')} fullSwipe threshold={0.35} type={SwipeableListType.IOS}>
             {instances.map(instance =>
             {
                 // Intent: an instance that never overrode the image falls back to the form's shared default (one copy in the
@@ -753,20 +755,30 @@ function numberValue(value: string): number | undefined
     return Number.isFinite(number) ? number : undefined;
 }
 
-function groupInstances(instances: InstanceIndexEntry[], params: string[]): { label: string; instances: InstanceIndexEntry[] }[]
+// Intent: instances with no group value have no label — they list flat after the labelled groups
+function groupInstances(instances: InstanceIndexEntry[], params: string[]): { label?: string; instances: InstanceIndexEntry[] }[]
 {
     if (params.length === 0)
-        return [{ label: 'Instances', instances }];
+        return [{ instances }];
 
+    const ungrouped: InstanceIndexEntry[] = [];
     const byLabel = new Map<string, InstanceIndexEntry[]>();
 
     for (const instance of instances)
     {
-        const label = params.map(param => valueText(instance.group?.[param])).filter(Boolean).join(' / ') || 'Ungrouped';
+        const label = params.map(param => valueText(instance.group?.[param])).filter(Boolean).join(' / ');
+        if (!label)
+        {
+            ungrouped.push(instance);
+            continue;
+        }
+
         byLabel.set(label, [...(byLabel.get(label) ?? []), instance]);
     }
 
-    return [...byLabel.entries()]
+    const groups = [...byLabel.entries()]
         .sort(([a], [b]) => a.localeCompare(b))
         .map(([label, groupedInstances]) => ({ label, instances: groupedInstances }));
+
+    return ungrouped.length > 0 ? [...groups, { instances: ungrouped }] : groups;
 }

@@ -13,7 +13,7 @@ import
     ,ControlDropdown
     ,ControlError
     } from './controls';
-import { ControlCollapsible, ControlLooper, ControlPopup, ControlTab } from './controls/layout';
+import { ControlCollapsible, ControlLayoutColumn, ControlLooper, ControlPopup, ControlTab } from './controls/layout';
 import { DbContext, resolveDbOptions } from './lookup';
 import { fillLookupSelection } from './lookup/fillLookupSelection';
 import { ControlModel } from './models/ControlModel';
@@ -55,6 +55,7 @@ export function ControlItem({ control, instance, onChange, depth = 0, readonly =
         case 'dropdown': return <ControlDropdown  {...resolved} {...optionSource(resolved.dbOptions, resolved.controls, db, instance, inModel)} onChange={fillOnChange(resolved.dbOptions, db, onChange, instance)} />;
         case 'collapsible': return <ControlCollapsible {...resolved} icon={resolveIcon(resolved.icon, instance)} instance={instance} onChange={onChange} depth={depth} readonly={readonly} />;
         case 'popup':       return <ControlPopup       {...resolved} instance={instance} onChange={onChange} readonly={readonly} />;
+        case 'layoutColumn': return <ControlLayoutColumn {...resolved} instance={instance} onChange={onChange} depth={depth} />;
         case 'tab':         return <ControlTab sections={[{ param: resolved.param, label: resolved.label ?? resolved.param, controls: resolved.controls }]} instance={instance} onChange={onChange} depth={depth} readonly={readonly} />;
         case 'looper':      return <ControlLooper      {...resolved} instance={instance} onChange={onChange} readonly={readonly} />;
         case 'model':       return <ControlModel control={resolved} instance={instance} onChange={onChange} depth={depth} />;

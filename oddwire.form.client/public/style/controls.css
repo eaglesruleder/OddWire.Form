@@ -3,6 +3,9 @@
   min-width: 80px;
 }
 
+/* opt-in: a wider, aligned inline label — set as className on a field or a whole layoutColumn */
+.label-wide .control-label { flex-basis: 9rem; }
+
 .control-static {
   text-align: left;
   white-space: pre-wrap;
@@ -103,7 +106,7 @@
 }
 
 @media (max-width: 480px) {
-  .stack-sm {
+  .flex.stack-sm {
     flex-direction: column;
     align-items: stretch;
   }

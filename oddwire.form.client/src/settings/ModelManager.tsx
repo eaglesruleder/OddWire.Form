@@ -198,7 +198,7 @@ function firstDiagnostic(model: ModelDefinition, models: ModelMap): string | und
                 if (child)
                     return child;
             }
-            else if (control.type === 'tab' || control.type === 'popup' || control.type === 'looper' || control.type === 'collapsible')
+            else if (control.type === 'tab' || control.type === 'popup' || control.type === 'looper' || control.type === 'collapsible' || control.type === 'layoutColumn')
             {
                 const child = visit(control.controls, path);
                 if (child)

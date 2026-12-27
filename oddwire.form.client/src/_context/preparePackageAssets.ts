@@ -244,9 +244,9 @@ function record(value: unknown): value is Record<string, unknown>
     return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-function isLayout(control: ControlDef): control is Extract<ControlDef, { type: 'tab' | 'popup' | 'collapsible' }>
+function isLayout(control: ControlDef): control is Extract<ControlDef, { type: 'tab' | 'popup' | 'collapsible' | 'layoutColumn' }>
 {
-    return control.type === 'tab' || control.type === 'popup' || control.type === 'collapsible';
+    return control.type === 'tab' || control.type === 'popup' || control.type === 'collapsible' || control.type === 'layoutColumn';
 }
 
 function isImageControl(control: ControlDef): control is Extract<ControlDef, { type: 'image' | 'signature' }>
