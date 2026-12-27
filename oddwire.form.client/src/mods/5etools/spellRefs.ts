@@ -1,7 +1,8 @@
 import { spellKey } from './spellMapper';
 import { spellSets } from './spellSets';
+import { deTag } from './spellText';
 
-export type SpellRef = { name: string; source: string; usage: string };
+export type SpellRef = { name: string; source: string; note?: string };
 type SpellRefRow = { controls: { param: string; value: unknown }[] };
 
 const DEFAULT_SOURCE = 'PHB';   // what an untagged 5etools spell reference means
@@ -13,31 +14,30 @@ export const spellTitle = (name: string): string =>
         .map((word, index) => index > 0 && SMALL_WORDS.has(word) ? word : word.replace(/(^|[/-])([a-z])/g, (_match, lead: string, letter: string) => lead + letter.toUpperCase()))
         .join(' ');
 
-// Intent: "{@spell levitate|XGE} (self only)" or already de-tagged "levitate (self only)" -> a table reference; the note joins the usage
-export function parseSpellRef(text: string, usage: string): SpellRef | undefined
+// Intent: "{@spell levitate|XGE} (self only)" or already de-tagged "levitate (self only)" -> a table reference plus its note
+export function parseSpellRef(text: string): SpellRef | undefined
 {
-    const tagged = text.match(/\{@spell ([^}|]+)(?:\|([^}|]*))?[^}]*\}(.*)/);
-    const plain = text.match(/^([^({]+)(.*)/);
-    const [, name, source, rest] = tagged ?? (plain ? [text, plain[1], '', plain[2]] : []);
+    const [, name, source, rest] = text.match(/\{@spell ([^}|]+)(?:\|([^}|]*))?[^}]*\}(.*)/s) ?? plainRef(text);
     if (!name?.trim())
         return undefined;
 
-    const note = rest?.match(/\(((?:[^()]|\{@[^}]*\})+)\)/)?.[1].replace(/\{@\w+ ([^}|]+)[^}]*\}/g, '$1');
-    return { name: spellTitle(name), source: canonicalSource(source), usage: note ? `${usage}, ${note}` : usage };
+    const note = deTag(rest ?? '').trim().replace(/^\((.*)\)$/s, '$1');
+    return { name: spellTitle(name), source: canonicalSource(source), ...(note ? { note } : {}) };
 }
 
-export const usageAtWill = 'At will';
-export const usageDaily = (frequency: string): string => `${parseInt(frequency, 10)}/day${frequency.endsWith('e') ? ' each' : ''}`;
-export const usageLevel = (level: string): string => level === '0' ? 'Cantrip' : `Level ${level}`;
+// Intent: one row of a spells looper: a dnd5e.spell model that stores only its key, name and any note
+export const spellRow = (ref: SpellRef): SpellRefRow =>
+    ({ controls: [{ param: 'spell', value: { controls:
+        [{ param: 'spell', value: spellKey(ref) }
+        ,{ param: 'name', value: ref.name }
+        ,...(ref.note ? [{ param: 'usage', value: ref.note }] : [])
+        ] } }] });
 
-// Intent: rows for a statblock's spellList looper — each holds one dnd5e.spell model that stores only its key, name and usage
-export const spellListRows = (refs: SpellRef[]): SpellRefRow[] =>
-    refs.map(ref =>
-        ({ controls: [{ param: 'spell', value: { controls:
-            [{ param: 'spell', value: spellKey(ref) }
-            ,{ param: 'name', value: ref.name }
-            ,{ param: 'usage', value: ref.usage }
-            ] } }] }));
+function plainRef(text: string): (string | undefined)[]
+{
+    const [, name, rest] = text.match(/^([^({*]+)(.*)/s) ?? [];
+    return [text, name, undefined, rest];
+}
 
 function canonicalSource(source: string | undefined): string
 {

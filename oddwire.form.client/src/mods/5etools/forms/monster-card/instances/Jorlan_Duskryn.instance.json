@@ -269,107 +269,119 @@
               "rows": 1
             },
             {
-              "param": "will",
-              "value": "dancing lights",
-              "rows": 1
-            },
-            {
-              "param": "daily",
-              "value": "1e: darkness, faerie fire, levitate (self only)",
-              "rows": 1
-            },
-            {
-              "param": "spellList",
+              "param": "spellGroups",
               "value": [
                 {
                   "controls": [
                     {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Dancing Lights (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Dancing Lights"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "At will"
-                          }
-                        ]
-                      }
+                      "param": "label",
+                      "value": "At will"
+                    },
+                    {
+                      "param": "kind",
+                      "value": "will"
+                    },
+                    {
+                      "param": "spells",
+                      "value": [
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Dancing Lights (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Dancing Lights"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 },
                 {
                   "controls": [
                     {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Darkness (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Darkness"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "1/day each"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "controls": [
+                      "param": "label",
+                      "value": "1/day each"
+                    },
                     {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Faerie Fire (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Faerie Fire"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "1/day each"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "controls": [
+                      "param": "kind",
+                      "value": "daily"
+                    },
                     {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Levitate (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Levitate"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "1/day each, self only"
-                          }
-                        ]
-                      }
+                      "param": "spells",
+                      "value": [
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Darkness (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Darkness"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Faerie Fire (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Faerie Fire"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Levitate (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Levitate"
+                                  },
+                                  {
+                                    "param": "usage",
+                                    "value": "self only"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 }

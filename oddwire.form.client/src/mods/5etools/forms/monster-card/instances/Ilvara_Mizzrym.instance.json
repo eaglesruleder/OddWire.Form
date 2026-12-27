@@ -283,107 +283,119 @@
               "rows": 1
             },
             {
-              "param": "will",
-              "value": "dancing lights",
-              "rows": 1
-            },
-            {
-              "param": "daily",
-              "value": "1e: darkness, faerie fire, levitate (self only)",
-              "rows": 1
-            },
-            {
-              "param": "spellList",
+              "param": "spellGroups",
               "value": [
                 {
                   "controls": [
                     {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Dancing Lights (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Dancing Lights"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "At will"
-                          }
-                        ]
-                      }
+                      "param": "label",
+                      "value": "At will"
+                    },
+                    {
+                      "param": "kind",
+                      "value": "will"
+                    },
+                    {
+                      "param": "spells",
+                      "value": [
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Dancing Lights (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Dancing Lights"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 },
                 {
                   "controls": [
                     {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Darkness (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Darkness"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "1/day each"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "controls": [
+                      "param": "label",
+                      "value": "1/day each"
+                    },
                     {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Faerie Fire (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Faerie Fire"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "1/day each"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "controls": [
+                      "param": "kind",
+                      "value": "daily"
+                    },
                     {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Levitate (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Levitate"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "1/day each, self only"
-                          }
-                        ]
-                      }
+                      "param": "spells",
+                      "value": [
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Darkness (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Darkness"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Faerie Fire (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Faerie Fire"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Levitate (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Levitate"
+                                  },
+                                  {
+                                    "param": "usage",
+                                    "value": "self only"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 }
@@ -414,424 +426,497 @@
               "rows": 1
             },
             {
-              "param": "spells",
-              "value": "Cantrips: guidance, poison spray, resistance, spare the dying, thaumaturgy\nLevel 1 (4 slots): animal friendship, cure wounds, detect poison and disease, ray of sickness\nLevel 2 (3 slots): lesser restoration, protection from poison, web\nLevel 3 (3 slots): conjure animals (2 giant spider), dispel magic\nLevel 4 (3 slots): divination, freedom of movement\nLevel 5 (2 slots): insect plague, mass cure wounds",
-              "rows": 6
-            },
-            {
-              "param": "spellList",
+              "param": "spellGroups",
               "value": [
                 {
                   "controls": [
                     {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Guidance (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Guidance"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "Cantrip"
-                          }
-                        ]
-                      }
+                      "param": "label",
+                      "value": "Cantrips"
+                    },
+                    {
+                      "param": "kind",
+                      "value": "slots"
+                    },
+                    {
+                      "param": "level",
+                      "value": "0"
+                    },
+                    {
+                      "param": "spells",
+                      "value": [
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Guidance (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Guidance"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Poison Spray (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Poison Spray"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Resistance (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Resistance"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Spare the Dying (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Spare the Dying"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Thaumaturgy (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Thaumaturgy"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 },
                 {
                   "controls": [
                     {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Poison Spray (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Poison Spray"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "Cantrip"
-                          }
-                        ]
-                      }
+                      "param": "label",
+                      "value": "Level 1"
+                    },
+                    {
+                      "param": "kind",
+                      "value": "slots"
+                    },
+                    {
+                      "param": "level",
+                      "value": "1"
+                    },
+                    {
+                      "param": "slots",
+                      "value": "4"
+                    },
+                    {
+                      "param": "spells",
+                      "value": [
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Animal Friendship (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Animal Friendship"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Cure Wounds (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Cure Wounds"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Detect Poison and Disease (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Detect Poison and Disease"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Ray of Sickness (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Ray of Sickness"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 },
                 {
                   "controls": [
                     {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Resistance (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Resistance"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "Cantrip"
-                          }
-                        ]
-                      }
+                      "param": "label",
+                      "value": "Level 2"
+                    },
+                    {
+                      "param": "kind",
+                      "value": "slots"
+                    },
+                    {
+                      "param": "level",
+                      "value": "2"
+                    },
+                    {
+                      "param": "slots",
+                      "value": "3"
+                    },
+                    {
+                      "param": "spells",
+                      "value": [
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Lesser Restoration (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Lesser Restoration"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Protection from Poison (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Protection from Poison"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Web (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Web"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 },
                 {
                   "controls": [
                     {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Spare the Dying (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Spare the Dying"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "Cantrip"
-                          }
-                        ]
-                      }
+                      "param": "label",
+                      "value": "Level 3"
+                    },
+                    {
+                      "param": "kind",
+                      "value": "slots"
+                    },
+                    {
+                      "param": "level",
+                      "value": "3"
+                    },
+                    {
+                      "param": "slots",
+                      "value": "3"
+                    },
+                    {
+                      "param": "spells",
+                      "value": [
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Conjure Animals (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Conjure Animals"
+                                  },
+                                  {
+                                    "param": "usage",
+                                    "value": "2 giant spider"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Dispel Magic (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Dispel Magic"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 },
                 {
                   "controls": [
                     {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Thaumaturgy (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Thaumaturgy"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "Cantrip"
-                          }
-                        ]
-                      }
+                      "param": "label",
+                      "value": "Level 4"
+                    },
+                    {
+                      "param": "kind",
+                      "value": "slots"
+                    },
+                    {
+                      "param": "level",
+                      "value": "4"
+                    },
+                    {
+                      "param": "slots",
+                      "value": "3"
+                    },
+                    {
+                      "param": "spells",
+                      "value": [
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Divination (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Divination"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Freedom of Movement (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Freedom of Movement"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 },
                 {
                   "controls": [
                     {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Animal Friendship (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Animal Friendship"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "Level 1"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "controls": [
+                      "param": "label",
+                      "value": "Level 5"
+                    },
                     {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Cure Wounds (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Cure Wounds"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "Level 1"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "controls": [
+                      "param": "kind",
+                      "value": "slots"
+                    },
                     {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Detect Poison and Disease (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Detect Poison and Disease"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "Level 1"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "controls": [
+                      "param": "level",
+                      "value": "5"
+                    },
                     {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Ray of Sickness (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Ray of Sickness"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "Level 1"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "controls": [
+                      "param": "slots",
+                      "value": "2"
+                    },
                     {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Lesser Restoration (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Lesser Restoration"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "Level 2"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "controls": [
-                    {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Protection from Poison (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Protection from Poison"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "Level 2"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "controls": [
-                    {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Web (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Web"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "Level 2"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "controls": [
-                    {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Conjure Animals (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Conjure Animals"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "Level 3, 2 giant spider"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "controls": [
-                    {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Dispel Magic (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Dispel Magic"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "Level 3"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "controls": [
-                    {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Divination (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Divination"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "Level 4"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "controls": [
-                    {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Freedom of Movement (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Freedom of Movement"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "Level 4"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "controls": [
-                    {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Insect Plague (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Insect Plague"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "Level 5"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "controls": [
-                    {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Mass Cure Wounds (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Mass Cure Wounds"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "Level 5"
-                          }
-                        ]
-                      }
+                      "param": "spells",
+                      "value": [
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Insect Plague (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Insect Plague"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Mass Cure Wounds (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Mass Cure Wounds"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 }

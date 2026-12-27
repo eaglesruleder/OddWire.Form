@@ -219,240 +219,291 @@
               "rows": 1
             },
             {
-              "param": "spells",
-              "value": "Cantrips: light, sacred flame, thaumaturgy\nLevel 1 (4 slots): cure wounds, guiding bolt, sanctuary\nLevel 2 (3 slots): lesser restoration, spiritual weapon\nLevel 3 (2 slots): dispel magic, spirit guardians",
-              "rows": 4
-            },
-            {
-              "param": "spellList",
+              "param": "spellGroups",
               "value": [
                 {
                   "controls": [
                     {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Light (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Light"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "Cantrip"
-                          }
-                        ]
-                      }
+                      "param": "label",
+                      "value": "Cantrips"
+                    },
+                    {
+                      "param": "kind",
+                      "value": "slots"
+                    },
+                    {
+                      "param": "level",
+                      "value": "0"
+                    },
+                    {
+                      "param": "spells",
+                      "value": [
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Light (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Light"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Sacred Flame (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Sacred Flame"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Thaumaturgy (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Thaumaturgy"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 },
                 {
                   "controls": [
                     {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Sacred Flame (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Sacred Flame"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "Cantrip"
-                          }
-                        ]
-                      }
+                      "param": "label",
+                      "value": "Level 1"
+                    },
+                    {
+                      "param": "kind",
+                      "value": "slots"
+                    },
+                    {
+                      "param": "level",
+                      "value": "1"
+                    },
+                    {
+                      "param": "slots",
+                      "value": "4"
+                    },
+                    {
+                      "param": "spells",
+                      "value": [
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Cure Wounds (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Cure Wounds"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Guiding Bolt (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Guiding Bolt"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Sanctuary (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Sanctuary"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 },
                 {
                   "controls": [
                     {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Thaumaturgy (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Thaumaturgy"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "Cantrip"
-                          }
-                        ]
-                      }
+                      "param": "label",
+                      "value": "Level 2"
+                    },
+                    {
+                      "param": "kind",
+                      "value": "slots"
+                    },
+                    {
+                      "param": "level",
+                      "value": "2"
+                    },
+                    {
+                      "param": "slots",
+                      "value": "3"
+                    },
+                    {
+                      "param": "spells",
+                      "value": [
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Lesser Restoration (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Lesser Restoration"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Spiritual Weapon (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Spiritual Weapon"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 },
                 {
                   "controls": [
                     {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Cure Wounds (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Cure Wounds"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "Level 1"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "controls": [
+                      "param": "label",
+                      "value": "Level 3"
+                    },
                     {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Guiding Bolt (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Guiding Bolt"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "Level 1"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "controls": [
+                      "param": "kind",
+                      "value": "slots"
+                    },
                     {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Sanctuary (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Sanctuary"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "Level 1"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "controls": [
+                      "param": "level",
+                      "value": "3"
+                    },
                     {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Lesser Restoration (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Lesser Restoration"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "Level 2"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "controls": [
+                      "param": "slots",
+                      "value": "2"
+                    },
                     {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Spiritual Weapon (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Spiritual Weapon"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "Level 2"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "controls": [
-                    {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Dispel Magic (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Dispel Magic"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "Level 3"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "controls": [
-                    {
-                      "param": "spell",
-                      "value": {
-                        "controls": [
-                          {
-                            "param": "spell",
-                            "value": "Spirit Guardians (PHB)"
-                          },
-                          {
-                            "param": "name",
-                            "value": "Spirit Guardians"
-                          },
-                          {
-                            "param": "usage",
-                            "value": "Level 3"
-                          }
-                        ]
-                      }
+                      "param": "spells",
+                      "value": [
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Dispel Magic (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Dispel Magic"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "controls": [
+                            {
+                              "param": "spell",
+                              "value": {
+                                "controls": [
+                                  {
+                                    "param": "spell",
+                                    "value": "Spirit Guardians (PHB)"
+                                  },
+                                  {
+                                    "param": "name",
+                                    "value": "Spirit Guardians"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 }

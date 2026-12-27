@@ -6,6 +6,9 @@ import type { FormInstance, ControlInstance, InstanceIndexEntry, ProjectionRecor
 import { formStore, paramList } from './FormContext';
 import { upsert } from './storeUtils';
 import { migrateModelRows } from './migrateModelRows';
+import { modelStore } from './ModelContext';
+import { templateHasParam } from '../_components/controllist/models/templateHasParam';
+import { SPELL_GROUPS, upgradeSpellcasting } from '../mods/5etools/upgradeSpellcasting';
 import testInstance from './data/instances/testinstance.json';
 
 const INDEX_KEY = 'index';
@@ -64,18 +67,32 @@ class InstanceStore implements InstanceContextValue
             return undefined;
         const form = body.formId ? await formStore.getForm(body.formId) : undefined;
         const migration = form?.modelRowMigration;
-        if (!migration || migration.version !== form?.version)
-            return compressDuplicates(body);
+        let current = body;
+        if (migration && migration.version === form?.version)
+            current = await this.keepMigrated(instanceId, migration.version, current, migrateModelRows(current, migration));
 
-        const migrated = migrateModelRows(body, migration);
-        if (migrated !== body)
+        const upgraded = upgradeSpellcasting(current);
+        if (upgraded !== current && form)
         {
-            const key = JSON.stringify([body.formId, migration.version, instanceId]);
-            if (!(await migrationBackups.getItem(key)))
-                await migrationBackups.setItem(key, body);
-            await storage.setItem(instanceId, migrated);
+            await modelStore.resources.initialise();
+            await modelStore.initialise();
+            // Intent: a sheet's statblock template can update later than the app; regrouping before then would hide its spells
+            if (templateHasParam(form.controls, modelStore.get(form.formId), SPELL_GROUPS))
+                current = await this.keepMigrated(instanceId, SPELL_GROUPS, current, upgraded);
         }
-        return compressDuplicates(migrated);
+        return compressDuplicates(current);
+    };
+
+    private keepMigrated = async (instanceId: string, step: string, body: FormInstance, migrated: FormInstance): Promise<FormInstance> =>
+    {
+        if (migrated === body)
+            return body;
+
+        const key = JSON.stringify([body.formId, step, instanceId]);
+        if (!(await migrationBackups.getItem(key)))
+            await migrationBackups.setItem(key, body);
+        await storage.setItem(instanceId, migrated);
+        return migrated;
     };
 
     list = (formId: string): InstanceIndexEntry[] =>

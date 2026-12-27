@@ -1,8 +1,8 @@
 import type { ControlDef } from '../../_components/controllist';
 
 import APPEARANCE from './appearance.json';
-import { parseSpellRef, spellListRows, usageAtWill, usageDaily, usageLevel } from './spellRefs';
-import type { SpellRef } from './spellRefs';
+import { spellGroupRows, spellGroups } from './spellGroups';
+import type { SpellcastingEntry } from './spellGroups';
 
 // Intent: the lookup table the monster-card form binds to (dropdown valueParam 'monster', labelParam 'name')
 export { MONSTER_TABLE, MONSTER_KEY } from './monsterTable';
@@ -15,7 +15,7 @@ export type RawMonster =
     {name: string
     ,source?: string
     ,size?: string[]
-    ,type?: string | { type: string; tags?: (string | { tag: string; prefix?: string })[] }
+    ,type?: string | { type: string | { choose: string[] }; tags?: (string | { tag: string; prefix?: string })[] }
     ,alignment?: (string | { alignment?: string[] })[]
     ,ac?: (number | { ac: number; from?: string[] })[]
     ,hp?: { average?: number; formula?: string; special?: string }
@@ -68,17 +68,8 @@ type DamageList = DamageEntry[];
 type Entries = (string | { name?: string; type?: string; entries?: Entries; items?: Entries; [key: string]: unknown })[];
 type NamedEntries = { name?: string; entries?: Entries };
 type VariantEntry = NamedEntries & { type?: string; source?: string; page?: number; _version?: unknown };
-type SpellcastingEntry =
-    {name?: string
-    ,type?: string
-    ,ability?: string
-    ,headerEntries?: Entries
-    ,will?: string[]
-    ,daily?: Record<string, string[]>
-    ,spells?: Record<string, { slots?: number; spells?: string[] }>
-    };
 type LooperControlPatch = { hidden: true } | { hidden: false; value: LooperRowInstance[] };
-type LooperRowInstance = { controls: { param: string; value: unknown; rows?: number }[] };
+type LooperRowInstance = { controls: { param: string; value: unknown; rows?: number; hidden?: boolean }[] };
 type ControlPatch = { hidden: true } | { hidden: false; value: string; rows?: number };
 
 export type MonsterRow = Record<string, unknown>;
@@ -336,7 +327,9 @@ function typeToText(type: RawMonster['type']): string
     const tags = (type.tags ?? []).map(tag =>
         typeof tag === 'string' ? tag : tag.prefix ? `${tag.prefix} ${tag.tag}` : tag.tag);
 
-    return cap(type.type) + (tags.length ? ` (${tags.join(', ')})` : '');
+    const name = typeof type.type === 'string' ? type.type : type.type.choose.join(' or ');
+
+    return cap(name) + (tags.length ? ` (${tags.join(', ')})` : '');
 }
 
 function alignmentToText(alignment: RawMonster['alignment']): string
@@ -523,31 +516,22 @@ function variantSection(entries: VariantEntry[] | undefined): LooperControlPatch
 function spellcastingSection(entries: SpellcastingEntry[] | undefined): LooperControlPatch
 {
     return looperSection(entries?.map(entry =>
-        rowInstance(
+    {
+        const groups = spellGroups(entry);
+        const footer = entriesToText(entry.footerEntries as Entries | undefined);
+        const row = rowInstance(
             {name: entry.name ?? ''
             ,ability: entry.ability ?? ''
             ,type: entry.type ?? ''
-            ,headerEntries: entriesToText(entry.headerEntries)
-            ,will: listToText(entry.will)
-            ,daily: dailySpellsToText(entry.daily)
-            ,spells: slotSpellsToText(entry.spells)
-            ,spellList: spellList(entry)
-            })));
-}
+            ,headerEntries: entriesToText(entry.headerEntries as Entries | undefined)
+            ,spellGroups: groups.length > 0 ? spellGroupRows(groups) : undefined
+            });
 
-// Intent: the same spells as the text columns, but as references a form can open against the Spell table
-function spellList(entry: SpellcastingEntry): unknown
-{
-    const refs = (spells: unknown[] | undefined, usage: string): (SpellRef | undefined)[] =>
-        (spells ?? []).map(spell => typeof spell === 'string' ? parseSpellRef(spell, usage) : undefined);
-
-    const found =
-        [...refs(entry.will, usageAtWill)
-        ,...Object.entries(entry.daily ?? {}).flatMap(([frequency, spells]) => refs(spells, usageDaily(frequency)))
-        ,...Object.entries(entry.spells ?? {}).flatMap(([level, slot]) => refs(slot.spells, usageLevel(level)))
-        ].filter(ref => ref !== undefined);
-
-    return found.length > 0 ? spellListRows(found) : undefined;
+        // Intent: few casters have a footnote, so the template hides the field until one arrives
+        return footer
+        ?   { controls: [...row.controls, { param: 'footerEntries', value: footer, rows: lineCount(footer), hidden: false }] }
+        :   row;
+    }));
 }
 
 function looperSection(rows: LooperRowInstance[] | undefined): LooperControlPatch
@@ -571,33 +555,6 @@ function rowInstance(values: Record<string, unknown>): LooperRowInstance
 function lineCount(value: string): number
 {
     return value.split(/\r\n|\r|\n/).length;
-}
-
-function dailySpellsToText(daily: SpellcastingEntry['daily']): string
-{
-    if (!daily)
-        return '';
-
-    return Object.entries(daily)
-        .map(([frequency, spells]) => `${frequency}: ${listToText(spells)}`)
-        .join('\n');
-}
-
-function slotSpellsToText(spells: SpellcastingEntry['spells']): string
-{
-    if (!spells)
-        return '';
-
-    return Object.entries(spells)
-        .map(([level, slot]) =>
-        {
-            const label = level === '0'
-            ?   'Cantrips'
-            :   `Level ${level}${slot.slots != null ? ` (${slot.slots} slots)` : ''}`;
-
-            return `${label}: ${listToText(slot.spells)}`;
-        })
-        .join('\n');
 }
 
 function entriesToText(entries: Entries | undefined): string

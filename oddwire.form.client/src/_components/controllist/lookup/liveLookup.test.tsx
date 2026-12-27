@@ -67,3 +67,13 @@ it('exports the live values, and PDF export accepts the model', () =>
     expect(flattenInstance(form, start(), models, false, db).values.cast).toMatchObject({ name: 'Web', range: '60 feet', description: 'Web text', usage: 'Level 2' });
     expect(() => flattenInstance(form, start(), models, true, db)).not.toThrow();
 });
+
+it('exports a statblock\'s spell groups with their live spells', () =>
+{
+    const form: { formId: string; controls: ControlDef[] } = { formId: 'form', controls: [{ type: 'model', param: 'statblock', src: 'dnd5e.statblock' }] };
+    const group = { controls: [{ param: 'label', value: 'Level 2' }, { param: 'slots', value: '3' }, { param: 'spells', value: [{ controls: [{ param: 'spell', value: { controls: stored } }] }] }] };
+    const root = new InstanceEntity({ controls: [{ param: 'statblock', value: { controls: [{ param: 'spellcasting', value: [{ controls: [{ param: 'spellGroups', value: [group] }] }] }] } }] });
+
+    expect(flattenInstance(form, root, models, false, db).values.statblock).toMatchObject(
+        { spellcasting: [{ spellGroups: [{ label: 'Level 2', slots: '3', spells: [{ spell: { name: 'Web', range: '60 feet' } }] }] }] });
+});
