@@ -1,7 +1,7 @@
 import type { CatalogSet } from './SetCatalog';
 import type { RawSpell } from './spellMapper';
+import { fetchUpstream } from './upstream';
 
-const SPELLS_BASE_URL = 'https://raw.githubusercontent.com/5etools-mirror-3/5etools-src/master/data/spells';
 
 // Intent: source code -> upstream spell file. Mirrors https://5e.tools/data/spells/index.json.
 const SPELLS_INDEX: Record<string, string> =
@@ -31,34 +31,37 @@ type ClassRef = { name: string; source: string };
 // Intent: spell files carry no class list — upstream keeps it in one side file: source -> spell name -> classes
 type SpellClassIndex = Record<string, Record<string, { class?: ClassRef[]; classVariant?: ClassRef[] }>>;
 
-let classIndex: Promise<SpellClassIndex> | undefined;
+const classIndexes = new Map<string | undefined, Promise<SpellClassIndex>>();
 
-export const spellSets: CatalogSet<RawSpell>[] =
+export type SpellSet = CatalogSet<RawSpell> & { load: (version?: string) => Promise<RawSpell[]> };
+
+export const spellSets: SpellSet[] =
     Object.entries(SPELLS_INDEX).map(([source, file]) =>
         ({id: source
         ,source
-        ,load: () => loadSpells(file)
+        ,load: (version?: string) => loadSpells(file, version)
         }));
 
-async function loadSpells(file: string): Promise<RawSpell[]>
+async function loadSpells(file: string, version?: string): Promise<RawSpell[]>
 {
     const [payload, classes] = await Promise.all([
-        download<{ spell?: RawSpell[] }>(file),
-        loadClassIndex()
+        fetchUpstream<{ spell?: RawSpell[] }>(`spells/${file}`, version),
+        loadClassIndex(version)
     ]);
 
     return (payload.spell ?? []).map(spell => ({ ...spell, classes: classNames(spell, classes) }));
 }
 
-function loadClassIndex(): Promise<SpellClassIndex>
+function loadClassIndex(version?: string): Promise<SpellClassIndex>
 {
-    classIndex ??= download<SpellClassIndex>('sources.json').catch(error =>
+    const loading = classIndexes.get(version) ?? fetchUpstream<SpellClassIndex>('spells/sources.json', version).catch(error =>
     {
-        classIndex = undefined;
+        classIndexes.delete(version);
         throw error;
     });
+    classIndexes.set(version, loading);
 
-    return classIndex;
+    return loading;
 }
 
 // Intent: the WoW supplement tags hundreds of core spells with its own classes — only list those on WoW's own spells
@@ -69,14 +72,4 @@ function classNames(spell: RawSpell, index: SpellClassIndex): string[]
         .filter(ref => ref.source !== 'WoW' || spell.source === 'WoW');
 
     return [...new Set(refs.map(ref => ref.name))].sort();
-}
-
-async function download<T>(file: string): Promise<T>
-{
-    const response = await fetch(`${SPELLS_BASE_URL}/${file}`);
-
-    if (!response.ok)
-        throw new Error(`Could not download ${file} (${response.status})`);
-
-    return await response.json() as T;
 }

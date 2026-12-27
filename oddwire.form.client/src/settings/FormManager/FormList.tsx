@@ -9,6 +9,7 @@ import { FormContext } from '../../_context';
 import { usePackageInstaller } from './usePackageInstaller';
 import { installFormPackage } from '../../_context/installFormPackage';
 
+import { packageResourceStore } from '../../_context/PackageResourceStore';
 import { loadFormPackage } from './formPackages';
 import type { BundledFormPackage } from './formPackages';
 import { bundledPackageUrls } from './bundledPackageUrls';
@@ -30,6 +31,7 @@ export function FormList()
     const installer = usePackageInstaller();
     const [packages, setPackages] = useState<BundledFormPackage[]>(bundledForms);
     const [toastMessage, setToastMessage] = useState<string>();
+    const [installing, setInstalling] = useState<string>();
     const [, bumpRender] = useReducer(tick => tick + 1, 0);
 
     // Intent: a bad zip must not blank the catalogue — settle each package, keep the good ones, toast the failures
@@ -61,15 +63,22 @@ export function FormList()
 
     const install = async (pkg: BundledFormPackage) =>
     {
+        setInstalling(pkg.form.formId);
         try
         {
-            await installFormPackage(pkg, installer);
+            const formId = await installFormPackage(pkg, installer);
 
+            if (packageResourceStore.read()[formId]?.pending)
+                setToastMessage('Installed, but some of its data couldn\'t be downloaded. It will be tried again next time the app opens.');
             bumpRender();
         }
         catch (error)
         {
             setToastMessage(error instanceof Error ? `Install failed: ${error.message}` : 'Install failed');
+        }
+        finally
+        {
+            setInstalling(undefined);
         }
     };
 
@@ -97,12 +106,12 @@ export function FormList()
                             {form.label ?? form.formId}
                             {form.version ? <span className="text-muted"> v{form.version}</span> : null}
                         </span>
-                        <Button size="sm" variant={action.variant} onClick={() => install(pkg)}>{action.label}</Button>
+                        <Button size="sm" variant={action.variant} disabled={installing !== undefined} onClick={() => install(pkg)}>{installing === form.formId ? 'Installing…' : action.label}</Button>
                     </div>
                     );
             })}
             <ToastContainer position="bottom-center" className="p-3">
-                <Toast show={!!toastMessage} onClose={() => setToastMessage(undefined)} delay={2400} autohide>
+                <Toast show={!!toastMessage} onClose={() => setToastMessage(undefined)} delay={4000} autohide>
                     <Toast.Body>{toastMessage}</Toast.Body>
                 </Toast>
             </ToastContainer>

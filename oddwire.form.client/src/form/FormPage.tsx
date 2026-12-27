@@ -1,4 +1,4 @@
-import { useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import { useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import Form from 'react-bootstrap/Form';
@@ -13,6 +13,7 @@ import { StripLayout } from '../_components/layout';
 import { ControlList, ControlTab, ControlError, ControlButton, DbContext, buildRootTabSections } from '../_components/controllist';
 import { ModelContext } from '../_context/ModelContext';
 import { FORM_DEFAULT_INSTANCE } from '../_context/FormImageContext';
+import { packageResourceStore } from '../_context/PackageResourceStore';
 import { ModelRenderContext } from '../_components/controllist/models/ModelRenderContext';
 import { flattenInstance } from '../export';
 import { downloadBlob } from '../export/pdf/downloadBlob';
@@ -46,6 +47,7 @@ export function FormSurface({ formId, instanceId, onNavigate }: FormSurfaceProps
     const { get: getDb } = useContext(LookupContext);
     const { get: getModels } = useContext(ModelContext);
     const modelView = useMemo(() => ({ models: getModels(formId), path: [] }), [getModels, formId]);
+    useSyncExternalStore(packageResourceStore.subscribe, packageResourceStore.read);   // lookup rows can arrive while the form is open
     const images = useContext(FormImageContext);
     const { deleteTemplate } = useContext(PdfTemplateContext);
 

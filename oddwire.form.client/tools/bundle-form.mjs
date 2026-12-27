@@ -12,7 +12,8 @@ async function main()
     const source = resolve(directory);
     const entries = await readdir(source, { recursive: true, withFileTypes: true });
     const packageFolders = new Set(['db', 'models', 'images', 'values', 'instances', 'export']);
-    const rootFiles = new Set(['form.json', 'manifest.json', 'instances.json']);
+    // 5etools.json: the request the 5etools mod resolves at install (see src/settings/FormManager/packageMods.ts)
+    const rootFiles = new Set(['form.json', 'manifest.json', 'instances.json', '5etools.json']);
     const canonicalPdf = join(source, 'export', 'pdf', 'template.pdf');
     const hasCanonicalPdf = entries.some(entry => entry.isFile() && join(entry.parentPath, entry.name) === canonicalPdf);
     const zip = new JSZip();

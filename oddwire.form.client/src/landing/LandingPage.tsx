@@ -1,4 +1,4 @@
-import { useContext, useReducer, useState } from 'react';
+import { useContext, useReducer, useState, useSyncExternalStore } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
@@ -9,6 +9,7 @@ import type { DisplayParam, FormIndexEntry, InstanceIndexEntry, ParamList } from
 
 import { FormContext, InstanceContext, FormImageContext, PdfTemplateContext } from '../_context';
 import { FORM_DEFAULT_INSTANCE } from '../_context/FormImageContext';
+import { packageResourceStore } from '../_context/PackageResourceStore';
 import { StripLayout } from '../_components/layout';
 import { ControlDropdown } from '../_components/controllist/controls';
 import { isCapturedImage, imageValueText } from '../_components/controllist';
@@ -23,6 +24,9 @@ export function LandingPage()
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
     const forms = listForms();
+    const registry = useSyncExternalStore(packageResourceStore.subscribe, packageResourceStore.read);
+    const completing = useSyncExternalStore(packageResourceStore.subscribe, packageResourceStore.isCompleting);
+    const incomplete = forms.filter(form => registry[form.formId]?.pending).map(form => form.label ?? form.formId);
 
     const [expandedFormId, setExpandedFormId] = useState<string | null>(() => initialExpandedFormId(forms, searchParams, listInstances));
     const [deletePromptForm, setDeletePromptForm] = useState<FormIndexEntry | null>(null);
@@ -143,6 +147,15 @@ export function LandingPage()
             {pendingDefaults.length > 0 &&
             <div className="alert alert-warning" role="status">
                 Some starter forms couldn't be downloaded. Reload the page to try again.
+            </div>
+            }
+
+            {incomplete.length > 0 &&
+            <div className={`alert ${completing ? 'alert-info' : 'alert-warning'}`} role="status">
+                {completing
+                ?   `Downloading data for ${incomplete.join(', ')}…`
+                :   `Some data for ${incomplete.join(', ')} couldn't be downloaded. Reload the page to try again.`
+                }
             </div>
             }
 

@@ -1,6 +1,6 @@
 import type { MonsterMod, MonsterModMap, RawMonster } from './monsterMapper';
+import { fetchUpstream } from './upstream';
 
-const BESTIARY_BASE_URL = 'https://raw.githubusercontent.com/5etools-mirror-3/5etools-src/master/data/bestiary';
 
 // Intent: source code -> upstream bestiary file. Mirrors https://5e.tools/data/bestiary/index.json.
 const BESTIARY_INDEX: Record<string, string> =
@@ -117,7 +117,7 @@ export type MonsterSet =
     {id: string
     ,label: string
     ,source: string
-    ,load: () => Promise<RawMonster[]>
+    ,load: (version?: string) => Promise<RawMonster[]>
     };
 
 type BestiaryPayload = {
@@ -131,38 +131,34 @@ export const monsterSets: MonsterSet[] =
         ({id: source
         ,label: source
         ,source
-        ,load: () => loadBestiary(file)
+        ,load: (version?: string) => loadBestiary(file, version)
         }));
 
-async function loadBestiary(file: string): Promise<RawMonster[]>
+async function loadBestiary(file: string, version?: string): Promise<RawMonster[]>
 {
-    return expandCopies(await fetchBestiary(file));
+    return expandCopies(await fetchBestiary(file, version), version);
 }
 
-async function fetchBestiary(file: string): Promise<RawMonster[]>
+async function fetchBestiary(file: string, version?: string): Promise<RawMonster[]>
 {
-    if (!rawBestiaryCache.has(file))
-        rawBestiaryCache.set(file, downloadBestiary(file).catch(error =>
+    const key = `${version ?? ''}/${file}`;
+    if (!rawBestiaryCache.has(key))
+        rawBestiaryCache.set(key, downloadBestiary(file, version).catch(error =>
         {
-            rawBestiaryCache.delete(file);
+            rawBestiaryCache.delete(key);
             throw error;
         }));
 
-    return rawBestiaryCache.get(file) as Promise<RawMonster[]>;
+    return rawBestiaryCache.get(key) as Promise<RawMonster[]>;
 }
 
-async function downloadBestiary(file: string): Promise<RawMonster[]>
+async function downloadBestiary(file: string, version?: string): Promise<RawMonster[]>
 {
-    const response = await fetch(`${BESTIARY_BASE_URL}/${file}`);
-
-    if (!response.ok)
-        throw new Error(`Could not download ${file} (${response.status})`);
-
-    const payload = await response.json() as BestiaryPayload | RawMonster[];
+    const payload = await fetchUpstream<BestiaryPayload | RawMonster[]>(`bestiary/${file}`, version);
     return Array.isArray(payload) ? payload : payload.monster ?? [];
 }
 
-async function expandCopies(monsters: RawMonster[]): Promise<RawMonster[]>
+async function expandCopies(monsters: RawMonster[], version?: string): Promise<RawMonster[]>
 {
     const byKey = new Map<string, RawMonster>();
     const localByName = new Map<string, RawMonster>();
@@ -188,7 +184,7 @@ async function expandCopies(monsters: RawMonster[]): Promise<RawMonster[]>
         seen.add(monster);
 
         const copy = monster._copy;
-        const base = await lookupBaseMonster(copy.name, monster.source, copy.source, byKey, localByName);
+        const base = await lookupBaseMonster(copy.name, monster.source, copy.source, byKey, localByName, version);
 
         if (!base)
             return monster;
@@ -221,6 +217,7 @@ async function lookupBaseMonster(
     copySource: string | undefined,
     byKey: Map<string, RawMonster>,
     localByName: Map<string, RawMonster>,
+    version?: string,
     ): Promise<RawMonster | undefined>
 {
     const existing = byKey.get(monsterKey(name, localSource)) ?? localByName.get(monsterNameKey(name));
@@ -233,7 +230,7 @@ async function lookupBaseMonster(
     if (!file)
         return undefined;
 
-    const monsters = await fetchBestiary(file);
+    const monsters = await fetchBestiary(file, version);
 
     for (const monster of monsters)
         byKey.set(monsterKey(monster.name, monster.source), monster);

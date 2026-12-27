@@ -4,7 +4,8 @@ import type { LookupTable } from './types';
 import { requireFormScope } from './lookupKeys';
 
 export type PackageResources = { tables: LookupTable[]; models: ModelDefinition[] };
-export type PackageSnapshot = { version?: string; local?: PackageResources; published: PackageResources };
+// pending: the package's mod requests, kept until every row they ask for has been fetched
+export type PackageSnapshot = { version?: string; local?: PackageResources; published: PackageResources; pending?: Record<string, unknown> };
 export type PackageRegistry = Readonly<Record<string, PackageSnapshot>>;
 export const emptyResources: PackageResources = { tables: [], models: [] };
 
@@ -18,6 +19,7 @@ export class PackageResourceStore
     private pending: Promise<unknown> = Promise.resolve();
     private readonly listeners = new Set<() => void>();
     initialised = false;
+    private completing = false;
 
     initialise = (): Promise<void> =>
     {
@@ -32,6 +34,13 @@ export class PackageResourceStore
     }
 
     read = (): PackageRegistry => this.registry;
+    isCompleting = (): boolean => this.completing;
+
+    setCompleting = (completing: boolean): void =>
+    {
+        this.completing = completing;
+        this.notify();
+    };
 
     subscribe = (notify: () => void): (() => void) =>
     {
@@ -53,6 +62,11 @@ export class PackageResourceStore
             requireFormScope(id);
         await storage.setItem(REGISTRY_KEY, next);
         this.registry = next;
+        this.notify();
+    };
+
+    private notify = (): void =>
+    {
         for (const listener of this.listeners)
             listener();
     };

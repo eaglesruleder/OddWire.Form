@@ -12,6 +12,7 @@ import { formImageStore } from './FormImageContext';
 import { pdfTemplateStore } from './PdfTemplateContext';
 import { packageResourceStore } from './PackageResourceStore';
 import { installFormPackage } from './installFormPackage';
+import { completePackageSources } from './packageSources';
 import { upsert } from './storeUtils';
 import { loadFormPackage } from '../settings/FormManager/formPackages';
 import aboutPackageUrl from './data/forms/about.zip?url';
@@ -112,6 +113,7 @@ class FormStore implements FormContextValue
         await this.installDefaults(this.index.length === 0 ? Object.keys(defaultPackages) : pending);
 
         this.initialised = true;
+        void completePackageSources(packageResourceStore);
     }
 
     getForm = async (formId: string): Promise<FormDefinition | undefined> =>
@@ -240,6 +242,7 @@ class FormStore implements FormContextValue
             ,getInstance: instanceStore.getInstance
             ,saveTemplate: pdfTemplateStore.saveTemplate
             ,images: formImageStore
+            ,deferFetches: true   // the first launch must not wait on another site
             });
     };
 

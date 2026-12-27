@@ -1,0 +1,230 @@
+{
+  "version": "v2.42.1",
+  "monsters": [
+    {
+      "base": "Ront|OotA",
+      "overrides": {
+        "collection": "NPCs",
+        "image": {
+          "src": "ront.png"
+        }
+      }
+    },
+    {
+      "base": "Buppido|OotA",
+      "overrides": {
+        "collection": "NPCs",
+        "image": {
+          "src": "buppido.png"
+        }
+      }
+    },
+    {
+      "base": "Stool|OotA",
+      "overrides": {
+        "collection": "NPCs",
+        "image": {
+          "src": "stool.png"
+        }
+      }
+    },
+    {
+      "base": "Eldeth Feldrun|OotA",
+      "overrides": {
+        "collection": "NPCs",
+        "image": {
+          "src": "eldeth-feldrun.png"
+        }
+      }
+    },
+    {
+      "base": "Sarith Kzekarit|OotA",
+      "overrides": {
+        "collection": "NPCs",
+        "image": {
+          "src": "sarith-kzekarit.png"
+        }
+      }
+    },
+    {
+      "base": "Shuushar the Awakened|OotA",
+      "overrides": {
+        "collection": "NPCs",
+        "image": {
+          "src": "shuushar-the-awakened.png"
+        }
+      }
+    },
+    {
+      "base": "Jimjar|OotA",
+      "overrides": {
+        "collection": "NPCs",
+        "image": {
+          "src": "jimjar.png"
+        }
+      }
+    },
+    {
+      "base": "Prince Derendil|OotA",
+      "overrides": {
+        "collection": "NPCs",
+        "image": {
+          "src": "prince-derendil.png"
+        }
+      }
+    },
+    {
+      "base": "Topsy|OotA",
+      "overrides": {
+        "collection": "NPCs",
+        "image": {
+          "src": "topsy.png"
+        }
+      }
+    },
+    {
+      "base": "Turvy|OotA",
+      "overrides": {
+        "collection": "NPCs",
+        "image": {
+          "src": "turvy.png"
+        }
+      }
+    },
+    {
+      "base": "Drow Elite Warrior|MM",
+      "overrides": {
+        "name": "Jorlan Duskryn",
+        "collection": "The Drow",
+        "image": {
+          "src": "jorlan-duskryn.png"
+        }
+      }
+    },
+    {
+      "base": "Drow Elite Warrior|MM",
+      "overrides": {
+        "name": "Shoor Vandree",
+        "collection": "The Drow",
+        "image": {
+          "src": "shoor-vandree.png"
+        }
+      }
+    },
+    {
+      "base": "Ilvara Mizzrym|OotA",
+      "overrides": {
+        "collection": "The Drow",
+        "image": {
+          "src": "ilvara-mizzrym.png"
+        }
+      }
+    },
+    {
+      "base": "Asha Vandree|OotA",
+      "overrides": {
+        "collection": "The Drow",
+        "image": {
+          "src": "asha-vandree.png"
+        }
+      }
+    },
+    {
+      "base": "Drow|MM",
+      "overrides": {
+        "collection": "The Drow",
+        "image": {
+          "src": "drow.png"
+        }
+      }
+    },
+    {
+      "base": "Drow Elite Warrior|MM",
+      "overrides": {
+        "collection": "The Drow",
+        "image": {
+          "src": "drow-elite-warrior.png"
+        }
+      }
+    },
+    {
+      "base": "Quaggoth|MM",
+      "overrides": {
+        "collection": "The Drow",
+        "image": {
+          "src": "quaggoth.png"
+        }
+      }
+    },
+    {
+      "base": "Giant Spider|MM",
+      "overrides": {
+        "collection": "The Drow",
+        "image": {
+          "src": "giant-spider.png"
+        }
+      }
+    },
+    {
+      "base": "Yochlol|MM",
+      "overrides": {
+        "collection": "The Drow",
+        "image": {
+          "src": "yochlol.png"
+        }
+      }
+    },
+    {
+      "base": "Chasme|MM",
+      "overrides": {
+        "collection": "The Demons",
+        "session": "1",
+        "image": {
+          "src": "chasme.png"
+        }
+      }
+    },
+    {
+      "base": "Vrock|MM",
+      "overrides": {
+        "collection": "The Demons",
+        "session": "1",
+        "image": {
+          "src": "vrock.png"
+        }
+      }
+    }
+  ],
+  "spells": [
+    "Animal Friendship|PHB",
+    "Conjure Animals|PHB",
+    "Cure Wounds|PHB",
+    "Dancing Lights|PHB",
+    "Darkness|PHB",
+    "Detect Poison and Disease|PHB",
+    "Detect Thoughts|PHB",
+    "Dispel Magic|PHB",
+    "Divination|PHB",
+    "Dominate Person|PHB",
+    "Faerie Fire|PHB",
+    "Freedom of Movement|PHB",
+    "Guidance|PHB",
+    "Guiding Bolt|PHB",
+    "Insect Plague|PHB",
+    "Lesser Restoration|PHB",
+    "Levitate|PHB",
+    "Light|PHB",
+    "Mass Cure Wounds|PHB",
+    "Poison Spray|PHB",
+    "Protection from Poison|PHB",
+    "Ray of Sickness|PHB",
+    "Resistance|PHB",
+    "Sacred Flame|PHB",
+    "Sanctuary|PHB",
+    "Spare the Dying|PHB",
+    "Spirit Guardians|PHB",
+    "Spiritual Weapon|PHB",
+    "Thaumaturgy|PHB",
+    "Web|PHB"
+  ]
+}

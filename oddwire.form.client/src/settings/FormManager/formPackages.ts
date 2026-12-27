@@ -6,6 +6,8 @@ import type { ModelDefinition } from '../../_components/controllist/models/resol
 import { validateModelRowMigration } from '../../_context/migrateModelRows';
 import type { PackageResources } from '../../_context/PackageResourceStore';
 import { reportResourceDiagnostic } from '../../_context/resourceLayers';
+import { packageModNames } from './packageMods';
+import type { PackageModRequests } from './packageMods';
 import { checkPackageAssetNames, normalizePackageAssetPath, packageAssetRoot, packageImageMime } from './packageAssetPaths';
 
 import type { FormDefinition, FormInstance, LookupTable, PdfTemplateRecord } from '../../_context';
@@ -21,6 +23,7 @@ export type BundledFormPackage = {
     models: ModelDefinition[];
     published?: PackageResources;
     preserveSeedInstances?: boolean;
+    mods?: PackageModRequests;
     };
 
 export type BundledFormInstance = FormInstance & { fillLookupSelections?: boolean };
@@ -82,7 +85,28 @@ export async function loadFormPackage(url: string): Promise<BundledFormPackage>
         models: models.local,
         published: { tables: tables.shared, models: models.shared },
         preserveSeedInstances,
+        mods: await modRequests(zip),
         };
+}
+
+async function modRequests(zip: JSZip): Promise<PackageModRequests>
+{
+    const requests: PackageModRequests = {};
+    for (const name of packageModNames)
+    {
+        const entry = zip.file(`${name}.json`);
+        if (!entry)
+            continue;
+        try
+        {
+            requests[name] = JSON.parse(await entry.async('string'));
+        }
+        catch (error)
+        {
+            throw new Error(`Invalid ${name}.json: ${error instanceof Error ? error.message : 'invalid data'}`, { cause: error });
+        }
+    }
+    return requests;
 }
 
 type ResourceEntries<T> = { local: T[]; shared: T[] };

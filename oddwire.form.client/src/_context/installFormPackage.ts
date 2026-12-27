@@ -16,6 +16,7 @@ import type { PackageRegistry, PackageResources, PackageSnapshot } from './Packa
 import { definedColumns, validateLookupIdentity } from './lookupOverlay';
 import { reportResourceDiagnostic, resolveResourceModels, resolveResourceTables, resourceLayers } from './resourceLayers';
 import { validateModelRowMigration } from './migrateModelRows';
+import { addFetchedTables } from './packageSources';
 
 export type FormPackageInstaller = {
     lookup: Pick<LookupContextValue, 'listTables' | 'deleteScope'>;
@@ -27,11 +28,16 @@ export type FormPackageInstaller = {
     getInstance?: (instanceId: string) => Promise<FormInstance | undefined>;
     saveTemplate: (formId: string, fileName: string, type: string, blob: Blob) => Promise<void>;
     images: Pick<FormImageContextValue, 'saveImage'> & Partial<Pick<FormImageContextValue, 'getImage'>>;
+    // Intent: install at once and leave fetched rows pending, for completePackageSources to finish in the background
+    deferFetches?: boolean;
     };
 
-export function installFormPackage(pkg: BundledFormPackage, installer: FormPackageInstaller, preserveInstances = false): Promise<string>
+export async function installFormPackage(source: BundledFormPackage, installer: FormPackageInstaller, preserveInstances = false): Promise<string>
 {
-    const formId = pkg.form.formId ?? crypto.randomUUID();
+    const formId = source.form.formId ?? crypto.randomUUID();
+    await installer.models.resources.initialise();
+    // Intent: fetch before joining the install queue, so a slow download never holds up other installs
+    const { pkg, incomplete } = await addFetchedTables(source, installer.models.resources.read()[formId]?.published.tables ?? [], !installer.deferFetches);
     return installer.models.resources.run(async () =>
     {
         requireFormScope(formId);
@@ -44,7 +50,7 @@ export function installFormPackage(pkg: BundledFormPackage, installer: FormPacka
         const draft = { ...previous, [formId]: snapshotOf(identified) };
         const views = validateCandidate(app, draft, formId);
         const staged = await preparePackageAssets(identified, installer.images, views);
-        const next = { ...previous, [formId]: snapshotOf(staged.pkg) };
+        const next = { ...previous, [formId]: { ...snapshotOf(staged.pkg), ...(incomplete ? { pending: pkg.mods } : {}) } };
         const effective = validateCandidate(app, next, formId);
         const previousForm = await installer.getForm?.(formId);
 
