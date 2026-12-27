@@ -1413,81 +1413,34 @@
                           "type": "looper",
                           "param": "spellGroups",
                           "label": "Spell Groups",
-                          "addRows": true,
+                          "addRows": false,
                           "value": [],
                           "controls": [
                             {
-                              "type": "label",
-                              "param": "groupTitle",
-                              "label": "{label?\"{label}\":\"New group\"}{slots?\" ({slots} slots)\":\"\"}",
-                              "labelHeading": "h5",
-                              "cellClassName": "col-10"
+                              "type": "text",
+                              "param": "label",
+                              "hidden": true
                             },
                             {
-                              "type": "popup",
-                              "param": "editGroup",
-                              "label": "Edit",
-                              "triggerVariant": "outline-secondary",
-                              "triggerSize": "sm",
-                              "triggerWrapperClassName": "mb-3 col-2 text-end",
-                              "controls": [
-                                {
-                                  "type": "text",
-                                  "param": "label",
-                                  "label": "Title",
-                                  "stacked": true,
-                                  "cellClassName": "sm-col-8"
-                                },
-                                {
-                                  "type": "text",
-                                  "param": "slots",
-                                  "label": "Slots",
-                                  "valueType": "int",
-                                  "stacked": true,
-                                  "cellClassName": "sm-col-4"
-                                },
-                                {
-                                  "type": "text",
-                                  "param": "kind",
-                                  "label": "Kind",
-                                  "hidden": true
-                                },
-                                {
-                                  "type": "text",
-                                  "param": "level",
-                                  "label": "Level",
-                                  "hidden": true
-                                },
-                                {
-                                  "type": "looper",
-                                  "param": "spells",
-                                  "label": "Spells",
-                                  "addRows": true,
-                                  "cellClassName": "col-6 lg-col-4",
-                                  "value": [],
-                                  "controls": [
-                                    {
-                                      "type": "model",
-                                      "param": "spell",
-                                      "src": "dnd5e.spell",
-                                      "controls": [
-                                        {
-                                          "type": "text",
-                                          "param": "name",
-                                          "label": "Spell",
-                                          "cellClassName": "sm-col-7"
-                                        },
-                                        {
-                                          "type": "text",
-                                          "param": "usage",
-                                          "label": "Note",
-                                          "cellClassName": "sm-col-5"
-                                        }
-                                      ]
-                                    }
-                                  ]
-                                }
-                              ]
+                              "type": "text",
+                              "param": "slots",
+                              "hidden": true
+                            },
+                            {
+                              "type": "text",
+                              "param": "kind",
+                              "hidden": true
+                            },
+                            {
+                              "type": "text",
+                              "param": "level",
+                              "hidden": true
+                            },
+                            {
+                              "type": "label",
+                              "param": "groupTitle",
+                              "label": "{label}{slots?\" ({slots} slots)\":\"\"}",
+                              "labelHeading": "h5"
                             },
                             {
                               "type": "looper",
