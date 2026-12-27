@@ -1,7 +1,7 @@
 {
   "formId": "b61ec5ff-a7fb-4d4a-97e2-5a199662bf13",
   "label": "OotA - Chapter 2: Into Darkness",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "displayParam": [
     "sessionDate",
     "playersPresent"
@@ -247,6 +247,12 @@
                       ]
                     }
                   ]
+                },
+                {
+                  "type": "textarea",
+                  "param": "dmNotes",
+                  "label": "DM Notes",
+                  "rows": 3
                 }
               ]
             },
@@ -460,6 +466,12 @@
                       ]
                     }
                   ]
+                },
+                {
+                  "type": "textarea",
+                  "param": "dmNotes",
+                  "label": "DM Notes",
+                  "rows": 3
                 }
               ]
             },
@@ -673,6 +685,12 @@
                       ]
                     }
                   ]
+                },
+                {
+                  "type": "textarea",
+                  "param": "dmNotes",
+                  "label": "DM Notes",
+                  "rows": 3
                 }
               ]
             },
