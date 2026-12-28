@@ -6,7 +6,7 @@
       "overrides": {
         "collection": "NPCs",
         "image": {
-          "src": "ront.png"
+          "src": "prisoners/Ront.png"
         }
       }
     },
@@ -15,7 +15,7 @@
       "overrides": {
         "collection": "NPCs",
         "image": {
-          "src": "buppido.png"
+          "src": "prisoners/Buppido.png"
         }
       }
     },
@@ -24,7 +24,7 @@
       "overrides": {
         "collection": "NPCs",
         "image": {
-          "src": "stool.png"
+          "src": "prisoners/Stool.png"
         }
       }
     },
@@ -33,7 +33,7 @@
       "overrides": {
         "collection": "NPCs",
         "image": {
-          "src": "eldeth-feldrun.png"
+          "src": "prisoners/Eldeth.png"
         }
       }
     },
@@ -42,7 +42,7 @@
       "overrides": {
         "collection": "NPCs",
         "image": {
-          "src": "sarith-kzekarit.png"
+          "src": "prisoners/Sarith.png"
         }
       }
     },
@@ -51,7 +51,7 @@
       "overrides": {
         "collection": "NPCs",
         "image": {
-          "src": "shuushar-the-awakened.png"
+          "src": "prisoners/Shuushar.png"
         }
       }
     },
@@ -60,7 +60,7 @@
       "overrides": {
         "collection": "NPCs",
         "image": {
-          "src": "jimjar.png"
+          "src": "prisoners/JimJar.png"
         }
       }
     },
@@ -69,7 +69,7 @@
       "overrides": {
         "collection": "NPCs",
         "image": {
-          "src": "prince-derendil.png"
+          "src": "prisoners/Derendil.png"
         }
       }
     },
@@ -78,7 +78,7 @@
       "overrides": {
         "collection": "NPCs",
         "image": {
-          "src": "topsy.png"
+          "src": "prisoners/Topsy.png"
         }
       }
     },
@@ -87,7 +87,7 @@
       "overrides": {
         "collection": "NPCs",
         "image": {
-          "src": "turvy.png"
+          "src": "prisoners/Turvey.png"
         }
       }
     },
@@ -97,7 +97,7 @@
         "name": "Jorlan Duskryn",
         "collection": "The Drow",
         "image": {
-          "src": "jorlan-duskryn.png"
+          "src": "drow/Jorlan.png"
         }
       }
     },
@@ -107,7 +107,7 @@
         "name": "Shoor Vandree",
         "collection": "The Drow",
         "image": {
-          "src": "shoor-vandree.png"
+          "src": "drow/Shoor.png"
         }
       }
     },
@@ -116,7 +116,7 @@
       "overrides": {
         "collection": "The Drow",
         "image": {
-          "src": "ilvara-mizzrym.png"
+          "src": "drow/Ilvara.png"
         }
       }
     },
@@ -125,7 +125,7 @@
       "overrides": {
         "collection": "The Drow",
         "image": {
-          "src": "asha-vandree.png"
+          "src": "drow/Asha.png"
         }
       }
     },
@@ -134,7 +134,7 @@
       "overrides": {
         "collection": "The Drow",
         "image": {
-          "src": "drow.png"
+          "src": "drow/Drow.png"
         }
       }
     },
@@ -143,7 +143,7 @@
       "overrides": {
         "collection": "The Drow",
         "image": {
-          "src": "drow-elite-warrior.png"
+          "src": "drow/Drow Elite Warrior.png"
         }
       }
     },
@@ -152,7 +152,7 @@
       "overrides": {
         "collection": "The Drow",
         "image": {
-          "src": "quaggoth.png"
+          "src": "drow/Quaggoth.png"
         }
       }
     },
@@ -161,7 +161,7 @@
       "overrides": {
         "collection": "The Drow",
         "image": {
-          "src": "giant-spider.png"
+          "src": "drow/Giant Spider.png"
         }
       }
     },
@@ -170,7 +170,7 @@
       "overrides": {
         "collection": "The Drow",
         "image": {
-          "src": "yochlol.png"
+          "src": "demons/Yochlol.png"
         }
       }
     },
@@ -180,7 +180,7 @@
         "collection": "The Demons",
         "session": "1",
         "image": {
-          "src": "chasme.png"
+          "src": "demons/Chasme.png"
         }
       }
     },
@@ -190,7 +190,7 @@
         "collection": "The Demons",
         "session": "1",
         "image": {
-          "src": "vrock.png"
+          "src": "demons/Vrock.png"
         }
       }
     }

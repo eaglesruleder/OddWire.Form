@@ -1,7 +1,7 @@
 {
   "formId": "5e550001-0001-4001-8001-000000000001",
   "label": "OotA - Chapter 1: Five Days in Velkynvelve",
-  "version": "1.17.0",
+  "version": "1.18.0",
   "displayParam": [
     "sessionDate",
     "playersPresent"
@@ -27,6 +27,16 @@
           "stacked": true,
           "cellClassName": "sm-col-12 lg-col-6",
           "value": "Javert, Gregory, Victor, Leandros"
+        },
+        {
+          "type": "image",
+          "param": "velkynvelve",
+          "label": "Velkynvelve",
+          "disabled": true,
+          "thumbfull": true,
+          "value": {
+            "src": "Velkynvelve.png"
+          }
         },
         {
           "type": "textarea",
