@@ -1,0 +1,1767 @@
+{
+  "formId": "66666666-6666-4666-8666-666666666666",
+  "label": "Character Sheet",
+  "version": "0.1.0",
+  "displayParam": [
+    "name",
+    "classLevel",
+    "race",
+    null,
+    "hp",
+    "ac",
+    "passive"
+  ],
+  "thumbnailParam": "image",
+  "groupParam": "campaign",
+  "filterParam": [
+    "player"
+  ],
+  "orderParam": [
+    "name"
+  ],
+  "export": {
+    "json": true
+  },
+  "controls": [
+    {
+      "type": "tab",
+      "param": "tabPlay",
+      "label": "Play",
+      "controls": [
+        {
+          "type": "image",
+          "param": "image",
+          "label": "Portrait",
+          "cellClassName": "lg-col-3"
+        },
+        {
+          "type": "layoutColumn",
+          "param": "identityColumn",
+          "cellClassName": "lg-col-9",
+          "controls": [
+            {
+              "type": "text",
+              "param": "name",
+              "label": "Name",
+              "stacked": true,
+              "cellClassName": "sm-col-6"
+            },
+            {
+              "type": "text",
+              "param": "player",
+              "label": "Player",
+              "stacked": true,
+              "cellClassName": "sm-col-6"
+            },
+            {
+              "type": "text",
+              "param": "classLevel",
+              "label": "Class & Level",
+              "stacked": true,
+              "cellClassName": "sm-col-6"
+            },
+            {
+              "type": "text",
+              "param": "race",
+              "label": "Race",
+              "stacked": true,
+              "cellClassName": "sm-col-6"
+            },
+            {
+              "type": "text",
+              "param": "background",
+              "label": "Background",
+              "stacked": true,
+              "cellClassName": "sm-col-6"
+            },
+            {
+              "type": "text",
+              "param": "campaign",
+              "label": "Campaign",
+              "stacked": true,
+              "cellClassName": "sm-col-6"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "param": "ac",
+          "label": "AC",
+          "stacked": true,
+          "cellClassName": "col-4 lg-col-2"
+        },
+        {
+          "type": "text",
+          "param": "initiative",
+          "label": "Initiative",
+          "stacked": true,
+          "cellClassName": "col-4 lg-col-2"
+        },
+        {
+          "type": "text",
+          "param": "speed",
+          "label": "Speed",
+          "stacked": true,
+          "cellClassName": "col-4 lg-col-2"
+        },
+        {
+          "type": "text",
+          "param": "profBonus",
+          "label": "Prof.",
+          "stacked": true,
+          "cellClassName": "col-4 lg-col-2"
+        },
+        {
+          "type": "text",
+          "param": "passive",
+          "label": "Passive",
+          "stacked": true,
+          "cellClassName": "col-4 lg-col-2"
+        },
+        {
+          "type": "text",
+          "param": "spellSaveDc",
+          "label": "Spell DC",
+          "stacked": true,
+          "cellClassName": "col-4 lg-col-2"
+        },
+        {
+          "type": "label",
+          "param": "healthHeading",
+          "label": "Health",
+          "labelHeading": "h3"
+        },
+        {
+          "type": "text",
+          "param": "hpCurrent",
+          "label": "Current HP",
+          "stacked": true,
+          "valueType": "int",
+          "cellClassName": "col-6 lg-col-3"
+        },
+        {
+          "type": "text",
+          "param": "hp",
+          "label": "Max HP",
+          "stacked": true,
+          "valueType": "int",
+          "cellClassName": "col-6 lg-col-3"
+        },
+        {
+          "type": "text",
+          "param": "hpTemp",
+          "label": "Temp HP",
+          "stacked": true,
+          "valueType": "int",
+          "cellClassName": "col-6 lg-col-3"
+        },
+        {
+          "type": "text",
+          "param": "hitDice",
+          "label": "Hit Dice Left",
+          "stacked": true,
+          "placeholder": "3 / 3d10",
+          "cellClassName": "col-6 lg-col-3"
+        },
+        {
+          "type": "radio",
+          "param": "deathSuccesses",
+          "label": "Death Successes",
+          "stacked": true,
+          "cellClassName": "lg-col-6",
+          "controls": [
+            {
+              "value": "0",
+              "label": "0"
+            },
+            {
+              "value": "1",
+              "label": "1"
+            },
+            {
+              "value": "2",
+              "label": "2"
+            },
+            {
+              "value": "3",
+              "label": "3"
+            }
+          ]
+        },
+        {
+          "type": "radio",
+          "param": "deathFailures",
+          "label": "Death Failures",
+          "stacked": true,
+          "cellClassName": "lg-col-6",
+          "controls": [
+            {
+              "value": "0",
+              "label": "0"
+            },
+            {
+              "value": "1",
+              "label": "1"
+            },
+            {
+              "value": "2",
+              "label": "2"
+            },
+            {
+              "value": "3",
+              "label": "3"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "param": "conditions",
+          "label": "Conditions",
+          "stacked": true,
+          "cellClassName": "sm-col-6"
+        },
+        {
+          "type": "text",
+          "param": "exhaustion",
+          "label": "Exhaustion",
+          "stacked": true,
+          "valueType": "int",
+          "cellClassName": "sm-col-3"
+        },
+        {
+          "type": "checkbox",
+          "param": "inspiration",
+          "label": "Inspiration",
+          "cellClassName": "sm-col-3"
+        },
+        {
+          "type": "label",
+          "param": "attackHeading",
+          "label": "Attacks",
+          "labelHeading": "h3"
+        },
+        {
+          "type": "looper",
+          "param": "attacks",
+          "label": "Attacks",
+          "addRows": "+ Add Attack",
+          "value": [
+            {}
+          ],
+          "controls": [
+            {
+              "type": "text",
+              "param": "name",
+              "ariaLabel": "Attack",
+              "placeholder": "Attack",
+              "cellClassName": "sm-col-6 lg-col-4"
+            },
+            {
+              "type": "text",
+              "param": "toHit",
+              "ariaLabel": "To hit",
+              "placeholder": "To hit",
+              "cellClassName": "col-4 sm-col-2"
+            },
+            {
+              "type": "text",
+              "param": "damage",
+              "ariaLabel": "Damage",
+              "placeholder": "Damage",
+              "cellClassName": "col-8 sm-col-4 lg-col-3"
+            },
+            {
+              "type": "text",
+              "param": "notes",
+              "ariaLabel": "Notes",
+              "placeholder": "Notes",
+              "cellClassName": "lg-col-3"
+            }
+          ]
+        },
+        {
+          "type": "label",
+          "param": "resourceHeading",
+          "label": "Limited Uses",
+          "labelHeading": "h3"
+        },
+        {
+          "type": "looper",
+          "param": "resources",
+          "label": "Limited Uses",
+          "addRows": "+ Add Resource",
+          "value": [
+            {}
+          ],
+          "controls": [
+            {
+              "type": "text",
+              "param": "name",
+              "ariaLabel": "Resource",
+              "placeholder": "Resource",
+              "cellClassName": "sm-col-5"
+            },
+            {
+              "type": "text",
+              "param": "left",
+              "ariaLabel": "Left",
+              "placeholder": "Left",
+              "valueType": "int",
+              "cellClassName": "col-3 sm-col-2"
+            },
+            {
+              "type": "text",
+              "param": "max",
+              "ariaLabel": "Max",
+              "placeholder": "Max",
+              "valueType": "int",
+              "cellClassName": "col-3 sm-col-2"
+            },
+            {
+              "type": "dropdown",
+              "param": "recharge",
+              "placeholder": "Recharge",
+              "cellClassName": "col-6 sm-col-3",
+              "controls": [
+                {
+                  "value": "Short Rest",
+                  "label": "Short Rest"
+                },
+                {
+                  "value": "Long Rest",
+                  "label": "Long Rest"
+                },
+                {
+                  "value": "Dawn",
+                  "label": "Dawn"
+                },
+                {
+                  "value": "Other",
+                  "label": "Other"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "textarea",
+          "param": "sessionNotes",
+          "label": "Session Notes",
+          "rows": 4
+        }
+      ]
+    },
+    {
+      "type": "tab",
+      "param": "tabStats",
+      "label": "Stats",
+      "controls": [
+        {
+          "type": "layoutColumn",
+          "param": "strColumn",
+          "cellClassName": "lg-col-6",
+          "controls": [
+            {
+              "type": "label",
+              "param": "strHeading",
+              "label": "Strength",
+              "labelHeading": "h3"
+            },
+            {
+              "type": "text",
+              "param": "strAttr",
+              "label": "Score",
+              "stacked": true,
+              "valueType": "int",
+              "cellClassName": "col-6"
+            },
+            {
+              "type": "text",
+              "param": "strMod",
+              "label": "Modifier",
+              "stacked": true,
+              "cellClassName": "col-6"
+            },
+            {
+              "type": "checkbox",
+              "param": "strSaveProf",
+              "label": "Saving Throw",
+              "cellClassName": "col-8"
+            },
+            {
+              "type": "text",
+              "param": "strSave",
+              "ariaLabel": "Saving Throw bonus",
+              "placeholder": "+0",
+              "cellClassName": "col-4"
+            },
+            {
+              "type": "checkbox",
+              "param": "athleticsProf",
+              "label": "Athletics",
+              "cellClassName": "col-8"
+            },
+            {
+              "type": "text",
+              "param": "athletics",
+              "ariaLabel": "Athletics bonus",
+              "placeholder": "+0",
+              "cellClassName": "col-4"
+            }
+          ]
+        },
+        {
+          "type": "layoutColumn",
+          "param": "dexColumn",
+          "cellClassName": "lg-col-6",
+          "controls": [
+            {
+              "type": "label",
+              "param": "dexHeading",
+              "label": "Dexterity",
+              "labelHeading": "h3"
+            },
+            {
+              "type": "text",
+              "param": "dexAttr",
+              "label": "Score",
+              "stacked": true,
+              "valueType": "int",
+              "cellClassName": "col-6"
+            },
+            {
+              "type": "text",
+              "param": "dexMod",
+              "label": "Modifier",
+              "stacked": true,
+              "cellClassName": "col-6"
+            },
+            {
+              "type": "checkbox",
+              "param": "dexSaveProf",
+              "label": "Saving Throw",
+              "cellClassName": "col-8"
+            },
+            {
+              "type": "text",
+              "param": "dexSave",
+              "ariaLabel": "Saving Throw bonus",
+              "placeholder": "+0",
+              "cellClassName": "col-4"
+            },
+            {
+              "type": "checkbox",
+              "param": "acrobaticsProf",
+              "label": "Acrobatics",
+              "cellClassName": "col-8"
+            },
+            {
+              "type": "text",
+              "param": "acrobatics",
+              "ariaLabel": "Acrobatics bonus",
+              "placeholder": "+0",
+              "cellClassName": "col-4"
+            },
+            {
+              "type": "checkbox",
+              "param": "sleightOfHandProf",
+              "label": "Sleight of Hand",
+              "cellClassName": "col-8"
+            },
+            {
+              "type": "text",
+              "param": "sleightOfHand",
+              "ariaLabel": "Sleight of Hand bonus",
+              "placeholder": "+0",
+              "cellClassName": "col-4"
+            },
+            {
+              "type": "checkbox",
+              "param": "stealthProf",
+              "label": "Stealth",
+              "cellClassName": "col-8"
+            },
+            {
+              "type": "text",
+              "param": "stealth",
+              "ariaLabel": "Stealth bonus",
+              "placeholder": "+0",
+              "cellClassName": "col-4"
+            }
+          ]
+        },
+        {
+          "type": "layoutColumn",
+          "param": "conColumn",
+          "cellClassName": "lg-col-6",
+          "controls": [
+            {
+              "type": "label",
+              "param": "conHeading",
+              "label": "Constitution",
+              "labelHeading": "h3"
+            },
+            {
+              "type": "text",
+              "param": "conAttr",
+              "label": "Score",
+              "stacked": true,
+              "valueType": "int",
+              "cellClassName": "col-6"
+            },
+            {
+              "type": "text",
+              "param": "conMod",
+              "label": "Modifier",
+              "stacked": true,
+              "cellClassName": "col-6"
+            },
+            {
+              "type": "checkbox",
+              "param": "conSaveProf",
+              "label": "Saving Throw",
+              "cellClassName": "col-8"
+            },
+            {
+              "type": "text",
+              "param": "conSave",
+              "ariaLabel": "Saving Throw bonus",
+              "placeholder": "+0",
+              "cellClassName": "col-4"
+            }
+          ]
+        },
+        {
+          "type": "layoutColumn",
+          "param": "intColumn",
+          "cellClassName": "lg-col-6",
+          "controls": [
+            {
+              "type": "label",
+              "param": "intHeading",
+              "label": "Intelligence",
+              "labelHeading": "h3"
+            },
+            {
+              "type": "text",
+              "param": "intAttr",
+              "label": "Score",
+              "stacked": true,
+              "valueType": "int",
+              "cellClassName": "col-6"
+            },
+            {
+              "type": "text",
+              "param": "intMod",
+              "label": "Modifier",
+              "stacked": true,
+              "cellClassName": "col-6"
+            },
+            {
+              "type": "checkbox",
+              "param": "intSaveProf",
+              "label": "Saving Throw",
+              "cellClassName": "col-8"
+            },
+            {
+              "type": "text",
+              "param": "intSave",
+              "ariaLabel": "Saving Throw bonus",
+              "placeholder": "+0",
+              "cellClassName": "col-4"
+            },
+            {
+              "type": "checkbox",
+              "param": "arcanaProf",
+              "label": "Arcana",
+              "cellClassName": "col-8"
+            },
+            {
+              "type": "text",
+              "param": "arcana",
+              "ariaLabel": "Arcana bonus",
+              "placeholder": "+0",
+              "cellClassName": "col-4"
+            },
+            {
+              "type": "checkbox",
+              "param": "historyProf",
+              "label": "History",
+              "cellClassName": "col-8"
+            },
+            {
+              "type": "text",
+              "param": "history",
+              "ariaLabel": "History bonus",
+              "placeholder": "+0",
+              "cellClassName": "col-4"
+            },
+            {
+              "type": "checkbox",
+              "param": "investigationProf",
+              "label": "Investigation",
+              "cellClassName": "col-8"
+            },
+            {
+              "type": "text",
+              "param": "investigation",
+              "ariaLabel": "Investigation bonus",
+              "placeholder": "+0",
+              "cellClassName": "col-4"
+            },
+            {
+              "type": "checkbox",
+              "param": "natureProf",
+              "label": "Nature",
+              "cellClassName": "col-8"
+            },
+            {
+              "type": "text",
+              "param": "nature",
+              "ariaLabel": "Nature bonus",
+              "placeholder": "+0",
+              "cellClassName": "col-4"
+            },
+            {
+              "type": "checkbox",
+              "param": "religionProf",
+              "label": "Religion",
+              "cellClassName": "col-8"
+            },
+            {
+              "type": "text",
+              "param": "religion",
+              "ariaLabel": "Religion bonus",
+              "placeholder": "+0",
+              "cellClassName": "col-4"
+            }
+          ]
+        },
+        {
+          "type": "layoutColumn",
+          "param": "wisColumn",
+          "cellClassName": "lg-col-6",
+          "controls": [
+            {
+              "type": "label",
+              "param": "wisHeading",
+              "label": "Wisdom",
+              "labelHeading": "h3"
+            },
+            {
+              "type": "text",
+              "param": "wisAttr",
+              "label": "Score",
+              "stacked": true,
+              "valueType": "int",
+              "cellClassName": "col-6"
+            },
+            {
+              "type": "text",
+              "param": "wisMod",
+              "label": "Modifier",
+              "stacked": true,
+              "cellClassName": "col-6"
+            },
+            {
+              "type": "checkbox",
+              "param": "wisSaveProf",
+              "label": "Saving Throw",
+              "cellClassName": "col-8"
+            },
+            {
+              "type": "text",
+              "param": "wisSave",
+              "ariaLabel": "Saving Throw bonus",
+              "placeholder": "+0",
+              "cellClassName": "col-4"
+            },
+            {
+              "type": "checkbox",
+              "param": "animalHandlingProf",
+              "label": "Animal Handling",
+              "cellClassName": "col-8"
+            },
+            {
+              "type": "text",
+              "param": "animalHandling",
+              "ariaLabel": "Animal Handling bonus",
+              "placeholder": "+0",
+              "cellClassName": "col-4"
+            },
+            {
+              "type": "checkbox",
+              "param": "insightProf",
+              "label": "Insight",
+              "cellClassName": "col-8"
+            },
+            {
+              "type": "text",
+              "param": "insight",
+              "ariaLabel": "Insight bonus",
+              "placeholder": "+0",
+              "cellClassName": "col-4"
+            },
+            {
+              "type": "checkbox",
+              "param": "medicineProf",
+              "label": "Medicine",
+              "cellClassName": "col-8"
+            },
+            {
+              "type": "text",
+              "param": "medicine",
+              "ariaLabel": "Medicine bonus",
+              "placeholder": "+0",
+              "cellClassName": "col-4"
+            },
+            {
+              "type": "checkbox",
+              "param": "perceptionProf",
+              "label": "Perception",
+              "cellClassName": "col-8"
+            },
+            {
+              "type": "text",
+              "param": "perception",
+              "ariaLabel": "Perception bonus",
+              "placeholder": "+0",
+              "cellClassName": "col-4"
+            },
+            {
+              "type": "checkbox",
+              "param": "survivalProf",
+              "label": "Survival",
+              "cellClassName": "col-8"
+            },
+            {
+              "type": "text",
+              "param": "survival",
+              "ariaLabel": "Survival bonus",
+              "placeholder": "+0",
+              "cellClassName": "col-4"
+            }
+          ]
+        },
+        {
+          "type": "layoutColumn",
+          "param": "chaColumn",
+          "cellClassName": "lg-col-6",
+          "controls": [
+            {
+              "type": "label",
+              "param": "chaHeading",
+              "label": "Charisma",
+              "labelHeading": "h3"
+            },
+            {
+              "type": "text",
+              "param": "chaAttr",
+              "label": "Score",
+              "stacked": true,
+              "valueType": "int",
+              "cellClassName": "col-6"
+            },
+            {
+              "type": "text",
+              "param": "chaMod",
+              "label": "Modifier",
+              "stacked": true,
+              "cellClassName": "col-6"
+            },
+            {
+              "type": "checkbox",
+              "param": "chaSaveProf",
+              "label": "Saving Throw",
+              "cellClassName": "col-8"
+            },
+            {
+              "type": "text",
+              "param": "chaSave",
+              "ariaLabel": "Saving Throw bonus",
+              "placeholder": "+0",
+              "cellClassName": "col-4"
+            },
+            {
+              "type": "checkbox",
+              "param": "deceptionProf",
+              "label": "Deception",
+              "cellClassName": "col-8"
+            },
+            {
+              "type": "text",
+              "param": "deception",
+              "ariaLabel": "Deception bonus",
+              "placeholder": "+0",
+              "cellClassName": "col-4"
+            },
+            {
+              "type": "checkbox",
+              "param": "intimidationProf",
+              "label": "Intimidation",
+              "cellClassName": "col-8"
+            },
+            {
+              "type": "text",
+              "param": "intimidation",
+              "ariaLabel": "Intimidation bonus",
+              "placeholder": "+0",
+              "cellClassName": "col-4"
+            },
+            {
+              "type": "checkbox",
+              "param": "performanceProf",
+              "label": "Performance",
+              "cellClassName": "col-8"
+            },
+            {
+              "type": "text",
+              "param": "performance",
+              "ariaLabel": "Performance bonus",
+              "placeholder": "+0",
+              "cellClassName": "col-4"
+            },
+            {
+              "type": "checkbox",
+              "param": "persuasionProf",
+              "label": "Persuasion",
+              "cellClassName": "col-8"
+            },
+            {
+              "type": "text",
+              "param": "persuasion",
+              "ariaLabel": "Persuasion bonus",
+              "placeholder": "+0",
+              "cellClassName": "col-4"
+            }
+          ]
+        },
+        {
+          "type": "label",
+          "param": "sensesHeading",
+          "label": "Senses & Defences",
+          "labelHeading": "h3"
+        },
+        {
+          "type": "text",
+          "param": "passiveInsight",
+          "label": "Passive Insight",
+          "stacked": true,
+          "valueType": "int",
+          "cellClassName": "sm-col-6 lg-col-4"
+        },
+        {
+          "type": "text",
+          "param": "passiveInvestigation",
+          "label": "Passive Investigation",
+          "stacked": true,
+          "valueType": "int",
+          "cellClassName": "sm-col-6 lg-col-4"
+        },
+        {
+          "type": "text",
+          "param": "darkvision",
+          "label": "Darkvision",
+          "stacked": true,
+          "cellClassName": "lg-col-4"
+        },
+        {
+          "type": "text",
+          "param": "damageRes",
+          "label": "Resistances",
+          "stacked": true,
+          "cellClassName": "lg-col-4"
+        },
+        {
+          "type": "text",
+          "param": "damageImm",
+          "label": "Immunities",
+          "stacked": true,
+          "cellClassName": "lg-col-4"
+        },
+        {
+          "type": "text",
+          "param": "damageVuln",
+          "label": "Vulnerabilities",
+          "stacked": true,
+          "cellClassName": "lg-col-4"
+        },
+        {
+          "type": "label",
+          "param": "proficiencyHeading",
+          "label": "Proficiencies",
+          "labelHeading": "h3"
+        },
+        {
+          "type": "textarea",
+          "param": "languages",
+          "label": "Languages",
+          "rows": 2,
+          "cellClassName": "lg-col-6"
+        },
+        {
+          "type": "textarea",
+          "param": "toolProfs",
+          "label": "Tools",
+          "rows": 2,
+          "cellClassName": "lg-col-6"
+        },
+        {
+          "type": "textarea",
+          "param": "armorProfs",
+          "label": "Armor",
+          "rows": 2,
+          "cellClassName": "lg-col-6"
+        },
+        {
+          "type": "textarea",
+          "param": "weaponProfs",
+          "label": "Weapons",
+          "rows": 2,
+          "cellClassName": "lg-col-6"
+        }
+      ]
+    },
+    {
+      "type": "tab",
+      "param": "tabTraits",
+      "label": "Traits",
+      "controls": [
+        {
+          "type": "label",
+          "param": "classFeaturesHeading",
+          "label": "Class Features",
+          "labelHeading": "h3"
+        },
+        {
+          "type": "looper",
+          "param": "classFeatures",
+          "label": "Class Features",
+          "addRows": "+ Add Feature",
+          "value": [
+            {}
+          ],
+          "controls": [
+            {
+              "type": "collapsible",
+              "param": "classFeaturesItem",
+              "label": "{name?\"{name}\":\"New feature\"}",
+              "labelHeading": "h4",
+              "subtitle": "{source}",
+              "controls": [
+                {
+                  "type": "text",
+                  "param": "name",
+                  "label": "Name",
+                  "stacked": true,
+                  "cellClassName": "sm-col-8"
+                },
+                {
+                  "type": "text",
+                  "param": "source",
+                  "label": "Source",
+                  "stacked": true,
+                  "cellClassName": "sm-col-4"
+                },
+                {
+                  "type": "textarea",
+                  "param": "entries",
+                  "label": "Description",
+                  "rows": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "label",
+          "param": "raceTraitsHeading",
+          "label": "Race Traits",
+          "labelHeading": "h3"
+        },
+        {
+          "type": "looper",
+          "param": "raceTraits",
+          "label": "Race Traits",
+          "addRows": "+ Add Trait",
+          "value": [
+            {}
+          ],
+          "controls": [
+            {
+              "type": "collapsible",
+              "param": "raceTraitsItem",
+              "label": "{name?\"{name}\":\"New trait\"}",
+              "labelHeading": "h4",
+              "subtitle": "{source}",
+              "controls": [
+                {
+                  "type": "text",
+                  "param": "name",
+                  "label": "Name",
+                  "stacked": true,
+                  "cellClassName": "sm-col-8"
+                },
+                {
+                  "type": "text",
+                  "param": "source",
+                  "label": "Source",
+                  "stacked": true,
+                  "cellClassName": "sm-col-4"
+                },
+                {
+                  "type": "textarea",
+                  "param": "entries",
+                  "label": "Description",
+                  "rows": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "label",
+          "param": "featsHeading",
+          "label": "Feats & Background",
+          "labelHeading": "h3"
+        },
+        {
+          "type": "looper",
+          "param": "feats",
+          "label": "Feats & Background",
+          "addRows": "+ Add Feat",
+          "value": [
+            {}
+          ],
+          "controls": [
+            {
+              "type": "collapsible",
+              "param": "featsItem",
+              "label": "{name?\"{name}\":\"New feat\"}",
+              "labelHeading": "h4",
+              "subtitle": "{source}",
+              "controls": [
+                {
+                  "type": "text",
+                  "param": "name",
+                  "label": "Name",
+                  "stacked": true,
+                  "cellClassName": "sm-col-8"
+                },
+                {
+                  "type": "text",
+                  "param": "source",
+                  "label": "Source",
+                  "stacked": true,
+                  "cellClassName": "sm-col-4"
+                },
+                {
+                  "type": "textarea",
+                  "param": "entries",
+                  "label": "Description",
+                  "rows": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "tab",
+      "param": "tabSpells",
+      "label": "Spells",
+      "controls": [
+        {
+          "type": "text",
+          "param": "spellAbility",
+          "label": "Spell Ability",
+          "stacked": true,
+          "cellClassName": "sm-col-6"
+        },
+        {
+          "type": "text",
+          "param": "spellAttack",
+          "label": "Spell Attack",
+          "stacked": true,
+          "cellClassName": "sm-col-6"
+        },
+        {
+          "type": "collapsible",
+          "param": "cantripGroup",
+          "label": "Cantrips",
+          "labelHeading": "h4",
+          "controls": [
+            {
+              "type": "looper",
+              "param": "cantrips",
+              "label": "Spells",
+              "addRows": "+ Add Spell",
+              "value": [
+                {}
+              ],
+              "cellClassName": "col-6 lg-col-4",
+              "controls": [
+                {
+                  "type": "model",
+                  "param": "spell",
+                  "src": "dnd5e.spell"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "collapsible",
+          "param": "spellGroup1",
+          "label": "1st Level",
+          "labelHeading": "h4",
+          "subtitle": "{slots1?\"{slotsLeft1?{slotsLeft1}:{slots1}} / {slots1}\":\"\"}",
+          "controls": [
+            {
+              "type": "text",
+              "param": "slotsLeft1",
+              "label": "Slots Left",
+              "stacked": true,
+              "valueType": "int",
+              "cellClassName": "col-6"
+            },
+            {
+              "type": "text",
+              "param": "slots1",
+              "label": "Slots",
+              "stacked": true,
+              "valueType": "int",
+              "cellClassName": "col-6"
+            },
+            {
+              "type": "looper",
+              "param": "spells1",
+              "label": "Spells",
+              "addRows": "+ Add Spell",
+              "value": [
+                {}
+              ],
+              "cellClassName": "col-6 lg-col-4",
+              "controls": [
+                {
+                  "type": "model",
+                  "param": "spell",
+                  "src": "dnd5e.spell"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "collapsible",
+          "param": "spellGroup2",
+          "label": "2nd Level",
+          "labelHeading": "h4",
+          "subtitle": "{slots2?\"{slotsLeft2?{slotsLeft2}:{slots2}} / {slots2}\":\"\"}",
+          "controls": [
+            {
+              "type": "text",
+              "param": "slotsLeft2",
+              "label": "Slots Left",
+              "stacked": true,
+              "valueType": "int",
+              "cellClassName": "col-6"
+            },
+            {
+              "type": "text",
+              "param": "slots2",
+              "label": "Slots",
+              "stacked": true,
+              "valueType": "int",
+              "cellClassName": "col-6"
+            },
+            {
+              "type": "looper",
+              "param": "spells2",
+              "label": "Spells",
+              "addRows": "+ Add Spell",
+              "value": [
+                {}
+              ],
+              "cellClassName": "col-6 lg-col-4",
+              "controls": [
+                {
+                  "type": "model",
+                  "param": "spell",
+                  "src": "dnd5e.spell"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "collapsible",
+          "param": "spellGroup3",
+          "label": "3rd Level",
+          "labelHeading": "h4",
+          "subtitle": "{slots3?\"{slotsLeft3?{slotsLeft3}:{slots3}} / {slots3}\":\"\"}",
+          "controls": [
+            {
+              "type": "text",
+              "param": "slotsLeft3",
+              "label": "Slots Left",
+              "stacked": true,
+              "valueType": "int",
+              "cellClassName": "col-6"
+            },
+            {
+              "type": "text",
+              "param": "slots3",
+              "label": "Slots",
+              "stacked": true,
+              "valueType": "int",
+              "cellClassName": "col-6"
+            },
+            {
+              "type": "looper",
+              "param": "spells3",
+              "label": "Spells",
+              "addRows": "+ Add Spell",
+              "value": [
+                {}
+              ],
+              "cellClassName": "col-6 lg-col-4",
+              "controls": [
+                {
+                  "type": "model",
+                  "param": "spell",
+                  "src": "dnd5e.spell"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "collapsible",
+          "param": "spellGroup4",
+          "label": "4th Level",
+          "labelHeading": "h4",
+          "subtitle": "{slots4?\"{slotsLeft4?{slotsLeft4}:{slots4}} / {slots4}\":\"\"}",
+          "controls": [
+            {
+              "type": "text",
+              "param": "slotsLeft4",
+              "label": "Slots Left",
+              "stacked": true,
+              "valueType": "int",
+              "cellClassName": "col-6"
+            },
+            {
+              "type": "text",
+              "param": "slots4",
+              "label": "Slots",
+              "stacked": true,
+              "valueType": "int",
+              "cellClassName": "col-6"
+            },
+            {
+              "type": "looper",
+              "param": "spells4",
+              "label": "Spells",
+              "addRows": "+ Add Spell",
+              "value": [
+                {}
+              ],
+              "cellClassName": "col-6 lg-col-4",
+              "controls": [
+                {
+                  "type": "model",
+                  "param": "spell",
+                  "src": "dnd5e.spell"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "collapsible",
+          "param": "spellGroup5",
+          "label": "5th Level",
+          "labelHeading": "h4",
+          "subtitle": "{slots5?\"{slotsLeft5?{slotsLeft5}:{slots5}} / {slots5}\":\"\"}",
+          "controls": [
+            {
+              "type": "text",
+              "param": "slotsLeft5",
+              "label": "Slots Left",
+              "stacked": true,
+              "valueType": "int",
+              "cellClassName": "col-6"
+            },
+            {
+              "type": "text",
+              "param": "slots5",
+              "label": "Slots",
+              "stacked": true,
+              "valueType": "int",
+              "cellClassName": "col-6"
+            },
+            {
+              "type": "looper",
+              "param": "spells5",
+              "label": "Spells",
+              "addRows": "+ Add Spell",
+              "value": [
+                {}
+              ],
+              "cellClassName": "col-6 lg-col-4",
+              "controls": [
+                {
+                  "type": "model",
+                  "param": "spell",
+                  "src": "dnd5e.spell"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "collapsible",
+          "param": "spellGroup6",
+          "label": "6th Level",
+          "labelHeading": "h4",
+          "subtitle": "{slots6?\"{slotsLeft6?{slotsLeft6}:{slots6}} / {slots6}\":\"\"}",
+          "controls": [
+            {
+              "type": "text",
+              "param": "slotsLeft6",
+              "label": "Slots Left",
+              "stacked": true,
+              "valueType": "int",
+              "cellClassName": "col-6"
+            },
+            {
+              "type": "text",
+              "param": "slots6",
+              "label": "Slots",
+              "stacked": true,
+              "valueType": "int",
+              "cellClassName": "col-6"
+            },
+            {
+              "type": "looper",
+              "param": "spells6",
+              "label": "Spells",
+              "addRows": "+ Add Spell",
+              "value": [
+                {}
+              ],
+              "cellClassName": "col-6 lg-col-4",
+              "controls": [
+                {
+                  "type": "model",
+                  "param": "spell",
+                  "src": "dnd5e.spell"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "collapsible",
+          "param": "spellGroup7",
+          "label": "7th Level",
+          "labelHeading": "h4",
+          "subtitle": "{slots7?\"{slotsLeft7?{slotsLeft7}:{slots7}} / {slots7}\":\"\"}",
+          "controls": [
+            {
+              "type": "text",
+              "param": "slotsLeft7",
+              "label": "Slots Left",
+              "stacked": true,
+              "valueType": "int",
+              "cellClassName": "col-6"
+            },
+            {
+              "type": "text",
+              "param": "slots7",
+              "label": "Slots",
+              "stacked": true,
+              "valueType": "int",
+              "cellClassName": "col-6"
+            },
+            {
+              "type": "looper",
+              "param": "spells7",
+              "label": "Spells",
+              "addRows": "+ Add Spell",
+              "value": [
+                {}
+              ],
+              "cellClassName": "col-6 lg-col-4",
+              "controls": [
+                {
+                  "type": "model",
+                  "param": "spell",
+                  "src": "dnd5e.spell"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "collapsible",
+          "param": "spellGroup8",
+          "label": "8th Level",
+          "labelHeading": "h4",
+          "subtitle": "{slots8?\"{slotsLeft8?{slotsLeft8}:{slots8}} / {slots8}\":\"\"}",
+          "controls": [
+            {
+              "type": "text",
+              "param": "slotsLeft8",
+              "label": "Slots Left",
+              "stacked": true,
+              "valueType": "int",
+              "cellClassName": "col-6"
+            },
+            {
+              "type": "text",
+              "param": "slots8",
+              "label": "Slots",
+              "stacked": true,
+              "valueType": "int",
+              "cellClassName": "col-6"
+            },
+            {
+              "type": "looper",
+              "param": "spells8",
+              "label": "Spells",
+              "addRows": "+ Add Spell",
+              "value": [
+                {}
+              ],
+              "cellClassName": "col-6 lg-col-4",
+              "controls": [
+                {
+                  "type": "model",
+                  "param": "spell",
+                  "src": "dnd5e.spell"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "collapsible",
+          "param": "spellGroup9",
+          "label": "9th Level",
+          "labelHeading": "h4",
+          "subtitle": "{slots9?\"{slotsLeft9?{slotsLeft9}:{slots9}} / {slots9}\":\"\"}",
+          "controls": [
+            {
+              "type": "text",
+              "param": "slotsLeft9",
+              "label": "Slots Left",
+              "stacked": true,
+              "valueType": "int",
+              "cellClassName": "col-6"
+            },
+            {
+              "type": "text",
+              "param": "slots9",
+              "label": "Slots",
+              "stacked": true,
+              "valueType": "int",
+              "cellClassName": "col-6"
+            },
+            {
+              "type": "looper",
+              "param": "spells9",
+              "label": "Spells",
+              "addRows": "+ Add Spell",
+              "value": [
+                {}
+              ],
+              "cellClassName": "col-6 lg-col-4",
+              "controls": [
+                {
+                  "type": "model",
+                  "param": "spell",
+                  "src": "dnd5e.spell"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "textarea",
+          "param": "spellNotes",
+          "label": "Spell Notes",
+          "rows": 3
+        }
+      ]
+    },
+    {
+      "type": "tab",
+      "param": "tabGear",
+      "label": "Gear",
+      "controls": [
+        {
+          "type": "text",
+          "param": "cp",
+          "label": "CP",
+          "stacked": true,
+          "valueType": "int",
+          "cellClassName": "col-4 sm-col-2"
+        },
+        {
+          "type": "text",
+          "param": "sp",
+          "label": "SP",
+          "stacked": true,
+          "valueType": "int",
+          "cellClassName": "col-4 sm-col-2"
+        },
+        {
+          "type": "text",
+          "param": "ep",
+          "label": "EP",
+          "stacked": true,
+          "valueType": "int",
+          "cellClassName": "col-4 sm-col-2"
+        },
+        {
+          "type": "text",
+          "param": "gp",
+          "label": "GP",
+          "stacked": true,
+          "valueType": "int",
+          "cellClassName": "col-4 sm-col-2"
+        },
+        {
+          "type": "text",
+          "param": "pp",
+          "label": "PP",
+          "stacked": true,
+          "valueType": "int",
+          "cellClassName": "col-4 sm-col-2"
+        },
+        {
+          "type": "label",
+          "param": "equipmentHeading",
+          "label": "Equipment",
+          "labelHeading": "h3"
+        },
+        {
+          "type": "looper",
+          "param": "equipment",
+          "label": "Equipment",
+          "addRows": "+ Add Item",
+          "value": [
+            {}
+          ],
+          "controls": [
+            {
+              "type": "text",
+              "param": "name",
+              "ariaLabel": "Item",
+              "placeholder": "Item",
+              "cellClassName": "sm-col-5"
+            },
+            {
+              "type": "text",
+              "param": "quantity",
+              "ariaLabel": "Qty",
+              "placeholder": "Qty",
+              "valueType": "int",
+              "cellClassName": "col-4 sm-col-2"
+            },
+            {
+              "type": "text",
+              "param": "weight",
+              "ariaLabel": "Weight",
+              "placeholder": "Weight",
+              "cellClassName": "col-8 sm-col-2"
+            },
+            {
+              "type": "text",
+              "param": "notes",
+              "ariaLabel": "Notes",
+              "placeholder": "Notes",
+              "cellClassName": "sm-col-3"
+            }
+          ]
+        },
+        {
+          "type": "label",
+          "param": "magicHeading",
+          "label": "Magic Items",
+          "labelHeading": "h3"
+        },
+        {
+          "type": "looper",
+          "param": "magicItems",
+          "label": "Magic Items",
+          "addRows": "+ Add Magic Item",
+          "value": [
+            {}
+          ],
+          "controls": [
+            {
+              "type": "collapsible",
+              "param": "magicItem",
+              "label": "{name?\"{name}\":\"New magic item\"}",
+              "labelHeading": "h4",
+              "subtitle": "{attuned?\"Attuned\":\"\"}",
+              "controls": [
+                {
+                  "type": "text",
+                  "param": "name",
+                  "label": "Name",
+                  "stacked": true,
+                  "cellClassName": "sm-col-6"
+                },
+                {
+                  "type": "text",
+                  "param": "charges",
+                  "label": "Charges",
+                  "stacked": true,
+                  "cellClassName": "sm-col-3"
+                },
+                {
+                  "type": "checkbox",
+                  "param": "attuned",
+                  "label": "Attuned",
+                  "cellClassName": "sm-col-3"
+                },
+                {
+                  "type": "textarea",
+                  "param": "entries",
+                  "label": "Description",
+                  "rows": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "textarea",
+          "param": "treasure",
+          "label": "Treasure",
+          "rows": 3
+        }
+      ]
+    },
+    {
+      "type": "tab",
+      "param": "tabStory",
+      "label": "Story",
+      "controls": [
+        {
+          "type": "text",
+          "param": "alignment",
+          "label": "Alignment",
+          "stacked": true,
+          "cellClassName": "col-6 lg-col-3"
+        },
+        {
+          "type": "text",
+          "param": "faith",
+          "label": "Faith",
+          "stacked": true,
+          "cellClassName": "col-6 lg-col-3"
+        },
+        {
+          "type": "text",
+          "param": "age",
+          "label": "Age",
+          "stacked": true,
+          "cellClassName": "col-6 lg-col-3"
+        },
+        {
+          "type": "text",
+          "param": "size",
+          "label": "Size",
+          "stacked": true,
+          "cellClassName": "col-6 lg-col-3"
+        },
+        {
+          "type": "text",
+          "param": "height",
+          "label": "Height",
+          "stacked": true,
+          "cellClassName": "col-6 lg-col-3"
+        },
+        {
+          "type": "text",
+          "param": "weight",
+          "label": "Weight",
+          "stacked": true,
+          "cellClassName": "col-6 lg-col-3"
+        },
+        {
+          "type": "text",
+          "param": "eyes",
+          "label": "Eyes",
+          "stacked": true,
+          "cellClassName": "col-6 lg-col-3"
+        },
+        {
+          "type": "text",
+          "param": "hair",
+          "label": "Hair",
+          "stacked": true,
+          "cellClassName": "col-6 lg-col-3"
+        },
+        {
+          "type": "textarea",
+          "param": "appearance",
+          "label": "Appearance",
+          "rows": 3
+        },
+        {
+          "type": "textarea",
+          "param": "personality",
+          "label": "Personality",
+          "rows": 3,
+          "cellClassName": "lg-col-6"
+        },
+        {
+          "type": "textarea",
+          "param": "ideals",
+          "label": "Ideals",
+          "rows": 3,
+          "cellClassName": "lg-col-6"
+        },
+        {
+          "type": "textarea",
+          "param": "bonds",
+          "label": "Bonds",
+          "rows": 3,
+          "cellClassName": "lg-col-6"
+        },
+        {
+          "type": "textarea",
+          "param": "flaws",
+          "label": "Flaws",
+          "rows": 3,
+          "cellClassName": "lg-col-6"
+        },
+        {
+          "type": "textarea",
+          "param": "backstory",
+          "label": "Backstory",
+          "rows": 8
+        },
+        {
+          "type": "textarea",
+          "param": "allies",
+          "label": "Allies & Organisations",
+          "rows": 4
+        },
+        {
+          "type": "textarea",
+          "param": "goals",
+          "label": "Goals",
+          "rows": 3
+        }
+      ]
+    }
+  ]
+}
