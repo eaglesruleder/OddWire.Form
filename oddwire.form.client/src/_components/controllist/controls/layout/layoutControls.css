@@ -30,6 +30,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.collapsible-header .collapsible-title { width: auto; }   /* .fill's 100% would squeeze the subtitle */
 .collapsible-subtitle {
   flex: 0 1 auto;
   min-width: 0;
