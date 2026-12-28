@@ -1,15 +1,78 @@
 {
   "version": "v2.42.1",
   "monsters": [
-    "Violet Fungus|MM",
-    "Gas Spore|MM",
-    "Shrieker|MM",
-    "Carrion Crawler|MM",
-    "Duergar|MM",
-    "Duergar Kavalrachni|MTF",
-    "Male Steeder|OotA",
-    "Female Steeder|OotA",
-    "Wererat|MM"
+    {
+      "base": "Violet Fungus|MM",
+      "overrides": {
+        "image": {
+          "src": "fungi_caverns/Violet Fungi.png"
+        }
+      }
+    },
+    {
+      "base": "Gas Spore|MM",
+      "overrides": {
+        "image": {
+          "src": "fungi_caverns/Gas Spore.png"
+        }
+      }
+    },
+    {
+      "base": "Shrieker|MM",
+      "overrides": {
+        "image": {
+          "src": "fungi_caverns/Shreikers.png"
+        }
+      }
+    },
+    {
+      "base": "Carrion Crawler|MM",
+      "overrides": {
+        "image": {
+          "src": "fungi_caverns/Carrion Crawler.png"
+        }
+      }
+    },
+    {
+      "base": "Duergar|MM",
+      "overrides": {
+        "image": {
+          "src": "traders/Duergar.png"
+        }
+      }
+    },
+    {
+      "base": "Duergar Kavalrachni|MTF",
+      "overrides": {
+        "image": {
+          "src": "traders/Duergar.png"
+        }
+      }
+    },
+    {
+      "base": "Male Steeder|OotA",
+      "overrides": {
+        "image": {
+          "src": "traders/Steeder.png"
+        }
+      }
+    },
+    {
+      "base": "Female Steeder|OotA",
+      "overrides": {
+        "image": {
+          "src": "traders/Steeder.png"
+        }
+      }
+    },
+    {
+      "base": "Wererat|MM",
+      "overrides": {
+        "image": {
+          "src": "fungi_caverns/Wererat.png"
+        }
+      }
+    }
   ],
   "encounters": [
     {

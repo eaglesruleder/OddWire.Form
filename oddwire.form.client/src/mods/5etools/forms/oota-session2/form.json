@@ -1,7 +1,7 @@
 {
   "formId": "b61ec5ff-a7fb-4d4a-97e2-5a199662bf13",
   "label": "OotA - Chapter 2: Into Darkness",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "displayParam": [
     "sessionDate",
     "playersPresent"
@@ -25,6 +25,16 @@
           "label": "Players Present",
           "stacked": true,
           "cellClassName": "sm-col-12 lg-col-6"
+        },
+        {
+          "type": "image",
+          "param": "underdark",
+          "label": "The Underdark",
+          "disabled": true,
+          "thumbfull": true,
+          "value": {
+            "src": "Underdark.jpg"
+          }
         },
         {
           "type": "textarea",
