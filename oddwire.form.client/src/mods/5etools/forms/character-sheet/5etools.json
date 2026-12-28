@@ -1,0 +1,19 @@
+{
+  "version": "v2.42.1",
+  "spells": [
+    "Burning Hands|PHB",
+    "Cure Wounds|PHB",
+    "Faerie Fire|PHB",
+    "Flaming Sphere|PHB",
+    "Healing Word|PHB",
+    "Inflict Wounds|PHB",
+    "Light|PHB",
+    "Mending|PHB",
+    "Prayer of Healing|PHB",
+    "Sacred Flame|PHB",
+    "Scorching Ray|PHB",
+    "Silence|PHB",
+    "Spiritual Weapon|PHB",
+    "Thaumaturgy|PHB"
+  ]
+}

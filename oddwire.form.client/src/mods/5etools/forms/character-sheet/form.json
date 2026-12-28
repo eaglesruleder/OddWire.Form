@@ -1,7 +1,7 @@
 {
   "formId": "66666666-6666-4666-8666-666666666666",
   "label": "Character Sheet",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayParam": [
     "name",
     "classLevel",
@@ -13,9 +13,6 @@
   ],
   "thumbnailParam": "image",
   "groupParam": "campaign",
-  "filterParam": [
-    "player"
-  ],
   "orderParam": [
     "name"
   ],
@@ -43,15 +40,7 @@
               "type": "text",
               "param": "name",
               "label": "Name",
-              "stacked": true,
-              "cellClassName": "sm-col-6"
-            },
-            {
-              "type": "text",
-              "param": "player",
-              "label": "Player",
-              "stacked": true,
-              "cellClassName": "sm-col-6"
+              "stacked": true
             },
             {
               "type": "text",
@@ -88,151 +77,56 @@
           "param": "ac",
           "label": "AC",
           "stacked": true,
-          "cellClassName": "col-4 lg-col-2"
+          "cellClassName": "col-6 sm-col-3"
         },
         {
           "type": "text",
           "param": "initiative",
           "label": "Initiative",
           "stacked": true,
-          "cellClassName": "col-4 lg-col-2"
+          "cellClassName": "col-6 sm-col-3"
         },
         {
           "type": "text",
           "param": "speed",
           "label": "Speed",
           "stacked": true,
-          "cellClassName": "col-4 lg-col-2"
+          "cellClassName": "col-6 sm-col-3"
         },
         {
           "type": "text",
           "param": "profBonus",
           "label": "Prof.",
           "stacked": true,
-          "cellClassName": "col-4 lg-col-2"
-        },
-        {
-          "type": "text",
-          "param": "passive",
-          "label": "Passive",
-          "stacked": true,
-          "cellClassName": "col-4 lg-col-2"
-        },
-        {
-          "type": "text",
-          "param": "spellSaveDc",
-          "label": "Spell DC",
-          "stacked": true,
-          "cellClassName": "col-4 lg-col-2"
-        },
-        {
-          "type": "label",
-          "param": "healthHeading",
-          "label": "Health",
-          "labelHeading": "h3"
-        },
-        {
-          "type": "text",
-          "param": "hpCurrent",
-          "label": "Current HP",
-          "stacked": true,
-          "valueType": "int",
-          "cellClassName": "col-6 lg-col-3"
+          "cellClassName": "col-6 sm-col-3"
         },
         {
           "type": "text",
           "param": "hp",
           "label": "Max HP",
           "stacked": true,
-          "valueType": "int",
-          "cellClassName": "col-6 lg-col-3"
-        },
-        {
-          "type": "text",
-          "param": "hpTemp",
-          "label": "Temp HP",
-          "stacked": true,
-          "valueType": "int",
-          "cellClassName": "col-6 lg-col-3"
+          "cellClassName": "col-6 sm-col-3"
         },
         {
           "type": "text",
           "param": "hitDice",
-          "label": "Hit Dice Left",
+          "label": "Hit Dice",
           "stacked": true,
-          "placeholder": "3 / 3d10",
-          "cellClassName": "col-6 lg-col-3"
-        },
-        {
-          "type": "radio",
-          "param": "deathSuccesses",
-          "label": "Death Successes",
-          "stacked": true,
-          "cellClassName": "lg-col-6",
-          "controls": [
-            {
-              "value": "0",
-              "label": "0"
-            },
-            {
-              "value": "1",
-              "label": "1"
-            },
-            {
-              "value": "2",
-              "label": "2"
-            },
-            {
-              "value": "3",
-              "label": "3"
-            }
-          ]
-        },
-        {
-          "type": "radio",
-          "param": "deathFailures",
-          "label": "Death Failures",
-          "stacked": true,
-          "cellClassName": "lg-col-6",
-          "controls": [
-            {
-              "value": "0",
-              "label": "0"
-            },
-            {
-              "value": "1",
-              "label": "1"
-            },
-            {
-              "value": "2",
-              "label": "2"
-            },
-            {
-              "value": "3",
-              "label": "3"
-            }
-          ]
+          "cellClassName": "col-6 sm-col-3"
         },
         {
           "type": "text",
-          "param": "conditions",
-          "label": "Conditions",
+          "param": "passive",
+          "label": "Passive",
           "stacked": true,
-          "cellClassName": "sm-col-6"
+          "cellClassName": "col-6 sm-col-3"
         },
         {
           "type": "text",
-          "param": "exhaustion",
-          "label": "Exhaustion",
+          "param": "spellSaveDc",
+          "label": "Spell DC",
           "stacked": true,
-          "valueType": "int",
-          "cellClassName": "sm-col-3"
-        },
-        {
-          "type": "checkbox",
-          "param": "inspiration",
-          "label": "Inspiration",
-          "cellClassName": "sm-col-3"
+          "cellClassName": "col-6 sm-col-3"
         },
         {
           "type": "label",
@@ -299,23 +193,15 @@
               "param": "name",
               "ariaLabel": "Resource",
               "placeholder": "Resource",
-              "cellClassName": "sm-col-5"
-            },
-            {
-              "type": "text",
-              "param": "left",
-              "ariaLabel": "Left",
-              "placeholder": "Left",
-              "valueType": "int",
-              "cellClassName": "col-3 sm-col-2"
+              "cellClassName": "sm-col-6"
             },
             {
               "type": "text",
               "param": "max",
-              "ariaLabel": "Max",
-              "placeholder": "Max",
+              "ariaLabel": "Uses",
+              "placeholder": "Uses",
               "valueType": "int",
-              "cellClassName": "col-3 sm-col-2"
+              "cellClassName": "col-6 sm-col-3"
             },
             {
               "type": "dropdown",
@@ -342,12 +228,6 @@
               ]
             }
           ]
-        },
-        {
-          "type": "textarea",
-          "param": "sessionNotes",
-          "label": "Session Notes",
-          "rows": 4
         }
       ]
     },
@@ -359,480 +239,642 @@
         {
           "type": "layoutColumn",
           "param": "strColumn",
-          "cellClassName": "lg-col-6",
+          "cellClassName": "col-12",
           "controls": [
             {
               "type": "label",
               "param": "strHeading",
               "label": "Strength",
-              "labelHeading": "h3"
+              "labelHeading": "h3",
+              "cellClassName": "lg-col-6"
             },
             {
               "type": "text",
               "param": "strAttr",
               "label": "Score",
-              "stacked": true,
               "valueType": "int",
-              "cellClassName": "col-6"
+              "cellClassName": "col-6 lg-col-3"
             },
             {
               "type": "text",
               "param": "strMod",
-              "label": "Modifier",
-              "stacked": true,
-              "cellClassName": "col-6"
+              "label": "Mod",
+              "cellClassName": "col-6 lg-col-3"
             },
             {
-              "type": "checkbox",
-              "param": "strSaveProf",
-              "label": "Saving Throw",
-              "cellClassName": "col-8"
+              "type": "layoutColumn",
+              "param": "strSaveColumn",
+              "cellClassName": "lg-col-6",
+              "controls": [
+                {
+                  "type": "checkbox",
+                  "param": "strSaveProf",
+                  "label": "Saving Throw",
+                  "cellClassName": "col-8"
+                },
+                {
+                  "type": "text",
+                  "param": "strSave",
+                  "ariaLabel": "Saving Throw bonus",
+                  "placeholder": "+0",
+                  "cellClassName": "col-4"
+                }
+              ]
             },
             {
-              "type": "text",
-              "param": "strSave",
-              "ariaLabel": "Saving Throw bonus",
-              "placeholder": "+0",
-              "cellClassName": "col-4"
-            },
-            {
-              "type": "checkbox",
-              "param": "athleticsProf",
-              "label": "Athletics",
-              "cellClassName": "col-8"
-            },
-            {
-              "type": "text",
-              "param": "athletics",
-              "ariaLabel": "Athletics bonus",
-              "placeholder": "+0",
-              "cellClassName": "col-4"
+              "type": "layoutColumn",
+              "param": "athleticsColumn",
+              "cellClassName": "lg-col-6",
+              "controls": [
+                {
+                  "type": "checkbox",
+                  "param": "athleticsProf",
+                  "label": "Athletics",
+                  "cellClassName": "col-8"
+                },
+                {
+                  "type": "text",
+                  "param": "athletics",
+                  "ariaLabel": "Athletics bonus",
+                  "placeholder": "+0",
+                  "cellClassName": "col-4"
+                }
+              ]
             }
           ]
         },
         {
           "type": "layoutColumn",
           "param": "dexColumn",
-          "cellClassName": "lg-col-6",
+          "cellClassName": "col-12",
           "controls": [
             {
               "type": "label",
               "param": "dexHeading",
               "label": "Dexterity",
-              "labelHeading": "h3"
+              "labelHeading": "h3",
+              "cellClassName": "lg-col-6"
             },
             {
               "type": "text",
               "param": "dexAttr",
               "label": "Score",
-              "stacked": true,
               "valueType": "int",
-              "cellClassName": "col-6"
+              "cellClassName": "col-6 lg-col-3"
             },
             {
               "type": "text",
               "param": "dexMod",
-              "label": "Modifier",
-              "stacked": true,
-              "cellClassName": "col-6"
+              "label": "Mod",
+              "cellClassName": "col-6 lg-col-3"
             },
             {
-              "type": "checkbox",
-              "param": "dexSaveProf",
-              "label": "Saving Throw",
-              "cellClassName": "col-8"
+              "type": "layoutColumn",
+              "param": "dexSaveColumn",
+              "cellClassName": "lg-col-6",
+              "controls": [
+                {
+                  "type": "checkbox",
+                  "param": "dexSaveProf",
+                  "label": "Saving Throw",
+                  "cellClassName": "col-8"
+                },
+                {
+                  "type": "text",
+                  "param": "dexSave",
+                  "ariaLabel": "Saving Throw bonus",
+                  "placeholder": "+0",
+                  "cellClassName": "col-4"
+                }
+              ]
             },
             {
-              "type": "text",
-              "param": "dexSave",
-              "ariaLabel": "Saving Throw bonus",
-              "placeholder": "+0",
-              "cellClassName": "col-4"
+              "type": "layoutColumn",
+              "param": "acrobaticsColumn",
+              "cellClassName": "lg-col-6",
+              "controls": [
+                {
+                  "type": "checkbox",
+                  "param": "acrobaticsProf",
+                  "label": "Acrobatics",
+                  "cellClassName": "col-8"
+                },
+                {
+                  "type": "text",
+                  "param": "acrobatics",
+                  "ariaLabel": "Acrobatics bonus",
+                  "placeholder": "+0",
+                  "cellClassName": "col-4"
+                }
+              ]
             },
             {
-              "type": "checkbox",
-              "param": "acrobaticsProf",
-              "label": "Acrobatics",
-              "cellClassName": "col-8"
+              "type": "layoutColumn",
+              "param": "sleightOfHandColumn",
+              "cellClassName": "lg-col-6",
+              "controls": [
+                {
+                  "type": "checkbox",
+                  "param": "sleightOfHandProf",
+                  "label": "Sleight of Hand",
+                  "cellClassName": "col-8"
+                },
+                {
+                  "type": "text",
+                  "param": "sleightOfHand",
+                  "ariaLabel": "Sleight of Hand bonus",
+                  "placeholder": "+0",
+                  "cellClassName": "col-4"
+                }
+              ]
             },
             {
-              "type": "text",
-              "param": "acrobatics",
-              "ariaLabel": "Acrobatics bonus",
-              "placeholder": "+0",
-              "cellClassName": "col-4"
-            },
-            {
-              "type": "checkbox",
-              "param": "sleightOfHandProf",
-              "label": "Sleight of Hand",
-              "cellClassName": "col-8"
-            },
-            {
-              "type": "text",
-              "param": "sleightOfHand",
-              "ariaLabel": "Sleight of Hand bonus",
-              "placeholder": "+0",
-              "cellClassName": "col-4"
-            },
-            {
-              "type": "checkbox",
-              "param": "stealthProf",
-              "label": "Stealth",
-              "cellClassName": "col-8"
-            },
-            {
-              "type": "text",
-              "param": "stealth",
-              "ariaLabel": "Stealth bonus",
-              "placeholder": "+0",
-              "cellClassName": "col-4"
+              "type": "layoutColumn",
+              "param": "stealthColumn",
+              "cellClassName": "lg-col-6",
+              "controls": [
+                {
+                  "type": "checkbox",
+                  "param": "stealthProf",
+                  "label": "Stealth",
+                  "cellClassName": "col-8"
+                },
+                {
+                  "type": "text",
+                  "param": "stealth",
+                  "ariaLabel": "Stealth bonus",
+                  "placeholder": "+0",
+                  "cellClassName": "col-4"
+                }
+              ]
             }
           ]
         },
         {
           "type": "layoutColumn",
           "param": "conColumn",
-          "cellClassName": "lg-col-6",
+          "cellClassName": "col-12",
           "controls": [
             {
               "type": "label",
               "param": "conHeading",
               "label": "Constitution",
-              "labelHeading": "h3"
+              "labelHeading": "h3",
+              "cellClassName": "lg-col-6"
             },
             {
               "type": "text",
               "param": "conAttr",
               "label": "Score",
-              "stacked": true,
               "valueType": "int",
-              "cellClassName": "col-6"
+              "cellClassName": "col-6 lg-col-3"
             },
             {
               "type": "text",
               "param": "conMod",
-              "label": "Modifier",
-              "stacked": true,
-              "cellClassName": "col-6"
+              "label": "Mod",
+              "cellClassName": "col-6 lg-col-3"
             },
             {
-              "type": "checkbox",
-              "param": "conSaveProf",
-              "label": "Saving Throw",
-              "cellClassName": "col-8"
-            },
-            {
-              "type": "text",
-              "param": "conSave",
-              "ariaLabel": "Saving Throw bonus",
-              "placeholder": "+0",
-              "cellClassName": "col-4"
+              "type": "layoutColumn",
+              "param": "conSaveColumn",
+              "cellClassName": "lg-col-6",
+              "controls": [
+                {
+                  "type": "checkbox",
+                  "param": "conSaveProf",
+                  "label": "Saving Throw",
+                  "cellClassName": "col-8"
+                },
+                {
+                  "type": "text",
+                  "param": "conSave",
+                  "ariaLabel": "Saving Throw bonus",
+                  "placeholder": "+0",
+                  "cellClassName": "col-4"
+                }
+              ]
             }
           ]
         },
         {
           "type": "layoutColumn",
           "param": "intColumn",
-          "cellClassName": "lg-col-6",
+          "cellClassName": "col-12",
           "controls": [
             {
               "type": "label",
               "param": "intHeading",
               "label": "Intelligence",
-              "labelHeading": "h3"
+              "labelHeading": "h3",
+              "cellClassName": "lg-col-6"
             },
             {
               "type": "text",
               "param": "intAttr",
               "label": "Score",
-              "stacked": true,
               "valueType": "int",
-              "cellClassName": "col-6"
+              "cellClassName": "col-6 lg-col-3"
             },
             {
               "type": "text",
               "param": "intMod",
-              "label": "Modifier",
-              "stacked": true,
-              "cellClassName": "col-6"
+              "label": "Mod",
+              "cellClassName": "col-6 lg-col-3"
             },
             {
-              "type": "checkbox",
-              "param": "intSaveProf",
-              "label": "Saving Throw",
-              "cellClassName": "col-8"
+              "type": "layoutColumn",
+              "param": "intSaveColumn",
+              "cellClassName": "lg-col-6",
+              "controls": [
+                {
+                  "type": "checkbox",
+                  "param": "intSaveProf",
+                  "label": "Saving Throw",
+                  "cellClassName": "col-8"
+                },
+                {
+                  "type": "text",
+                  "param": "intSave",
+                  "ariaLabel": "Saving Throw bonus",
+                  "placeholder": "+0",
+                  "cellClassName": "col-4"
+                }
+              ]
             },
             {
-              "type": "text",
-              "param": "intSave",
-              "ariaLabel": "Saving Throw bonus",
-              "placeholder": "+0",
-              "cellClassName": "col-4"
+              "type": "layoutColumn",
+              "param": "arcanaColumn",
+              "cellClassName": "lg-col-6",
+              "controls": [
+                {
+                  "type": "checkbox",
+                  "param": "arcanaProf",
+                  "label": "Arcana",
+                  "cellClassName": "col-8"
+                },
+                {
+                  "type": "text",
+                  "param": "arcana",
+                  "ariaLabel": "Arcana bonus",
+                  "placeholder": "+0",
+                  "cellClassName": "col-4"
+                }
+              ]
             },
             {
-              "type": "checkbox",
-              "param": "arcanaProf",
-              "label": "Arcana",
-              "cellClassName": "col-8"
+              "type": "layoutColumn",
+              "param": "historyColumn",
+              "cellClassName": "lg-col-6",
+              "controls": [
+                {
+                  "type": "checkbox",
+                  "param": "historyProf",
+                  "label": "History",
+                  "cellClassName": "col-8"
+                },
+                {
+                  "type": "text",
+                  "param": "history",
+                  "ariaLabel": "History bonus",
+                  "placeholder": "+0",
+                  "cellClassName": "col-4"
+                }
+              ]
             },
             {
-              "type": "text",
-              "param": "arcana",
-              "ariaLabel": "Arcana bonus",
-              "placeholder": "+0",
-              "cellClassName": "col-4"
+              "type": "layoutColumn",
+              "param": "investigationColumn",
+              "cellClassName": "lg-col-6",
+              "controls": [
+                {
+                  "type": "checkbox",
+                  "param": "investigationProf",
+                  "label": "Investigation",
+                  "cellClassName": "col-8"
+                },
+                {
+                  "type": "text",
+                  "param": "investigation",
+                  "ariaLabel": "Investigation bonus",
+                  "placeholder": "+0",
+                  "cellClassName": "col-4"
+                }
+              ]
             },
             {
-              "type": "checkbox",
-              "param": "historyProf",
-              "label": "History",
-              "cellClassName": "col-8"
+              "type": "layoutColumn",
+              "param": "natureColumn",
+              "cellClassName": "lg-col-6",
+              "controls": [
+                {
+                  "type": "checkbox",
+                  "param": "natureProf",
+                  "label": "Nature",
+                  "cellClassName": "col-8"
+                },
+                {
+                  "type": "text",
+                  "param": "nature",
+                  "ariaLabel": "Nature bonus",
+                  "placeholder": "+0",
+                  "cellClassName": "col-4"
+                }
+              ]
             },
             {
-              "type": "text",
-              "param": "history",
-              "ariaLabel": "History bonus",
-              "placeholder": "+0",
-              "cellClassName": "col-4"
-            },
-            {
-              "type": "checkbox",
-              "param": "investigationProf",
-              "label": "Investigation",
-              "cellClassName": "col-8"
-            },
-            {
-              "type": "text",
-              "param": "investigation",
-              "ariaLabel": "Investigation bonus",
-              "placeholder": "+0",
-              "cellClassName": "col-4"
-            },
-            {
-              "type": "checkbox",
-              "param": "natureProf",
-              "label": "Nature",
-              "cellClassName": "col-8"
-            },
-            {
-              "type": "text",
-              "param": "nature",
-              "ariaLabel": "Nature bonus",
-              "placeholder": "+0",
-              "cellClassName": "col-4"
-            },
-            {
-              "type": "checkbox",
-              "param": "religionProf",
-              "label": "Religion",
-              "cellClassName": "col-8"
-            },
-            {
-              "type": "text",
-              "param": "religion",
-              "ariaLabel": "Religion bonus",
-              "placeholder": "+0",
-              "cellClassName": "col-4"
+              "type": "layoutColumn",
+              "param": "religionColumn",
+              "cellClassName": "lg-col-6",
+              "controls": [
+                {
+                  "type": "checkbox",
+                  "param": "religionProf",
+                  "label": "Religion",
+                  "cellClassName": "col-8"
+                },
+                {
+                  "type": "text",
+                  "param": "religion",
+                  "ariaLabel": "Religion bonus",
+                  "placeholder": "+0",
+                  "cellClassName": "col-4"
+                }
+              ]
             }
           ]
         },
         {
           "type": "layoutColumn",
           "param": "wisColumn",
-          "cellClassName": "lg-col-6",
+          "cellClassName": "col-12",
           "controls": [
             {
               "type": "label",
               "param": "wisHeading",
               "label": "Wisdom",
-              "labelHeading": "h3"
+              "labelHeading": "h3",
+              "cellClassName": "lg-col-6"
             },
             {
               "type": "text",
               "param": "wisAttr",
               "label": "Score",
-              "stacked": true,
               "valueType": "int",
-              "cellClassName": "col-6"
+              "cellClassName": "col-6 lg-col-3"
             },
             {
               "type": "text",
               "param": "wisMod",
-              "label": "Modifier",
-              "stacked": true,
-              "cellClassName": "col-6"
+              "label": "Mod",
+              "cellClassName": "col-6 lg-col-3"
             },
             {
-              "type": "checkbox",
-              "param": "wisSaveProf",
-              "label": "Saving Throw",
-              "cellClassName": "col-8"
+              "type": "layoutColumn",
+              "param": "wisSaveColumn",
+              "cellClassName": "lg-col-6",
+              "controls": [
+                {
+                  "type": "checkbox",
+                  "param": "wisSaveProf",
+                  "label": "Saving Throw",
+                  "cellClassName": "col-8"
+                },
+                {
+                  "type": "text",
+                  "param": "wisSave",
+                  "ariaLabel": "Saving Throw bonus",
+                  "placeholder": "+0",
+                  "cellClassName": "col-4"
+                }
+              ]
             },
             {
-              "type": "text",
-              "param": "wisSave",
-              "ariaLabel": "Saving Throw bonus",
-              "placeholder": "+0",
-              "cellClassName": "col-4"
+              "type": "layoutColumn",
+              "param": "animalHandlingColumn",
+              "cellClassName": "lg-col-6",
+              "controls": [
+                {
+                  "type": "checkbox",
+                  "param": "animalHandlingProf",
+                  "label": "Animal Handling",
+                  "cellClassName": "col-8"
+                },
+                {
+                  "type": "text",
+                  "param": "animalHandling",
+                  "ariaLabel": "Animal Handling bonus",
+                  "placeholder": "+0",
+                  "cellClassName": "col-4"
+                }
+              ]
             },
             {
-              "type": "checkbox",
-              "param": "animalHandlingProf",
-              "label": "Animal Handling",
-              "cellClassName": "col-8"
+              "type": "layoutColumn",
+              "param": "insightColumn",
+              "cellClassName": "lg-col-6",
+              "controls": [
+                {
+                  "type": "checkbox",
+                  "param": "insightProf",
+                  "label": "Insight",
+                  "cellClassName": "col-8"
+                },
+                {
+                  "type": "text",
+                  "param": "insight",
+                  "ariaLabel": "Insight bonus",
+                  "placeholder": "+0",
+                  "cellClassName": "col-4"
+                }
+              ]
             },
             {
-              "type": "text",
-              "param": "animalHandling",
-              "ariaLabel": "Animal Handling bonus",
-              "placeholder": "+0",
-              "cellClassName": "col-4"
+              "type": "layoutColumn",
+              "param": "medicineColumn",
+              "cellClassName": "lg-col-6",
+              "controls": [
+                {
+                  "type": "checkbox",
+                  "param": "medicineProf",
+                  "label": "Medicine",
+                  "cellClassName": "col-8"
+                },
+                {
+                  "type": "text",
+                  "param": "medicine",
+                  "ariaLabel": "Medicine bonus",
+                  "placeholder": "+0",
+                  "cellClassName": "col-4"
+                }
+              ]
             },
             {
-              "type": "checkbox",
-              "param": "insightProf",
-              "label": "Insight",
-              "cellClassName": "col-8"
+              "type": "layoutColumn",
+              "param": "perceptionColumn",
+              "cellClassName": "lg-col-6",
+              "controls": [
+                {
+                  "type": "checkbox",
+                  "param": "perceptionProf",
+                  "label": "Perception",
+                  "cellClassName": "col-8"
+                },
+                {
+                  "type": "text",
+                  "param": "perception",
+                  "ariaLabel": "Perception bonus",
+                  "placeholder": "+0",
+                  "cellClassName": "col-4"
+                }
+              ]
             },
             {
-              "type": "text",
-              "param": "insight",
-              "ariaLabel": "Insight bonus",
-              "placeholder": "+0",
-              "cellClassName": "col-4"
-            },
-            {
-              "type": "checkbox",
-              "param": "medicineProf",
-              "label": "Medicine",
-              "cellClassName": "col-8"
-            },
-            {
-              "type": "text",
-              "param": "medicine",
-              "ariaLabel": "Medicine bonus",
-              "placeholder": "+0",
-              "cellClassName": "col-4"
-            },
-            {
-              "type": "checkbox",
-              "param": "perceptionProf",
-              "label": "Perception",
-              "cellClassName": "col-8"
-            },
-            {
-              "type": "text",
-              "param": "perception",
-              "ariaLabel": "Perception bonus",
-              "placeholder": "+0",
-              "cellClassName": "col-4"
-            },
-            {
-              "type": "checkbox",
-              "param": "survivalProf",
-              "label": "Survival",
-              "cellClassName": "col-8"
-            },
-            {
-              "type": "text",
-              "param": "survival",
-              "ariaLabel": "Survival bonus",
-              "placeholder": "+0",
-              "cellClassName": "col-4"
+              "type": "layoutColumn",
+              "param": "survivalColumn",
+              "cellClassName": "lg-col-6",
+              "controls": [
+                {
+                  "type": "checkbox",
+                  "param": "survivalProf",
+                  "label": "Survival",
+                  "cellClassName": "col-8"
+                },
+                {
+                  "type": "text",
+                  "param": "survival",
+                  "ariaLabel": "Survival bonus",
+                  "placeholder": "+0",
+                  "cellClassName": "col-4"
+                }
+              ]
             }
           ]
         },
         {
           "type": "layoutColumn",
           "param": "chaColumn",
-          "cellClassName": "lg-col-6",
+          "cellClassName": "col-12",
           "controls": [
             {
               "type": "label",
               "param": "chaHeading",
               "label": "Charisma",
-              "labelHeading": "h3"
+              "labelHeading": "h3",
+              "cellClassName": "lg-col-6"
             },
             {
               "type": "text",
               "param": "chaAttr",
               "label": "Score",
-              "stacked": true,
               "valueType": "int",
-              "cellClassName": "col-6"
+              "cellClassName": "col-6 lg-col-3"
             },
             {
               "type": "text",
               "param": "chaMod",
-              "label": "Modifier",
-              "stacked": true,
-              "cellClassName": "col-6"
+              "label": "Mod",
+              "cellClassName": "col-6 lg-col-3"
             },
             {
-              "type": "checkbox",
-              "param": "chaSaveProf",
-              "label": "Saving Throw",
-              "cellClassName": "col-8"
+              "type": "layoutColumn",
+              "param": "chaSaveColumn",
+              "cellClassName": "lg-col-6",
+              "controls": [
+                {
+                  "type": "checkbox",
+                  "param": "chaSaveProf",
+                  "label": "Saving Throw",
+                  "cellClassName": "col-8"
+                },
+                {
+                  "type": "text",
+                  "param": "chaSave",
+                  "ariaLabel": "Saving Throw bonus",
+                  "placeholder": "+0",
+                  "cellClassName": "col-4"
+                }
+              ]
             },
             {
-              "type": "text",
-              "param": "chaSave",
-              "ariaLabel": "Saving Throw bonus",
-              "placeholder": "+0",
-              "cellClassName": "col-4"
+              "type": "layoutColumn",
+              "param": "deceptionColumn",
+              "cellClassName": "lg-col-6",
+              "controls": [
+                {
+                  "type": "checkbox",
+                  "param": "deceptionProf",
+                  "label": "Deception",
+                  "cellClassName": "col-8"
+                },
+                {
+                  "type": "text",
+                  "param": "deception",
+                  "ariaLabel": "Deception bonus",
+                  "placeholder": "+0",
+                  "cellClassName": "col-4"
+                }
+              ]
             },
             {
-              "type": "checkbox",
-              "param": "deceptionProf",
-              "label": "Deception",
-              "cellClassName": "col-8"
+              "type": "layoutColumn",
+              "param": "intimidationColumn",
+              "cellClassName": "lg-col-6",
+              "controls": [
+                {
+                  "type": "checkbox",
+                  "param": "intimidationProf",
+                  "label": "Intimidation",
+                  "cellClassName": "col-8"
+                },
+                {
+                  "type": "text",
+                  "param": "intimidation",
+                  "ariaLabel": "Intimidation bonus",
+                  "placeholder": "+0",
+                  "cellClassName": "col-4"
+                }
+              ]
             },
             {
-              "type": "text",
-              "param": "deception",
-              "ariaLabel": "Deception bonus",
-              "placeholder": "+0",
-              "cellClassName": "col-4"
+              "type": "layoutColumn",
+              "param": "performanceColumn",
+              "cellClassName": "lg-col-6",
+              "controls": [
+                {
+                  "type": "checkbox",
+                  "param": "performanceProf",
+                  "label": "Performance",
+                  "cellClassName": "col-8"
+                },
+                {
+                  "type": "text",
+                  "param": "performance",
+                  "ariaLabel": "Performance bonus",
+                  "placeholder": "+0",
+                  "cellClassName": "col-4"
+                }
+              ]
             },
             {
-              "type": "checkbox",
-              "param": "intimidationProf",
-              "label": "Intimidation",
-              "cellClassName": "col-8"
-            },
-            {
-              "type": "text",
-              "param": "intimidation",
-              "ariaLabel": "Intimidation bonus",
-              "placeholder": "+0",
-              "cellClassName": "col-4"
-            },
-            {
-              "type": "checkbox",
-              "param": "performanceProf",
-              "label": "Performance",
-              "cellClassName": "col-8"
-            },
-            {
-              "type": "text",
-              "param": "performance",
-              "ariaLabel": "Performance bonus",
-              "placeholder": "+0",
-              "cellClassName": "col-4"
-            },
-            {
-              "type": "checkbox",
-              "param": "persuasionProf",
-              "label": "Persuasion",
-              "cellClassName": "col-8"
-            },
-            {
-              "type": "text",
-              "param": "persuasion",
-              "ariaLabel": "Persuasion bonus",
-              "placeholder": "+0",
-              "cellClassName": "col-4"
+              "type": "layoutColumn",
+              "param": "persuasionColumn",
+              "cellClassName": "lg-col-6",
+              "controls": [
+                {
+                  "type": "checkbox",
+                  "param": "persuasionProf",
+                  "label": "Persuasion",
+                  "cellClassName": "col-8"
+                },
+                {
+                  "type": "text",
+                  "param": "persuasion",
+                  "ariaLabel": "Persuasion bonus",
+                  "placeholder": "+0",
+                  "cellClassName": "col-4"
+                }
+              ]
             }
           ]
         },
@@ -844,47 +886,31 @@
         },
         {
           "type": "text",
-          "param": "passiveInsight",
-          "label": "Passive Insight",
-          "stacked": true,
-          "valueType": "int",
-          "cellClassName": "sm-col-6 lg-col-4"
-        },
-        {
-          "type": "text",
-          "param": "passiveInvestigation",
-          "label": "Passive Investigation",
-          "stacked": true,
-          "valueType": "int",
-          "cellClassName": "sm-col-6 lg-col-4"
-        },
-        {
-          "type": "text",
           "param": "darkvision",
           "label": "Darkvision",
           "stacked": true,
-          "cellClassName": "lg-col-4"
+          "cellClassName": "sm-col-6 lg-col-3"
         },
         {
           "type": "text",
           "param": "damageRes",
           "label": "Resistances",
           "stacked": true,
-          "cellClassName": "lg-col-4"
+          "cellClassName": "sm-col-6 lg-col-3"
         },
         {
           "type": "text",
           "param": "damageImm",
           "label": "Immunities",
           "stacked": true,
-          "cellClassName": "lg-col-4"
+          "cellClassName": "sm-col-6 lg-col-3"
         },
         {
           "type": "text",
           "param": "damageVuln",
           "label": "Vulnerabilities",
           "stacked": true,
-          "cellClassName": "lg-col-4"
+          "cellClassName": "sm-col-6 lg-col-3"
         },
         {
           "type": "label",
@@ -1116,23 +1142,15 @@
           "param": "spellGroup1",
           "label": "1st Level",
           "labelHeading": "h4",
-          "subtitle": "{slots1?\"{slotsLeft1?{slotsLeft1}:{slots1}} / {slots1}\":\"\"}",
+          "subtitle": "{slots1?\"{slots1} slots\":\"\"}",
           "controls": [
-            {
-              "type": "text",
-              "param": "slotsLeft1",
-              "label": "Slots Left",
-              "stacked": true,
-              "valueType": "int",
-              "cellClassName": "col-6"
-            },
             {
               "type": "text",
               "param": "slots1",
               "label": "Slots",
               "stacked": true,
               "valueType": "int",
-              "cellClassName": "col-6"
+              "cellClassName": "sm-col-6 lg-col-4"
             },
             {
               "type": "looper",
@@ -1158,23 +1176,15 @@
           "param": "spellGroup2",
           "label": "2nd Level",
           "labelHeading": "h4",
-          "subtitle": "{slots2?\"{slotsLeft2?{slotsLeft2}:{slots2}} / {slots2}\":\"\"}",
+          "subtitle": "{slots2?\"{slots2} slots\":\"\"}",
           "controls": [
-            {
-              "type": "text",
-              "param": "slotsLeft2",
-              "label": "Slots Left",
-              "stacked": true,
-              "valueType": "int",
-              "cellClassName": "col-6"
-            },
             {
               "type": "text",
               "param": "slots2",
               "label": "Slots",
               "stacked": true,
               "valueType": "int",
-              "cellClassName": "col-6"
+              "cellClassName": "sm-col-6 lg-col-4"
             },
             {
               "type": "looper",
@@ -1200,23 +1210,15 @@
           "param": "spellGroup3",
           "label": "3rd Level",
           "labelHeading": "h4",
-          "subtitle": "{slots3?\"{slotsLeft3?{slotsLeft3}:{slots3}} / {slots3}\":\"\"}",
+          "subtitle": "{slots3?\"{slots3} slots\":\"\"}",
           "controls": [
-            {
-              "type": "text",
-              "param": "slotsLeft3",
-              "label": "Slots Left",
-              "stacked": true,
-              "valueType": "int",
-              "cellClassName": "col-6"
-            },
             {
               "type": "text",
               "param": "slots3",
               "label": "Slots",
               "stacked": true,
               "valueType": "int",
-              "cellClassName": "col-6"
+              "cellClassName": "sm-col-6 lg-col-4"
             },
             {
               "type": "looper",
@@ -1242,23 +1244,15 @@
           "param": "spellGroup4",
           "label": "4th Level",
           "labelHeading": "h4",
-          "subtitle": "{slots4?\"{slotsLeft4?{slotsLeft4}:{slots4}} / {slots4}\":\"\"}",
+          "subtitle": "{slots4?\"{slots4} slots\":\"\"}",
           "controls": [
-            {
-              "type": "text",
-              "param": "slotsLeft4",
-              "label": "Slots Left",
-              "stacked": true,
-              "valueType": "int",
-              "cellClassName": "col-6"
-            },
             {
               "type": "text",
               "param": "slots4",
               "label": "Slots",
               "stacked": true,
               "valueType": "int",
-              "cellClassName": "col-6"
+              "cellClassName": "sm-col-6 lg-col-4"
             },
             {
               "type": "looper",
@@ -1284,23 +1278,15 @@
           "param": "spellGroup5",
           "label": "5th Level",
           "labelHeading": "h4",
-          "subtitle": "{slots5?\"{slotsLeft5?{slotsLeft5}:{slots5}} / {slots5}\":\"\"}",
+          "subtitle": "{slots5?\"{slots5} slots\":\"\"}",
           "controls": [
-            {
-              "type": "text",
-              "param": "slotsLeft5",
-              "label": "Slots Left",
-              "stacked": true,
-              "valueType": "int",
-              "cellClassName": "col-6"
-            },
             {
               "type": "text",
               "param": "slots5",
               "label": "Slots",
               "stacked": true,
               "valueType": "int",
-              "cellClassName": "col-6"
+              "cellClassName": "sm-col-6 lg-col-4"
             },
             {
               "type": "looper",
@@ -1326,23 +1312,15 @@
           "param": "spellGroup6",
           "label": "6th Level",
           "labelHeading": "h4",
-          "subtitle": "{slots6?\"{slotsLeft6?{slotsLeft6}:{slots6}} / {slots6}\":\"\"}",
+          "subtitle": "{slots6?\"{slots6} slots\":\"\"}",
           "controls": [
-            {
-              "type": "text",
-              "param": "slotsLeft6",
-              "label": "Slots Left",
-              "stacked": true,
-              "valueType": "int",
-              "cellClassName": "col-6"
-            },
             {
               "type": "text",
               "param": "slots6",
               "label": "Slots",
               "stacked": true,
               "valueType": "int",
-              "cellClassName": "col-6"
+              "cellClassName": "sm-col-6 lg-col-4"
             },
             {
               "type": "looper",
@@ -1368,23 +1346,15 @@
           "param": "spellGroup7",
           "label": "7th Level",
           "labelHeading": "h4",
-          "subtitle": "{slots7?\"{slotsLeft7?{slotsLeft7}:{slots7}} / {slots7}\":\"\"}",
+          "subtitle": "{slots7?\"{slots7} slots\":\"\"}",
           "controls": [
-            {
-              "type": "text",
-              "param": "slotsLeft7",
-              "label": "Slots Left",
-              "stacked": true,
-              "valueType": "int",
-              "cellClassName": "col-6"
-            },
             {
               "type": "text",
               "param": "slots7",
               "label": "Slots",
               "stacked": true,
               "valueType": "int",
-              "cellClassName": "col-6"
+              "cellClassName": "sm-col-6 lg-col-4"
             },
             {
               "type": "looper",
@@ -1410,23 +1380,15 @@
           "param": "spellGroup8",
           "label": "8th Level",
           "labelHeading": "h4",
-          "subtitle": "{slots8?\"{slotsLeft8?{slotsLeft8}:{slots8}} / {slots8}\":\"\"}",
+          "subtitle": "{slots8?\"{slots8} slots\":\"\"}",
           "controls": [
-            {
-              "type": "text",
-              "param": "slotsLeft8",
-              "label": "Slots Left",
-              "stacked": true,
-              "valueType": "int",
-              "cellClassName": "col-6"
-            },
             {
               "type": "text",
               "param": "slots8",
               "label": "Slots",
               "stacked": true,
               "valueType": "int",
-              "cellClassName": "col-6"
+              "cellClassName": "sm-col-6 lg-col-4"
             },
             {
               "type": "looper",
@@ -1452,23 +1414,15 @@
           "param": "spellGroup9",
           "label": "9th Level",
           "labelHeading": "h4",
-          "subtitle": "{slots9?\"{slotsLeft9?{slotsLeft9}:{slots9}} / {slots9}\":\"\"}",
+          "subtitle": "{slots9?\"{slots9} slots\":\"\"}",
           "controls": [
-            {
-              "type": "text",
-              "param": "slotsLeft9",
-              "label": "Slots Left",
-              "stacked": true,
-              "valueType": "int",
-              "cellClassName": "col-6"
-            },
             {
               "type": "text",
               "param": "slots9",
               "label": "Slots",
               "stacked": true,
               "valueType": "int",
-              "cellClassName": "col-6"
+              "cellClassName": "sm-col-6 lg-col-4"
             },
             {
               "type": "looper",

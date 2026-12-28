@@ -33,13 +33,13 @@ it('opens with the other starter forms when one fails, then installs only the mi
     downloads(url => url.includes('about'));
     await relaunch();
     expect(formStore.initialised).toBe(true);
-    expect(formStore.list()).toHaveLength(4);
+    expect(formStore.list()).toHaveLength(5);
     expect(formStore.pendingDefaults).toEqual(['about']);
 
     downloads(() => false);
     await relaunch();
     expect(load).toHaveBeenCalledTimes(1);
-    expect(formStore.list()).toHaveLength(5);
+    expect(formStore.list()).toHaveLength(6);
     expect(formStore.pendingDefaults).toEqual([]);
 });
 
@@ -48,7 +48,7 @@ it('recovers from a single dropped download without waiting for a relaunch', asy
     let dropped = false;
     downloads(url => !dropped && url.includes('resume') && (dropped = true));
     await relaunch();
-    expect(formStore.list()).toHaveLength(5);
+    expect(formStore.list()).toHaveLength(6);
     expect(formStore.pendingDefaults).toEqual([]);
 });
 
@@ -59,5 +59,5 @@ it('does not bring back a starter form the user deleted', async () =>
     await formStore.deleteForm(formStore.list()[0].formId);
     await relaunch();
     expect(load).not.toHaveBeenCalled();
-    expect(formStore.list()).toHaveLength(4);
+    expect(formStore.list()).toHaveLength(5);
 });

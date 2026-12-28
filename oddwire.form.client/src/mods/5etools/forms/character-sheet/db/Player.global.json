@@ -1,0 +1,1053 @@
+{
+  "tableName": "Player",
+  "primaryKey": "character",
+  "schema": [
+    {
+      "type": "text",
+      "param": "character",
+      "label": "Character"
+    },
+    {
+      "type": "text",
+      "param": "name",
+      "label": "Name"
+    },
+    {
+      "type": "text",
+      "param": "classLevel",
+      "label": "Class & Level"
+    },
+    {
+      "type": "text",
+      "param": "race",
+      "label": "Race"
+    },
+    {
+      "type": "text",
+      "param": "background",
+      "label": "Background"
+    },
+    {
+      "type": "text",
+      "param": "ac",
+      "label": "AC"
+    },
+    {
+      "type": "text",
+      "param": "hp",
+      "label": "HP"
+    },
+    {
+      "type": "text",
+      "param": "passive",
+      "label": "PP"
+    },
+    {
+      "type": "text",
+      "param": "speed",
+      "label": "Speed"
+    },
+    {
+      "type": "text",
+      "param": "languages",
+      "label": "Languages"
+    },
+    {
+      "type": "text",
+      "param": "darkvision",
+      "label": "Darkvision"
+    },
+    {
+      "type": "text",
+      "param": "strAttr",
+      "label": "STR Score"
+    },
+    {
+      "type": "text",
+      "param": "strMod",
+      "label": "STR Mod"
+    },
+    {
+      "type": "text",
+      "param": "strSave",
+      "label": "Saving Throw"
+    },
+    {
+      "type": "text",
+      "param": "dexAttr",
+      "label": "DEX Score"
+    },
+    {
+      "type": "text",
+      "param": "dexMod",
+      "label": "DEX Mod"
+    },
+    {
+      "type": "text",
+      "param": "dexSave",
+      "label": "Saving Throw"
+    },
+    {
+      "type": "text",
+      "param": "conAttr",
+      "label": "CON Score"
+    },
+    {
+      "type": "text",
+      "param": "conMod",
+      "label": "CON Mod"
+    },
+    {
+      "type": "text",
+      "param": "conSave",
+      "label": "Saving Throw"
+    },
+    {
+      "type": "text",
+      "param": "intAttr",
+      "label": "INT Score"
+    },
+    {
+      "type": "text",
+      "param": "intMod",
+      "label": "INT Mod"
+    },
+    {
+      "type": "text",
+      "param": "intSave",
+      "label": "Saving Throw"
+    },
+    {
+      "type": "text",
+      "param": "wisAttr",
+      "label": "WIS Score"
+    },
+    {
+      "type": "text",
+      "param": "wisMod",
+      "label": "WIS Mod"
+    },
+    {
+      "type": "text",
+      "param": "wisSave",
+      "label": "Saving Throw"
+    },
+    {
+      "type": "text",
+      "param": "chaAttr",
+      "label": "CHA Score"
+    },
+    {
+      "type": "text",
+      "param": "chaMod",
+      "label": "CHA Mod"
+    },
+    {
+      "type": "text",
+      "param": "chaSave",
+      "label": "Saving Throw"
+    },
+    {
+      "type": "text",
+      "param": "athletics",
+      "label": "Athletics"
+    },
+    {
+      "type": "text",
+      "param": "acrobatics",
+      "label": "Acrobatics"
+    },
+    {
+      "type": "text",
+      "param": "sleightOfHand",
+      "label": "Sleight of Hand"
+    },
+    {
+      "type": "text",
+      "param": "stealth",
+      "label": "Stealth"
+    },
+    {
+      "type": "text",
+      "param": "arcana",
+      "label": "Arcana"
+    },
+    {
+      "type": "text",
+      "param": "history",
+      "label": "History"
+    },
+    {
+      "type": "text",
+      "param": "investigation",
+      "label": "Investigation"
+    },
+    {
+      "type": "text",
+      "param": "nature",
+      "label": "Nature"
+    },
+    {
+      "type": "text",
+      "param": "religion",
+      "label": "Religion"
+    },
+    {
+      "type": "text",
+      "param": "animalHandling",
+      "label": "Animal Handling"
+    },
+    {
+      "type": "text",
+      "param": "insight",
+      "label": "Insight"
+    },
+    {
+      "type": "text",
+      "param": "medicine",
+      "label": "Medicine"
+    },
+    {
+      "type": "text",
+      "param": "perception",
+      "label": "Perception"
+    },
+    {
+      "type": "text",
+      "param": "survival",
+      "label": "Survival"
+    },
+    {
+      "type": "text",
+      "param": "deception",
+      "label": "Deception"
+    },
+    {
+      "type": "text",
+      "param": "intimidation",
+      "label": "Intimidation"
+    },
+    {
+      "type": "text",
+      "param": "performance",
+      "label": "Performance"
+    },
+    {
+      "type": "text",
+      "param": "persuasion",
+      "label": "Persuasion"
+    },
+    {
+      "type": "text",
+      "param": "senses",
+      "label": "Senses"
+    },
+    {
+      "type": "text",
+      "param": "trait",
+      "label": "Features"
+    },
+    {
+      "type": "text",
+      "param": "action",
+      "label": "Actions"
+    },
+    {
+      "type": "text",
+      "param": "bonus",
+      "label": "Bonus Actions"
+    },
+    {
+      "type": "text",
+      "param": "reaction",
+      "label": "Reactions"
+    },
+    {
+      "type": "text",
+      "param": "tabSpellcasting",
+      "label": "Spellcasting"
+    },
+    {
+      "type": "text",
+      "param": "keyItems",
+      "label": "Key Items"
+    },
+    {
+      "type": "text",
+      "param": "alignment",
+      "label": "Alignment"
+    },
+    {
+      "type": "text",
+      "param": "damageRes",
+      "label": "Resistances"
+    },
+    {
+      "type": "text",
+      "param": "personality",
+      "label": "Personality"
+    },
+    {
+      "type": "text",
+      "param": "ideals",
+      "label": "Ideals"
+    },
+    {
+      "type": "text",
+      "param": "bonds",
+      "label": "Bonds"
+    },
+    {
+      "type": "text",
+      "param": "flaws",
+      "label": "Flaws"
+    },
+    {
+      "type": "text",
+      "param": "backstory",
+      "label": "Backstory"
+    },
+    {
+      "type": "text",
+      "param": "spellAbility",
+      "label": "Ability"
+    },
+    {
+      "type": "text",
+      "param": "spellSaveDc",
+      "label": "Save DC"
+    },
+    {
+      "type": "text",
+      "param": "spellAttack",
+      "label": "Attack"
+    },
+    {
+      "type": "text",
+      "param": "spells",
+      "label": "Spells"
+    },
+    {
+      "type": "text",
+      "param": "spellSlots",
+      "label": "Slots"
+    }
+  ],
+  "rows": [
+    {
+      "character": "Gregory",
+      "name": "Gregory",
+      "classLevel": "Fighter 3",
+      "race": "Bugbear",
+      "background": "Urban Bounty Hunter",
+      "ac": "15",
+      "hp": "28",
+      "passive": "9",
+      "speed": "30",
+      "languages": "Common, Goblin",
+      "darkvision": "60ft",
+      "strAttr": "17",
+      "strMod": "+3",
+      "strSave": "+5",
+      "dexAttr": "15",
+      "dexMod": "+2",
+      "dexSave": "+2",
+      "conAttr": "14",
+      "conMod": "+2",
+      "conSave": "+4",
+      "intAttr": "8",
+      "intMod": "-1",
+      "intSave": "-1",
+      "wisAttr": "8",
+      "wisMod": "-1",
+      "wisSave": "-1",
+      "chaAttr": "12",
+      "chaMod": "+1",
+      "chaSave": "+1",
+      "athletics": "+5",
+      "acrobatics": "+4",
+      "sleightOfHand": "+2",
+      "stealth": "+4",
+      "arcana": "-1",
+      "history": "-1",
+      "investigation": "-1",
+      "nature": "-1",
+      "religion": "-1",
+      "animalHandling": "-1",
+      "insight": "-1",
+      "medicine": "-1",
+      "perception": "-1",
+      "survival": "-1",
+      "deception": "+3",
+      "intimidation": "+3",
+      "performance": "+1",
+      "persuasion": "+1",
+      "senses": "Darkvision 60ft",
+      "trait": {
+        "hidden": false,
+        "value": [
+          {
+            "controls": [
+              {
+                "param": "name",
+                "value": "Great Weapon Fighting"
+              },
+              {
+                "param": "entries",
+                "value": "When you roll a 1 or 2 on a damage die for an attack you make with a melee weapon that you are wielding with two hands, you can reroll the die and must use the new roll, even if the new roll is a 1 or a 2. The weapon must have the two-handed or versatile property for you to gain this benefit."
+              }
+            ]
+          },
+          {
+            "controls": [
+              {
+                "param": "name",
+                "value": "Action Surge (1/Short Rest)"
+              },
+              {
+                "param": "entries",
+                "value": "You can push yourself beyond your normal limits for a moment. On your turn, you can take one additional action."
+              }
+            ]
+          },
+          {
+            "controls": [
+              {
+                "param": "name",
+                "value": "Superiority Dice (4/Short Rest)"
+              },
+              {
+                "param": "entries",
+                "value": "Ambush\nWhen you make a Dexterity (Stealth) check or an initiative roll, you can expend one superiority die and add the die to the roll, provided you aren't incapacitated.\n\nMenacing Attack\nWhen you hit a creature with a weapon attack, you can expend one superiority die to attempt to frighten the target. You add the superiority die to the attack's damage roll, and the target must make a Wisdom saving throw. On a failed save, it is frightened of you until the end of your next turn.\n\nRiposte\nWhen a creature misses you with a melee attack, you can use your reaction and expend one superiority die to make a melee weapon attack against the creature. If you hit, you add the superiority die to the attack's damage roll."
+              }
+            ]
+          },
+          {
+            "controls": [
+              {
+                "param": "name",
+                "value": "Long-Limbed"
+              },
+              {
+                "param": "entries",
+                "value": "When you make a melee attack on your turn, your reach for it is 5 feet greater than normal."
+              }
+            ]
+          },
+          {
+            "controls": [
+              {
+                "param": "name",
+                "value": "Surprise Attack (1/Combat)"
+              },
+              {
+                "param": "entries",
+                "value": "If you surprise a creature and hit it with an attack on your first turn in combat, the attack deals an extra 2d6 damage to it."
+              }
+            ]
+          },
+          {
+            "controls": [
+              {
+                "param": "name",
+                "value": "Powerful Build"
+              },
+              {
+                "param": "entries",
+                "value": "Count as size larger when determining weight capacity"
+              }
+            ]
+          },
+          {
+            "controls": [
+              {
+                "param": "name",
+                "value": "Ear to the Ground"
+              },
+              {
+                "param": "entries",
+                "value": "You are in frequent contact with people in the segment of society that your chosen quarries move through. These people might be associated with the criminal underworld, the rough-and-tumble folk of the streets, or members of high society. This connection comes in the form of a contact in any city you visit, a person who provides information about the people and places of the local area."
+              }
+            ]
+          }
+        ]
+      },
+      "action": {
+        "hidden": false,
+        "value": [
+          {
+            "controls": [
+              {
+                "param": "name",
+                "value": "Greatpan"
+              },
+              {
+                "param": "toHit",
+                "value": "+5"
+              },
+              {
+                "param": "damage",
+                "value": "1d12+3b"
+              }
+            ]
+          },
+          {
+            "controls": [
+              {
+                "param": "name",
+                "value": "Skewer"
+              },
+              {
+                "param": "toHit",
+                "value": "+5"
+              },
+              {
+                "param": "damage",
+                "value": "1d8+3p"
+              }
+            ]
+          },
+          {
+            "controls": [
+              {
+                "param": "name",
+                "value": "Handpans"
+              },
+              {
+                "param": "toHit",
+                "value": "+5"
+              },
+              {
+                "param": "damage",
+                "value": "1d6+3b"
+              }
+            ]
+          },
+          {
+            "controls": [
+              {
+                "param": "name",
+                "value": "Handpans (thrown)"
+              },
+              {
+                "param": "toHit",
+                "value": "+4"
+              },
+              {
+                "param": "damage",
+                "value": "1d6+2b"
+              },
+              {
+                "param": "entries",
+                "value": "20/60"
+              }
+            ]
+          }
+        ]
+      },
+      "bonus": {
+        "hidden": false,
+        "value": [
+          {
+            "controls": [
+              {
+                "param": "name",
+                "value": "Second Wind (1/Short Rest)"
+              },
+              {
+                "param": "entries",
+                "value": "You have a limited well of stamina that you can draw on to protect yourself from harm. On your turn, you can use a bonus action to regain hit points equal to 1d10 + your fighter level."
+              }
+            ]
+          }
+        ]
+      },
+      "reaction": {
+        "hidden": true
+      },
+      "tabSpellcasting": {
+        "hidden": true
+      },
+      "keyItems": "Clothes, Chain mail, Greatpan, Skewer, Handpans (2), Backpack, Gaming set, Thieves' tools, Caltrops, Crowbar, Flasks of oil (2), Rations (days) (10), Rope, Tinderbox, Torches (10), Waterskin, 20 gp"
+    },
+    {
+      "character": "Victor",
+      "name": "Victor (De-Clerk?)",
+      "classLevel": "Cleric of Light 3",
+      "race": "Reborn",
+      "background": "Rewarded",
+      "alignment": "LG",
+      "ac": "18",
+      "hp": "24",
+      "passive": "15",
+      "speed": "30",
+      "languages": "Common, Abyssal, Celestial",
+      "darkvision": "Yes",
+      "damageRes": "Poison",
+      "personality": "I try to be a source of inspiration and joy to others. Life is never as bad as you think!",
+      "ideals": "Reborn - A memory carries a vivid smell or sensation. What are you going to do to recreate that experience? A smell when I have no nose.",
+      "bonds": "Trinket - A motto or symbol whose meaning eludes you, etched on a piece of your equipment",
+      "flaws": "After clawing free from your grave, you realized you have no memories except for a single name.",
+      "backstory": "Woke up one day under the ground, luck to be alive T&Cs apply. \n\nBased on the gear and signet ring I woke up with, It seems like I might have been a noble or something, no clue really. my Signet ring is Engraved with the name De-Clerk and I can only assume it's mine.\n\nEither way, decided to share my good fortune with others and do my best to keep them from death.\n\nNever stopped to find anything out about my past, it seemed like it could stay there to me.",
+      "spellAbility": "Wis",
+      "spellSaveDc": "13",
+      "spellAttack": "+5",
+      "strAttr": "14",
+      "strMod": "+2",
+      "strSave": "+2",
+      "dexAttr": "8",
+      "dexMod": "-1",
+      "dexSave": "-1",
+      "conAttr": "14",
+      "conMod": "+2",
+      "conSave": "+2",
+      "intAttr": "10",
+      "intMod": "+0",
+      "intSave": "+0",
+      "wisAttr": "17",
+      "wisMod": "+3",
+      "wisSave": "+5",
+      "chaAttr": "12",
+      "chaMod": "+1",
+      "chaSave": "+3",
+      "athletics": "+4",
+      "acrobatics": "-1",
+      "sleightOfHand": "-1",
+      "stealth": "-1",
+      "arcana": "-1",
+      "history": "+0",
+      "investigation": "+0",
+      "nature": "+0",
+      "religion": "+2",
+      "animalHandling": "+3",
+      "insight": "+5",
+      "medicine": "+5",
+      "perception": "+5",
+      "survival": "+3",
+      "deception": "+1",
+      "intimidation": "+1",
+      "performance": "+2",
+      "persuasion": "+3",
+      "senses": "Darkvision",
+      "trait": {
+        "hidden": false,
+        "value": [
+          {
+            "controls": [
+              {
+                "param": "name",
+                "value": "Radiance of the Dawn (Channel Divinity)"
+              },
+              {
+                "param": "entries",
+                "value": "Starting at 2nd level, you can use your Channel Divinity to harness sunlight, banishing darkness and dealing radiant damage\n30ft radius - constitution saving throw - failed save = 2d10+cleric level\nsucess is half damage, no effect if they have total cover"
+              }
+            ]
+          },
+          {
+            "controls": [
+              {
+                "param": "name",
+                "value": "Turn Undead (Channel Divinity)"
+              }
+            ]
+          },
+          {
+            "controls": [
+              {
+                "param": "name",
+                "value": "Harness Divine Power (Channel Divinity)"
+              }
+            ]
+          },
+          {
+            "controls": [
+              {
+                "param": "name",
+                "value": "Deathless Nature"
+              },
+              {
+                "param": "entries",
+                "value": "Advantage on saving throws for disease and being poisoned, \nResistance to poison damage.\nAdvantage on death saving throws.\nYou don't need to eat, drink, or breathe.\nYou don't need to sleep, and magic can't put you to sleep. \nYou can finish a long rest in 4 hours if you spend those hours in an inactive, motionless state, during which you retain consciousness."
+              }
+            ]
+          },
+          {
+            "controls": [
+              {
+                "param": "name",
+                "value": "Knowledge from a Past Life (2/Long Rest)"
+              },
+              {
+                "param": "entries",
+                "value": "You temporarily remember sporadic glimpses of the past, perhaps faded memories from ages ago or a previous life. \nWhen you make an ability check that uses a skill, you can roll a d6 and add the number rolled to the check. Use this feature a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest."
+              }
+            ]
+          },
+          {
+            "controls": [
+              {
+                "param": "name",
+                "value": "Lucky (3/Long Rest)"
+              },
+              {
+                "param": "entries",
+                "value": "You have inexplicable luck that seems to kick in at just the right moment.\n\nYou have 3 luck points. Whenever you make an attack roll, an ability check, or a saving throw, you can spend one luck point to roll an additional d20. You can choose to spend one of your luck points after you roll the die, but before the outcome is determined. You choose which of the d20s is used for the attack roll, ability check, or saving throw.\n\nYou can also spend one luck point when an attack roll is made against you. Roll a d20 and then choose whether the attack uses the attacker's roll or yours.\n\nIf more than one creature spends a luck point to influence the outcome of a roll, the points cancel each other out; no additional dice are rolled.\n\nYou regain your expended luck points when you finish a long rest."
+              }
+            ]
+          }
+        ]
+      },
+      "action": {
+        "hidden": false,
+        "value": [
+          {
+            "controls": [
+              {
+                "param": "name",
+                "value": "Warhammer"
+              },
+              {
+                "param": "toHit",
+                "value": "+4"
+              },
+              {
+                "param": "damage",
+                "value": "1d8+2"
+              }
+            ]
+          },
+          {
+            "controls": [
+              {
+                "param": "name",
+                "value": "Light crossbow"
+              },
+              {
+                "param": "toHit",
+                "value": "+1"
+              },
+              {
+                "param": "damage",
+                "value": "1d8"
+              }
+            ]
+          },
+          {
+            "controls": [
+              {
+                "param": "name",
+                "value": "Sacred Flame"
+              },
+              {
+                "param": "damage",
+                "value": "1d8"
+              },
+              {
+                "param": "entries",
+                "value": "Dex save"
+              }
+            ]
+          }
+        ]
+      },
+      "bonus": {
+        "hidden": true
+      },
+      "reaction": {
+        "hidden": false,
+        "value": [
+          {
+            "controls": [
+              {
+                "param": "name",
+                "value": "Warding Flare (3/Long Rest)"
+              },
+              {
+                "param": "entries",
+                "value": "You can interpose divine light between yourself and an attacking enemy. When you are attacked by a creature within 30 feet of you that you can see, you can use your reaction to impose disadvantage on the attack roll, causing light to flare before the attacker before it hits or misses. An attacker that can't be blinded is immune to this feature.\n-Use this feature a number of times equal to your Wisdom modifier. You regain all expended uses when you finish a long rest."
+              }
+            ]
+          }
+        ]
+      },
+      "tabSpellcasting": {
+        "hidden": false
+      },
+      "spells": [
+        {
+          "controls": [
+            {
+              "param": "spell",
+              "value": {
+                "controls": [
+                  {
+                    "param": "spell",
+                    "value": "Light (PHB)"
+                  },
+                  {
+                    "param": "name",
+                    "value": "Light"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "spell",
+              "value": {
+                "controls": [
+                  {
+                    "param": "spell",
+                    "value": "Thaumaturgy (PHB)"
+                  },
+                  {
+                    "param": "name",
+                    "value": "Thaumaturgy"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "spell",
+              "value": {
+                "controls": [
+                  {
+                    "param": "spell",
+                    "value": "Sacred Flame (PHB)"
+                  },
+                  {
+                    "param": "name",
+                    "value": "Sacred Flame"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "spell",
+              "value": {
+                "controls": [
+                  {
+                    "param": "spell",
+                    "value": "Mending (PHB)"
+                  },
+                  {
+                    "param": "name",
+                    "value": "Mending"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "spell",
+              "value": {
+                "controls": [
+                  {
+                    "param": "spell",
+                    "value": "Burning Hands (PHB)"
+                  },
+                  {
+                    "param": "name",
+                    "value": "Burning Hands"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "spell",
+              "value": {
+                "controls": [
+                  {
+                    "param": "spell",
+                    "value": "Faerie Fire (PHB)"
+                  },
+                  {
+                    "param": "name",
+                    "value": "Faerie Fire"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "spell",
+              "value": {
+                "controls": [
+                  {
+                    "param": "spell",
+                    "value": "Cure Wounds (PHB)"
+                  },
+                  {
+                    "param": "name",
+                    "value": "Cure Wounds"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "spell",
+              "value": {
+                "controls": [
+                  {
+                    "param": "spell",
+                    "value": "Inflict Wounds (PHB)"
+                  },
+                  {
+                    "param": "name",
+                    "value": "Inflict Wounds"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "spell",
+              "value": {
+                "controls": [
+                  {
+                    "param": "spell",
+                    "value": "Healing Word (PHB)"
+                  },
+                  {
+                    "param": "name",
+                    "value": "Healing Word"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "spell",
+              "value": {
+                "controls": [
+                  {
+                    "param": "spell",
+                    "value": "Flaming Sphere (PHB)"
+                  },
+                  {
+                    "param": "name",
+                    "value": "Flaming Sphere"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "spell",
+              "value": {
+                "controls": [
+                  {
+                    "param": "spell",
+                    "value": "Scorching Ray (PHB)"
+                  },
+                  {
+                    "param": "name",
+                    "value": "Scorching Ray"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "spell",
+              "value": {
+                "controls": [
+                  {
+                    "param": "spell",
+                    "value": "Spiritual Weapon (PHB)"
+                  },
+                  {
+                    "param": "name",
+                    "value": "Spiritual Weapon"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "spell",
+              "value": {
+                "controls": [
+                  {
+                    "param": "spell",
+                    "value": "Prayer of Healing (PHB)"
+                  },
+                  {
+                    "param": "name",
+                    "value": "Prayer of Healing"
+                  },
+                  {
+                    "param": "usage",
+                    "value": "down time"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "spell",
+              "value": {
+                "controls": [
+                  {
+                    "param": "spell",
+                    "value": "Silence (PHB)"
+                  },
+                  {
+                    "param": "name",
+                    "value": "Silence"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "spellSlots": "4 / 2",
+      "keyItems": "Fine clothes, Chain mail, Signet ring, Holy symbol, Shield, Light crossbow, Bolts (20), Explorer's Pack, Black ink & pen, Sheets of paper (5), Gaming set, 18 gp"
+    }
+  ]
+}

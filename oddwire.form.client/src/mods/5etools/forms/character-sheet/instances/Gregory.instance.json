@@ -1,0 +1,683 @@
+{
+  "instanceId": "ab5e16f0-3c1d-4d0e-9a57-6d1c4f0b7e03",
+  "controls": [
+    {
+      "param": "name",
+      "value": "Gregory"
+    },
+    {
+      "param": "classLevel",
+      "value": "Fighter 3"
+    },
+    {
+      "param": "race",
+      "value": "Bugbear"
+    },
+    {
+      "param": "background",
+      "value": "Urban Bounty Hunter"
+    },
+    {
+      "param": "campaign",
+      "value": "Out of the Abyss"
+    },
+    {
+      "param": "ac",
+      "value": "15"
+    },
+    {
+      "param": "initiative",
+      "value": "+2"
+    },
+    {
+      "param": "speed",
+      "value": "30"
+    },
+    {
+      "param": "hp",
+      "value": "28"
+    },
+    {
+      "param": "hitDice",
+      "value": "3d10"
+    },
+    {
+      "param": "gp",
+      "value": "20"
+    },
+    {
+      "param": "darkvision",
+      "value": "60ft"
+    },
+    {
+      "param": "languages",
+      "value": "Common, Goblin"
+    },
+    {
+      "param": "armorProfs",
+      "value": "All armor, shields"
+    },
+    {
+      "param": "weaponProfs",
+      "value": "Simple weapons, martial weapons"
+    },
+    {
+      "param": "toolProfs",
+      "value": "Cooks Utensils"
+    },
+    {
+      "param": "strAttr",
+      "value": "17"
+    },
+    {
+      "param": "strMod",
+      "value": "+3"
+    },
+    {
+      "param": "dexAttr",
+      "value": "15"
+    },
+    {
+      "param": "dexMod",
+      "value": "+2"
+    },
+    {
+      "param": "conAttr",
+      "value": "14"
+    },
+    {
+      "param": "conMod",
+      "value": "+2"
+    },
+    {
+      "param": "intAttr",
+      "value": "8"
+    },
+    {
+      "param": "intMod",
+      "value": "-1"
+    },
+    {
+      "param": "wisAttr",
+      "value": "8"
+    },
+    {
+      "param": "wisMod",
+      "value": "-1"
+    },
+    {
+      "param": "chaAttr",
+      "value": "12"
+    },
+    {
+      "param": "chaMod",
+      "value": "+1"
+    },
+    {
+      "param": "profBonus",
+      "value": "+2"
+    },
+    {
+      "param": "strSave",
+      "value": "+5"
+    },
+    {
+      "param": "strSaveProf",
+      "value": true
+    },
+    {
+      "param": "athletics",
+      "value": "+5"
+    },
+    {
+      "param": "athleticsProf",
+      "value": true
+    },
+    {
+      "param": "dexSave",
+      "value": "+2"
+    },
+    {
+      "param": "acrobatics",
+      "value": "+4"
+    },
+    {
+      "param": "acrobaticsProf",
+      "value": true
+    },
+    {
+      "param": "sleightOfHand",
+      "value": "+2"
+    },
+    {
+      "param": "stealth",
+      "value": "+4"
+    },
+    {
+      "param": "stealthProf",
+      "value": true
+    },
+    {
+      "param": "conSave",
+      "value": "+4"
+    },
+    {
+      "param": "conSaveProf",
+      "value": true
+    },
+    {
+      "param": "intSave",
+      "value": "-1"
+    },
+    {
+      "param": "arcana",
+      "value": "-1"
+    },
+    {
+      "param": "history",
+      "value": "-1"
+    },
+    {
+      "param": "investigation",
+      "value": "-1"
+    },
+    {
+      "param": "nature",
+      "value": "-1"
+    },
+    {
+      "param": "religion",
+      "value": "-1"
+    },
+    {
+      "param": "wisSave",
+      "value": "-1"
+    },
+    {
+      "param": "animalHandling",
+      "value": "-1"
+    },
+    {
+      "param": "insight",
+      "value": "-1"
+    },
+    {
+      "param": "medicine",
+      "value": "-1"
+    },
+    {
+      "param": "perception",
+      "value": "-1"
+    },
+    {
+      "param": "survival",
+      "value": "-1"
+    },
+    {
+      "param": "chaSave",
+      "value": "+1"
+    },
+    {
+      "param": "deception",
+      "value": "+3"
+    },
+    {
+      "param": "deceptionProf",
+      "value": true
+    },
+    {
+      "param": "intimidation",
+      "value": "+3"
+    },
+    {
+      "param": "intimidationProf",
+      "value": true
+    },
+    {
+      "param": "performance",
+      "value": "+1"
+    },
+    {
+      "param": "persuasion",
+      "value": "+1"
+    },
+    {
+      "param": "passive",
+      "value": "9"
+    },
+    {
+      "param": "attacks",
+      "value": [
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "Greatpan"
+            },
+            {
+              "param": "toHit",
+              "value": "+5"
+            },
+            {
+              "param": "damage",
+              "value": "1d12+3b"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "Skewer"
+            },
+            {
+              "param": "toHit",
+              "value": "+5"
+            },
+            {
+              "param": "damage",
+              "value": "1d8+3p"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "Handpans"
+            },
+            {
+              "param": "toHit",
+              "value": "+5"
+            },
+            {
+              "param": "damage",
+              "value": "1d6+3b"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "Handpans (thrown)"
+            },
+            {
+              "param": "toHit",
+              "value": "+4"
+            },
+            {
+              "param": "damage",
+              "value": "1d6+2b"
+            },
+            {
+              "param": "notes",
+              "value": "20/60"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "param": "resources",
+      "value": [
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "Superiority Dice"
+            },
+            {
+              "param": "max",
+              "value": "4"
+            },
+            {
+              "param": "recharge",
+              "value": "Short Rest"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "Second Wind"
+            },
+            {
+              "param": "max",
+              "value": "1"
+            },
+            {
+              "param": "recharge",
+              "value": "Short Rest"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "Action Surge"
+            },
+            {
+              "param": "max",
+              "value": "1"
+            },
+            {
+              "param": "recharge",
+              "value": "Short Rest"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "Surprise Attack (per combat)"
+            },
+            {
+              "param": "max",
+              "value": "1"
+            },
+            {
+              "param": "recharge",
+              "value": "Other"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "param": "classFeatures",
+      "value": [
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "Great Weapon Fighting"
+            },
+            {
+              "param": "source",
+              "value": "Fighter"
+            },
+            {
+              "param": "entries",
+              "value": "When you roll a 1 or 2 on a damage die for an attack you make with a melee weapon that you are wielding with two hands, you can reroll the die and must use the new roll, even if the new roll is a 1 or a 2. The weapon must have the two-handed or versatile property for you to gain this benefit."
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "Second Wind"
+            },
+            {
+              "param": "source",
+              "value": "Fighter"
+            },
+            {
+              "param": "entries",
+              "value": "You have a limited well of stamina that you can draw on to protect yourself from harm. On your turn, you can use a bonus action to regain hit points equal to 1d10 + your fighter level."
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "Action Surge"
+            },
+            {
+              "param": "source",
+              "value": "Fighter"
+            },
+            {
+              "param": "entries",
+              "value": "You can push yourself beyond your normal limits for a moment. On your turn, you can take one additional action."
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "Superiority Dice"
+            },
+            {
+              "param": "source",
+              "value": "Fighter"
+            },
+            {
+              "param": "entries",
+              "value": "Ambush\nWhen you make a Dexterity (Stealth) check or an initiative roll, you can expend one superiority die and add the die to the roll, provided you aren't incapacitated.\n\nMenacing Attack\nWhen you hit a creature with a weapon attack, you can expend one superiority die to attempt to frighten the target. You add the superiority die to the attack's damage roll, and the target must make a Wisdom saving throw. On a failed save, it is frightened of you until the end of your next turn.\n\nRiposte\nWhen a creature misses you with a melee attack, you can use your reaction and expend one superiority die to make a melee weapon attack against the creature. If you hit, you add the superiority die to the attack's damage roll."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "param": "raceTraits",
+      "value": [
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "Long-Limbed"
+            },
+            {
+              "param": "source",
+              "value": "Bugbear"
+            },
+            {
+              "param": "entries",
+              "value": "When you make a melee attack on your turn, your reach for it is 5 feet greater than normal."
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "Surprise Attack"
+            },
+            {
+              "param": "source",
+              "value": "Bugbear"
+            },
+            {
+              "param": "entries",
+              "value": "If you surprise a creature and hit it with an attack on your first turn in combat, the attack deals an extra 2d6 damage to it."
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "Powerful Build"
+            },
+            {
+              "param": "source",
+              "value": "Bugbear"
+            },
+            {
+              "param": "entries",
+              "value": "Count as size larger when determining weight capacity"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "param": "feats",
+      "value": [
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "Ear to the Ground"
+            },
+            {
+              "param": "source",
+              "value": "Urban Bounty Hunter"
+            },
+            {
+              "param": "entries",
+              "value": "You are in frequent contact with people in the segment of society that your chosen quarries move through. These people might be associated with the criminal underworld, the rough-and-tumble folk of the streets, or members of high society. This connection comes in the form of a contact in any city you visit, a person who provides information about the people and places of the local area."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "param": "equipment",
+      "value": [
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "Clothes"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "Chain mail"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "Greatpan"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "Skewer"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "Handpans"
+            },
+            {
+              "param": "quantity",
+              "value": "2"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "Backpack"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "- Gaming set"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "- Thieves' tools"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "- Caltrops"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "- Crowbar"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "- Flasks of oil"
+            },
+            {
+              "param": "quantity",
+              "value": "2"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "- Rations (days)"
+            },
+            {
+              "param": "quantity",
+              "value": "10"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "- Rope"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "- Tinderbox"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "- Torches"
+            },
+            {
+              "param": "quantity",
+              "value": "10"
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "name",
+              "value": "- Waterskin"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

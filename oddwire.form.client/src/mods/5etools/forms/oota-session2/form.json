@@ -1,7 +1,7 @@
 {
   "formId": "b61ec5ff-a7fb-4d4a-97e2-5a199662bf13",
   "label": "OotA - Chapter 2: Into Darkness",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "displayParam": [
     "sessionDate",
     "playersPresent"
@@ -738,6 +738,25 @@
       "param": "tabStatblocks",
       "label": "Statblocks",
       "controls": [
+        {
+          "type": "tab",
+          "param": "tabStatblockPlayers",
+          "label": "Players",
+          "controls": [
+            {
+              "type": "looper",
+              "param": "playerStatblocks",
+              "addRows": true,
+              "controls": [
+                {
+                  "type": "model",
+                  "param": "player",
+                  "src": "dnd5e.character"
+                }
+              ]
+            }
+          ]
+        },
         {
           "type": "tab",
           "param": "tabStatblockFungi",

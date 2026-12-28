@@ -518,6 +518,41 @@
           ]
         }
       ]
+    },
+    {
+      "param": "playerStatblocks",
+      "value": [
+        {
+          "controls": [
+            {
+              "param": "player",
+              "value": {
+                "controls": [
+                  {
+                    "param": "character",
+                    "value": "Gregory"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "player",
+              "value": {
+                "controls": [
+                  {
+                    "param": "character",
+                    "value": "Victor"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

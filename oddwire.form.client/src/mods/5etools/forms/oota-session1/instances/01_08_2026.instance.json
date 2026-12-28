@@ -665,6 +665,41 @@
     {
       "param": "d4GreatishEscape",
       "value": "Eldith breaks into the kitchen to get spices. On the way back, she trips on the rickety bridge alerting Ilvara, Shoor and Asha who approach the pen.\nAll regular guards fail DC and are poisoned / incapacitated. Ilvaras pissed.\nA Chasme and a Vrock arrive fighting, crashing into prisoner pen gate and pinning Ilvara.\nCombat starts. Ilvara eventually fails Chasme DC, falls unconscious. Asha commands Giant Spider to take her to safety. Remaining Chasme and Vrock enter the cave."
+    },
+    {
+      "param": "playerStatblocks",
+      "value": [
+        {
+          "controls": [
+            {
+              "param": "player",
+              "value": {
+                "controls": [
+                  {
+                    "param": "character",
+                    "value": "Gregory"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "controls": [
+            {
+              "param": "player",
+              "value": {
+                "controls": [
+                  {
+                    "param": "character",
+                    "value": "Victor"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "instanceId": "bc56770a-d33b-4067-b5a1-e7decbfc105a",

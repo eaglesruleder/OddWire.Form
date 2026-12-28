@@ -17,6 +17,7 @@ import { upsert } from './storeUtils';
 import { loadFormPackage } from '../settings/FormManager/formPackages';
 import aboutPackageUrl from './data/forms/about.zip?url';
 import resumePackageUrl from './data/forms/resume.zip?url';
+import characterSheetPackageUrl from '../mods/5etools/forms/character-sheet.zip?url';
 import monsterCardPackageUrl from '../mods/5etools/forms/monster-card.zip?url';
 import ootaSession1PackageUrl from '../mods/5etools/forms/oota-session1.zip?url';
 import spellCardPackageUrl from '../mods/5etools/forms/spell-card.zip?url';
@@ -31,6 +32,7 @@ const defaultPackages: Record<string, string> =
     ,'monster-card': monsterCardPackageUrl
     ,'oota-session1': ootaSession1PackageUrl
     ,'spell-card': spellCardPackageUrl
+    ,'character-sheet': characterSheetPackageUrl
     };
 
 const storage = localforage.createInstance({ name: 'oddwire.form', storeName: 'forms' });
