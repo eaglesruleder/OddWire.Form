@@ -4,7 +4,7 @@ import Modal from 'react-bootstrap/Modal';
 import type { ButtonProps } from 'react-bootstrap/Button';
 
 import type { ControlDef } from '../controlTypes';
-import type { InstanceEntity, InstanceChange } from '../../../../_context';
+import type { InstanceEntity, InstanceChange } from '../../../../_context/InstanceEntity';
 
 import { ControlButton } from '../ControlButton';
 import { StripLayout } from '../../../layout';

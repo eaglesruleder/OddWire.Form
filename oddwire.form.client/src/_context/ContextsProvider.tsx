@@ -7,7 +7,8 @@ import { LookupContext, lookupStore } from './LookupContext';
 import { ModelContext, modelStore } from './ModelContext';
 import { packageResourceStore } from './PackageResourceStore';
 import { PdfTemplateContext, pdfTemplateStore } from './PdfTemplateContext';
-import { FormImageContext, formImageStore } from './FormImageContext';
+import { formImageStore } from './formImageStore';
+import { FormImageContext } from './formImages';
 import { StripLayout } from '../_components/layout';
 
 export function ContextsProvider({ children }: { children: ReactNode })

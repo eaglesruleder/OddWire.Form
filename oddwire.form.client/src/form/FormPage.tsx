@@ -1,22 +1,21 @@
 import { useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore } from 'react';
-import type { ReactNode } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import Form from 'react-bootstrap/Form';
 import Modal from 'react-bootstrap/Modal';
 import Toast from 'react-bootstrap/Toast';
 import ToastContainer from 'react-bootstrap/ToastContainer';
 
-import type { DisplayParam, FormDefinition, FormInstance, InstanceChange, ParamList } from '../_context';
+import type { DisplayParam, FormDefinition, InstanceChange, ParamList } from '../_context';
 
 import { FormContext, InstanceContext, LookupContext, InstanceEntity, FormActionsContext, FormImageContext, PdfTemplateContext } from '../_context';
 import { StripLayout } from '../_components/layout';
-import { ControlList, ControlTab, ControlError, ControlButton, DbContext, buildRootTabSections } from '../_components/controllist';
+import { ControlError, ControlButton } from '../_components/controllist';
 import { ModelContext } from '../_context/ModelContext';
-import { FORM_DEFAULT_INSTANCE } from '../_context/FormImageContext';
+import { FORM_DEFAULT_INSTANCE } from '../_context/formImages';
 import { packageResourceStore } from '../_context/PackageResourceStore';
-import { ModelRenderContext } from '../_components/controllist/models/ModelRenderContext';
 import { flattenInstance } from '../export';
 import { downloadBlob } from '../export/pdf/downloadBlob';
+import { FormBody } from './ControlForm';
 
 export type FormSurfaceProps = {
     formId: string;
@@ -25,28 +24,13 @@ export type FormSurfaceProps = {
     onNavigate?: (path: string) => void;
     };
 
-export type HostedFormSurfaceProps = {
-    formId: string;
-    // Intent: identity is host-owned only; hosted mode never interprets this as a local store key.
-    instance: FormInstance;
-    prependRootTabs?: HostedRootTab[];
-    defaultRootTab?: string;
-    };
-
-export type HostedRootTab = {
-    param: string;
-    label: string;
-    content: ReactNode;
-    disabled?: boolean;
-    };
-
 export function FormSurface({ formId, instanceId, onNavigate }: FormSurfaceProps)
 {
     const { getForm, deleteForm } = useContext(FormContext);
     const { getInstance, save } = useContext(InstanceContext);
     const { get: getDb } = useContext(LookupContext);
     const { get: getModels } = useContext(ModelContext);
-    const modelView = useMemo(() => ({ models: getModels(formId), path: [] }), [getModels, formId]);
+    const models = useMemo(() => getModels(formId), [getModels, formId]);
     useSyncExternalStore(packageResourceStore.subscribe, packageResourceStore.read);   // lookup rows can arrive while the form is open
     const images = useContext(FormImageContext);
     const { deleteTemplate } = useContext(PdfTemplateContext);
@@ -198,7 +182,7 @@ export function FormSurface({ formId, instanceId, onNavigate }: FormSurfaceProps
             const response = await fetch(url, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(flattenInstance(form, instance, modelView.models, false, getDb(formId))),
+                body: JSON.stringify(flattenInstance(form, instance, models, false, getDb(formId))),
                 });
 
             if (!response.ok)
@@ -304,132 +288,41 @@ export function FormSurface({ formId, instanceId, onNavigate }: FormSurfaceProps
 
     return (
         <StripLayout left="←" leftAction={() => onNavigate?.(backLink)} right={actionsIcon} title={form.label ?? 'OddWire Forms'}>
-            <ModelRenderContext.Provider value={modelView}>
-                <DbContext.Provider value={getDb(formId)}>
-                    <FormActionsContext.Provider value={{ requestSave: onSave, isSaved: autosaving }}>
-                    <Form>
-                        <FormRenderer form={form} instance={instance} onChange={onChange} />
-                    </Form>
-                    {hasExport &&
-                        <Modal show={actionsOpen} onHide={() => setActionsOpen(false)} centered dialogClassName="popup-dialog" contentClassName="popup-content">
-                            <StripLayout
-                                title="Export"
-                                left={<button type="button" className="strip-btn" onClick={() => setActionsOpen(false)}>←</button>}
-                            >
-                                <div className="flex column gap">
-                                    {!autosaving
-                                    ?   <ControlButton label="Save" onClick={onSave} />
-                                    :   <div className="control-static">Autosaving</div>
-                                    }
-                                    {exportUrl &&
-                                        <ControlButton label={exporting ? 'Exporting...' : 'Export API'} onClick={onExportApi} disabled={exporting} />
-                                    }
-                                    {hasJsonExport &&
-                                        <ControlButton label="Export JSON" onClick={onExportJson} disabled={exporting} />
-                                    }
-                                    {hasPdfExport &&
-                                        <ControlButton label={exporting ? 'Exporting...' : 'Export PDF'} onClick={onExportPdf} disabled={exporting} />
-                                    }
-                                </div>
-                            </StripLayout>
-                        </Modal>
-                    }
-                    <ToastContainer position="bottom-center" className="p-3">
-                        <Toast show={!!toastMessage} onClose={() => setToastMessage(undefined)} delay={1600} autohide>
-                            <Toast.Body>{toastMessage}</Toast.Body>
-                        </Toast>
-                    </ToastContainer>
-                    </FormActionsContext.Provider>
-                </DbContext.Provider>
-            </ModelRenderContext.Provider>
+            <FormActionsContext.Provider value={{ requestSave: onSave, isSaved: autosaving }}>
+                <FormBody form={form} instance={instance} onChange={onChange} db={getDb(formId)} models={models} />
+                {hasExport &&
+                    <Modal show={actionsOpen} onHide={() => setActionsOpen(false)} centered dialogClassName="popup-dialog" contentClassName="popup-content">
+                        <StripLayout
+                            title="Export"
+                            left={<button type="button" className="strip-btn" onClick={() => setActionsOpen(false)}>←</button>}
+                        >
+                            <div className="flex column gap">
+                                {!autosaving
+                                ?   <ControlButton label="Save" onClick={onSave} />
+                                :   <div className="control-static">Autosaving</div>
+                                }
+                                {exportUrl &&
+                                    <ControlButton label={exporting ? 'Exporting...' : 'Export API'} onClick={onExportApi} disabled={exporting} />
+                                }
+                                {hasJsonExport &&
+                                    <ControlButton label="Export JSON" onClick={onExportJson} disabled={exporting} />
+                                }
+                                {hasPdfExport &&
+                                    <ControlButton label={exporting ? 'Exporting...' : 'Export PDF'} onClick={onExportPdf} disabled={exporting} />
+                                }
+                            </div>
+                        </StripLayout>
+                    </Modal>
+                }
+                <ToastContainer position="bottom-center" className="p-3">
+                    <Toast show={!!toastMessage} onClose={() => setToastMessage(undefined)} delay={1600} autohide>
+                        <Toast.Body>{toastMessage}</Toast.Body>
+                    </Toast>
+                </ToastContainer>
+            </FormActionsContext.Provider>
         </StripLayout>
         );
 }
-
-// Host-owned snapshots deliberately bypass InstanceContext. The entity is a defensive clone used
-// only for the renderer's param overlay lookup; read-only controls cannot mutate or persist it.
-export function HostedFormSurface({ formId, instance, prependRootTabs = [], defaultRootTab }: HostedFormSurfaceProps)
-{
-    const { getForm } = useContext(FormContext);
-    const { get: getDb } = useContext(LookupContext);
-    const { get: getModels } = useContext(ModelContext);
-    const modelView = useMemo(() => ({ models: getModels(formId), path: [] }), [getModels, formId]);
-    const [loading, setLoading] = useState(true);
-    const [form, setForm] = useState<FormDefinition | null>(null);
-
-    const hosted = useMemo(() =>
-        InstanceEntity.from(
-            { ...instance
-            ,formId: instance.formId ?? formId
-            ,controls: instance.controls.map(control => ({ ...control }))
-            }),
-        [formId, instance]);
-
-    useEffect(() =>
-    {
-        let active = true;
-
-        void getForm(formId).then(loaded =>
-        {
-            if (active)
-            {
-                setForm(loaded ?? null);
-                setLoading(false);
-            }
-        });
-
-        return () => { active = false; };
-    }, [getForm, formId]);
-
-    if (loading)
-        return (
-            <StripLayout title="OddWire Forms">
-                <div className="center">Loading…</div>
-            </StripLayout>
-            );
-
-    if (!form)
-        return (
-            <StripLayout title="OddWire Forms">
-                <Form><ControlError>Form Not Found</ControlError></Form>
-            </StripLayout>
-            );
-
-    return (
-        <StripLayout title={form.label ?? 'OddWire Forms'}>
-            <ModelRenderContext.Provider value={modelView}>
-                <DbContext.Provider value={getDb(formId)}>
-                    <FormActionsContext.Provider value={hostedActions}>
-                        <Form>
-                            <FormRenderer form={form} instance={hosted} onChange={ignoreHostedChange} readonly prependRootTabs={prependRootTabs} defaultRootTab={defaultRootTab} />
-                        </Form>
-                    </FormActionsContext.Provider>
-                </DbContext.Provider>
-            </ModelRenderContext.Provider>
-        </StripLayout>
-        );
-}
-
-type FormRendererProps = {
-    form: FormDefinition;
-    instance: InstanceEntity;
-    onChange: InstanceChange;
-    readonly?: boolean;
-    prependRootTabs?: HostedRootTab[];
-    defaultRootTab?: string;
-    };
-
-function FormRenderer({ form, instance, onChange, readonly = false, prependRootTabs = [], defaultRootTab }: FormRendererProps)
-{
-    const isRootTab = form.controls[0]?.type === 'tab';
-
-    return isRootTab
-    ?   <ControlTab pageLayout sections={[...prependRootTabs, ...buildRootTabSections(form.controls, instance)]} defaultParam={defaultRootTab} instance={instance} onChange={onChange} readonly={readonly} />
-    :   <ControlList controls={form.controls} instance={instance} onChange={onChange} readonly={readonly} />;
-}
-
-const hostedActions = { requestSave: async () => undefined, isSaved: false };
-const ignoreHostedChange: InstanceChange = () => undefined;
 
 // Intent: standalone routing remains a thin adapter. The persisted runtime and renderer live in FormSurface.
 export function FormPage()

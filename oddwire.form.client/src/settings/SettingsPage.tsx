@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import localforage from 'localforage';
 
 import { StripLayout } from '../_components/layout';
@@ -21,7 +22,7 @@ export function SettingsPage()
         <button type="button" className="strip-btn" onClick={clearAll} title="Clear all cached data">⚠</button>;
 
     return (
-        <StripLayout left="←" leftLink="/" right={clearAllIcon} title="Settings">
+        <StripLayout left={<Link to="/">←</Link>} right={clearAllIcon} title="Settings">
             <DbManager />
             <ModelManager />
             <FormManager />

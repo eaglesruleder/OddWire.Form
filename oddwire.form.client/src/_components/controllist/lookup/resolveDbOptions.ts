@@ -1,5 +1,5 @@
-import type { LookupTable } from '../../../_context';
-import type { InstanceEntity } from '../../../_context';
+import type { LookupTable } from '../../../_context/types';
+import type { InstanceEntity } from '../../../_context/InstanceEntity';
 import type { ControlOption, DbOptions } from '../controls/controlTypes';
 import { lookupKeyParam } from '../../../_context/lookupOverlay';
 

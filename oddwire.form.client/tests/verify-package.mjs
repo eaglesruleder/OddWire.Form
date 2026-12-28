@@ -1,4 +1,4 @@
-import { mkdtemp, cp, readdir, rm } from 'node:fs/promises';
+import { mkdtemp, cp, readdir, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -11,6 +11,7 @@ const consumer = join(temp, 'consumer');
 try
 {
     runNpm(['pack', '--pack-destination', temp], client);
+    await checkBoundary();
     const tarball = join(temp, onlyTarball(await readdir(temp)));
 
     await cp(consumerTemplate, consumer,
@@ -26,6 +27,20 @@ try
 finally
 {
     await rm(temp, { recursive: true, force: true });
+}
+
+// The package is ControlForm and below. An import that reaches the web app would also bring in its stores, router and starter forms.
+async function checkBoundary()
+{
+    const code = await readFile(join(client, 'dist-package', 'index.js'), 'utf8');
+    const found = ['localforage', 'useNavigate', 'application/zip', 'application/x-zip', 'oota-session'].filter(text => code.includes(text));
+    if (found.length)
+        throw new Error(`The package reaches into the web app: ${found.join(', ')}`);
+
+    const types = await readdir(join(client, 'dist-package', 'types'));
+    const app = ['landing', 'settings', 'mods', 'export', 'dev'].filter(folder => types.includes(folder));
+    if (app.length)
+        throw new Error(`The package publishes web app types: ${app.join(', ')}`);
 }
 
 function run(command, args, cwd)

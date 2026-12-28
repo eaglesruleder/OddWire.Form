@@ -8,7 +8,7 @@ import { instanceStore } from './InstanceContext';
 import { lookupStore } from './LookupContext';
 import { modelStore } from './ModelContext';
 import { requireFormScope } from './lookupKeys';
-import { formImageStore } from './FormImageContext';
+import { formImageStore } from './formImageStore';
 import { pdfTemplateStore } from './PdfTemplateContext';
 import { packageResourceStore } from './PackageResourceStore';
 import { fillSavedLookups, installFormPackage } from './installFormPackage';

@@ -1,4 +1,4 @@
-import type { InstanceEntity } from '../../_context';
+import type { InstanceEntity } from '../../_context/InstanceEntity';
 
 import type { ControlDef } from './controls/controlTypes';
 import type { TabSection } from './controls/layout';

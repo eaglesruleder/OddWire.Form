@@ -1,6 +1,7 @@
 import { useContext } from 'react';
 
-import type { InstanceEntity, InstanceChange, LookupTable } from '../../_context';
+import type { InstanceEntity, InstanceChange } from '../../_context/InstanceEntity';
+import type { LookupTable } from '../../_context/types';
 import type { ControlDef, ControlOption, DbOptions, DrawConfig } from './controls/controlTypes';
 
 import

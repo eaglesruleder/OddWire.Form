@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import type { InstanceEntity, InstanceChange } from '../../_context';
+import type { InstanceEntity, InstanceChange } from '../../_context/InstanceEntity';
 import type { ControlDef } from './controls/controlTypes';
 
 import { ControlItem } from './ControlItem';

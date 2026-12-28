@@ -8,7 +8,7 @@ import 'react-swipeable-list/dist/styles.css';
 import type { DisplayParam, FormIndexEntry, InstanceIndexEntry, ParamList } from '../_context';
 
 import { FormContext, InstanceContext, FormImageContext, PdfTemplateContext } from '../_context';
-import { FORM_DEFAULT_INSTANCE } from '../_context/FormImageContext';
+import { FORM_DEFAULT_INSTANCE } from '../_context/formImages';
 import { packageResourceStore } from '../_context/PackageResourceStore';
 import { StripLayout } from '../_components/layout';
 import { ControlDropdown } from '../_components/controllist/controls';
@@ -141,7 +141,7 @@ export function LandingPage()
     };
 
     return (
-        <StripLayout left="⚙" leftLink="/settings" title="OddWire Forms">
+        <StripLayout left={<Link to="/settings">⚙</Link>} title="OddWire Forms">
             <div className="text-muted mb-3">Select a form</div>
 
             {pendingDefaults.length > 0 &&

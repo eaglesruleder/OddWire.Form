@@ -3,7 +3,7 @@ import { fillLookupSelection } from '../_components/controllist/lookup/fillLooku
 import { nestedInstance, resolveModel, validateFormModels, validateModel } from '../_components/controllist/models/resolveModel';
 import type { ModelMap, ModelPath } from '../_components/controllist/models/resolveModel';
 import type { BundledFormPackage } from '../settings/FormManager/formPackages';
-import type { FormImageContextValue } from './FormImageContext';
+import type { FormImageContextValue } from './formImages';
 import { InstanceEntity, mergeInstances } from './InstanceEntity';
 import type { ModelStore } from './ModelContext';
 import type { FormDefinition, FormInstance, LookupTable } from './types';

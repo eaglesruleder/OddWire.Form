@@ -1,7 +1,8 @@
 import { useContext, useEffect, useRef, useState } from 'react';
 import Modal from 'react-bootstrap/Modal';
 
-import { FormImageContext, FormActionsContext } from '../../../_context';
+import { FormActionsContext } from '../../../_context/FormActionsContext';
+import { FormImageContext, noFormImages } from '../../../_context/formImages';
 
 import type { CoreControlProps, CapturedImage, DrawConfig } from './controlTypes';
 import { isCapturedImage } from './controlTypes';
@@ -41,7 +42,7 @@ export function ControlImage(props: ControlImageProps)
 
     const draw = normaliseDraw(props.draw);
     const showUpload = !draw || draw.allowUpload;
-    const canEdit = !props.disabled && !props.readonly && !!props.formId && !!props.instanceId;
+    const canEdit = images !== noFormImages && !props.disabled && !props.readonly && !!props.formId && !!props.instanceId;
 
     useEffect(() =>
     {

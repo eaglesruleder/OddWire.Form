@@ -1,8 +1,8 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import { InstanceEntity } from '../../../_context/InstanceEntity';
-import { FormImageContext } from '../../../_context/FormImageContext';
-import type { FormImageContextValue } from '../../../_context/FormImageContext';
+import { FormImageContext } from '../../../_context/formImages';
+import type { FormImageContextValue } from '../../../_context/formImages';
 import { flattenInstance } from '../../../export/flattenInstance';
 import { ControlList } from '../ControlList';
 import type { ControlDef, ModelControlDef } from '../controls/controlTypes';

@@ -6,8 +6,8 @@ import type { ModelMap, ModelPath } from '../_components/controllist/models/reso
 import { MONSTER_TABLE } from '../mods/5etools/monsterTable';
 import { normalizePackageAssetPath } from '../settings/FormManager/packageAssetPaths';
 import type { BundledFormPackage, BundledImage } from '../settings/FormManager/formPackages';
-import { FORM_DEFAULT_INSTANCE } from './FormImageContext';
-import type { FormImageContextValue, StoredImage } from './FormImageContext';
+import { FORM_DEFAULT_INSTANCE } from './formImages';
+import type { FormImageContextValue, StoredImage } from './formImages';
 import type { LookupTable } from './types';
 
 type AssetStore = Pick<FormImageContextValue, 'saveImage'> & Partial<Pick<FormImageContextValue, 'getImage'>>;

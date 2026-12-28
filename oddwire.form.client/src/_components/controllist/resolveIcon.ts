@@ -1,4 +1,4 @@
-import type { InstanceEntity } from '../../_context';
+import type { InstanceEntity } from '../../_context/InstanceEntity';
 
 import { isCapturedImage } from './controls/controlTypes';
 import { resolveLabel } from './resolveLabel';

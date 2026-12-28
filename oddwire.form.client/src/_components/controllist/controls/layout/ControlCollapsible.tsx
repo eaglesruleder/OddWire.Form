@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import type { ControlDef, LabelHeading } from '../controlTypes';
-import type { InstanceEntity, InstanceChange } from '../../../../_context';
+import type { InstanceEntity, InstanceChange } from '../../../../_context/InstanceEntity';
 import type { ResolvedIcon } from '../../resolveIcon';
 
 import { ControlList } from '../../ControlList';

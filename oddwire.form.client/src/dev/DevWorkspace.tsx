@@ -1,4 +1,5 @@
 import { useContext, useEffect, useReducer, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import Form from 'react-bootstrap/Form';
 
 import type { DisplayParam, FormDefinition, InstanceChange, LookupContextValue } from '../_context';
@@ -103,7 +104,7 @@ export function DevWorkspace()
         downloadBlob(new Blob([JSON.stringify(instance.instance, null, 2)], { type: 'application/json' }), `${instanceFileStem(form, instance)}.instance.json`);
 
     return (
-        <StripLayout left="←" leftLink="/" title="Form Dev Workspace">
+        <StripLayout left={<Link to="/">←</Link>} title="Form Dev Workspace">
             <div className="dev-workspace">
                 <section className="dev-editor">
                     <div className="dev-toolbar">

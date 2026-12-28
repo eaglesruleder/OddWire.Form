@@ -1,4 +1,5 @@
-import type { FormInstance, InstanceChange, InstanceEntity } from '../../../../_context';
+import type { FormInstance } from '../../../../_context/types';
+import type { InstanceChange, InstanceEntity } from '../../../../_context/InstanceEntity';
 
 import { ControlButton } from '../ControlButton';
 import type { ControlDef, LooperRowInstance } from '../controlTypes';

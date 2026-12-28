@@ -1,5 +1,5 @@
 import { useContext, useEffect, useMemo, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 
 import { ControlError } from '../../_components/controllist';
 import { StripLayout } from '../../_components/layout';
@@ -104,7 +104,7 @@ export function ExportPDFPage()
         >⇩</button>;
 
     return (
-        <StripLayout left="←" leftLink={backLink} right={download} title={form?.label ?? 'Export PDF'}>
+        <StripLayout left={<Link to={backLink}>←</Link>} right={download} title={form?.label ?? 'Export PDF'}>
             {loading &&
                 <div className="center">Preparing PDF...</div>
             }

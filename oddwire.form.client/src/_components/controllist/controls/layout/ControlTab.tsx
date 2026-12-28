@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 
 import type { ControlDef } from '../controlTypes';
-import type { InstanceEntity, InstanceChange } from '../../../../_context';
+import type { InstanceEntity, InstanceChange } from '../../../../_context/InstanceEntity';
 
 import { ControlList } from '../../ControlList';
 import { ControlError } from '..';
